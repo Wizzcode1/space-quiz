@@ -15,7 +15,7 @@
 ## Faza 2: Silnik Three.js i gesty (MVP Runda 1)
 - [x] **2.1** `engine/scene-manager.ts` — inicjalizacja sceny Three.js, kamery perspektywicznej, oświetlenia, tła gwiezdnego (`THREE.Points`), obsługi `ResizeObserver` i pełnego `dispose()`. (src/app/engine/scene-manager.ts)
 - [x] **2.2** `engine/modes/round-mode.interface.ts` oraz `engine/modes/distance-mode.ts` — dwie sfery (niebiesko-zielona Ziemia, szary Księżyc), prawdziwe proporcje promieni i dystansu, dynamiczne oddalanie kamery tak, by oba ciała zawsze mieściły się w kadrze, oraz subtelny pierścień/marker wokół ciała, gdy jego rozmiar ekranowy spada poniżej 8 px. (src/app/engine/modes/round-mode.interface.ts, src/app/engine/modes/distance-mode.ts)
-- [ ] **2.3** `engine/gesture-controller.ts` — obsługa Pointer Events API: przeciąganie 1 palcem w poziomie (zmiana znormalizowanej skali z płynnym dampingiem), pinch-to-zoom 2 palcami oraz fallback kółka myszy do testów na desktopie.
+- [x] **2.3** `engine/gesture-controller.ts` — obsługa Pointer Events API: przeciąganie 1 palcem w poziomie (zmiana znormalizowanej skali z płynnym dampingiem), pinch-to-zoom 2 palcami oraz fallback kółka myszy do testów na desktopie. (src/app/engine/gesture-controller.ts)
 - [ ] **2.4** Animacja fazy `REVEAL` w `DistanceMode` — zostawienie półprzezroczystego „ducha” Księżyca w miejscu strzału, płynna interpolacja prawdziwego Księżyca na `384_400 km`, linia łącząca i automatyczne wykadrowanie kamery na wszystkie trzy punkty.
 
 ## Faza 3: Interfejs użytkownika (HUD) i spięcie MVP
