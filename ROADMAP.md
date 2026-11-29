@@ -3,14 +3,14 @@
 > Zasada pracy: realizujemy po 1 zadaniu na turę. Każde zadanie kończy się działającym buildem (`pnpm build`), przechodzącymi testami (`pnpm test`) i odhaczeniem `[x]`.
 
 ## Faza 0: Fundament
-- [ ] **0.1** Konfiguracja mobilna (`index.html` viewport, `styles.scss` z `touch-action: none`, `manifest.webmanifest` w trybie `standalone` z ciemnym tłem `#05070e`).
-- [ ] **0.2** Utworzenie szkieletu katalogów: `src/app/core/{math,data,state}`, `src/app/engine/modes`, `src/app/ui/{canvas,hud,reveal}` oraz pliku `ARCHITECTURE.md`.
+- [x] **0.1** Konfiguracja mobilna (`index.html` viewport, `styles.scss` z `touch-action: none`, `manifest.webmanifest` w trybie `standalone` z ciemnym tłem `#05070e`). (src/index.html, src/styles.scss, public/manifest.webmanifest)
+- [x] **0.2** Utworzenie szkieletu katalogów: `src/app/core/{math,data,state}`, `src/app/engine/modes`, `src/app/ui/{canvas,hud,reveal}` oraz pliku `ARCHITECTURE.md`.
 
 ## Faza 1: Logika domenowa i matematyka (czysty TS + Vitest)
-- [ ] **1.1** `core/math/log-scale.ts` — funkcje `normalizedToDistanceKm(x, minKm, maxKm)` oraz `distanceKmToNormalized(km, minKm, maxKm)` w skali logarytmicznej z clampingiem do `[0, 1]` + testy Vitest (w tym wartości brzegowe i odwracalność).
-- [ ] **1.2** `core/math/unit-converter.ts` — konwersja dwukierunkowa między `km` a jednostkami (`km`, `thousand_km`, `million_km`, `earth_diameters`, `au`, `light_years`) + formatter liczb przyjazny dla UI + testy Vitest.
-- [ ] **1.3** `core/math/scoring.ts` — logarytmiczny algorytm punktacji `0–1000` oparty o `|log10(guess) - log10(target)|` oraz wyliczenie mnożnika błędu (np. „2.1× za daleko”) + testy Vitest.
-- [ ] **1.4** `core/data/rounds.data.ts` i `core/state/game.store.ts` — definicja Rundy 1 (Ziemia–Księżyc: cel `384_400 km`, promień Ziemi `6_371 km`, promień Księżyca `1_737 km`, zakres skali `15_000 – 5_000_000 km`) oraz store na Angular Signals (fazy `GUESSING` | `REVEAL`, `currentDistanceKm`, `selectedUnit`, `lastResult`, akcje `setDistanceKm`, `submitGuess`, `resetRound`).
+- [x] **1.1** `core/math/log-scale.ts` — funkcje `normalizedToDistanceKm(x, minKm, maxKm)` oraz `distanceKmToNormalized(km, minKm, maxKm)` w skali logarytmicznej z clampingiem do `[0, 1]` + testy Vitest (w tym wartości brzegowe i odwracalność). (src/app/core/math/log-scale.ts, src/app/core/math/log-scale.spec.ts)
+- [x] **1.2** `core/math/unit-converter.ts` — konwersja dwukierunkowa między `km` a jednostkami (`km`, `thousand_km`, `million_km`, `earth_diameters`, `au`, `light_years`) + formatter liczb przyjazny dla UI + testy Vitest. (src/app/core/math/unit-converter.ts, src/app/core/math/unit-converter.spec.ts)
+- [x] **1.3** `core/math/scoring.ts` — logarytmiczny algorytm punktacji `0–1000` oparty o `|log10(guess) - log10(target)|` oraz wyliczenie mnożnika błędu (np. „2.1× za daleko”) + testy Vitest. (src/app/core/math/scoring.ts, src/app/core/math/scoring.spec.ts)
+- [x] **1.4** `core/data/rounds.data.ts` i `core/state/game.store.ts` — definicja Rundy 1 (Ziemia–Księżyc: cel `384_400 km`, promień Ziemi `6_371 km`, promień Księżyca `1_737 km`, zakres skali `15_000 – 5_000_000 km`) oraz store na Angular Signals (fazy `GUESSING` | `REVEAL`, `currentDistanceKm`, `selectedUnit`, `lastResult`, akcje `setDistanceKm`, `submitGuess`, `resetRound`). (src/app/core/data/rounds.data.ts, src/app/core/state/game.store.ts, src/app/core/state/game.store.spec.ts)
 
 ## Faza 2: Silnik Three.js i gesty (MVP Runda 1)
 - [ ] **2.1** `engine/scene-manager.ts` — inicjalizacja sceny Three.js, kamery perspektywicznej, oświetlenia, tła gwiezdnego (`THREE.Points`), obsługi `ResizeObserver` i pełnego `dispose()`.

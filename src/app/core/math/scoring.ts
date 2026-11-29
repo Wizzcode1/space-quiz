@@ -1,0 +1,89 @@
+export type ErrorDirection = 'too_far' | 'too_close' | 'exact';
+
+export interface ScoringResult {
+  score: number;
+  logError: number;
+  errorMultiplier: number;
+  direction: ErrorDirection;
+  errorDescription: string;
+}
+
+function assertValidDistance(value: number, name: string): void {
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new RangeError(`${name} must be finite and greater than zero`);
+  }
+}
+
+export function calculateLogError(guessKm: number, targetKm: number): number {
+  assertValidDistance(guessKm, 'guessKm');
+  assertValidDistance(targetKm, 'targetKm');
+
+  return Math.abs(Math.log10(guessKm) - Math.log10(targetKm));
+}
+
+export function calculateScore(guessKm: number, targetKm: number): number {
+  const logError = calculateLogError(guessKm, targetKm);
+  return Math.round(Math.min(1000, Math.max(0, 1000 * Math.pow(10, -logError))));
+}
+
+export function calculateErrorMultiplier(
+  guessKm: number,
+  targetKm: number,
+): number {
+  assertValidDistance(guessKm, 'guessKm');
+  assertValidDistance(targetKm, 'targetKm');
+
+  if (guessKm >= targetKm) {
+    return guessKm / targetKm;
+  }
+
+  return targetKm / guessKm;
+}
+
+export function getErrorDirection(
+  guessKm: number,
+  targetKm: number,
+): ErrorDirection {
+  assertValidDistance(guessKm, 'guessKm');
+  assertValidDistance(targetKm, 'targetKm');
+
+  if (guessKm === targetKm) {
+    return 'exact';
+  }
+
+  return guessKm > targetKm ? 'too_far' : 'too_close';
+}
+
+export function formatErrorMultiplier(
+  guessKm: number,
+  targetKm: number,
+): string {
+  const direction = getErrorDirection(guessKm, targetKm);
+  if (direction === 'exact') {
+    return '1.0× exact';
+  }
+
+  const multiplier = calculateErrorMultiplier(guessKm, targetKm);
+  const label = direction === 'too_far' ? 'too far' : 'too close';
+  return `${formatMultiplier(multiplier)}× ${label}`;
+}
+
+export function formatMultiplier(multiplier: number): string {
+  if (!Number.isFinite(multiplier) || multiplier <= 0) {
+    throw new RangeError('multiplier must be finite and greater than zero');
+  }
+
+  return multiplier.toFixed(1);
+}
+
+export function scoreGuess(guessKm: number, targetKm: number): ScoringResult {
+  const direction = getErrorDirection(guessKm, targetKm);
+
+  return {
+    score: calculateScore(guessKm, targetKm),
+    logError: calculateLogError(guessKm, targetKm),
+    errorMultiplier: calculateErrorMultiplier(guessKm, targetKm),
+    direction,
+    errorDescription: formatErrorMultiplier(guessKm, targetKm),
+  };
+}

@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import {
+  calculateErrorMultiplier,
+  calculateLogError,
+  calculateScore,
+  formatErrorMultiplier,
+  scoreGuess,
+} from './scoring';
+
+describe('scoring', () => {
+  it('gives an exact guess 1000 points', () => {
+    expect(calculateScore(384_400, 384_400)).toBe(1000);
+  });
+
+  it('uses logarithmic decade-based scoring', () => {
+    expect(calculateScore(3_844_000, 384_400)).toBe(100);
+    expect(calculateScore(38_440, 384_400)).toBe(100);
+    expect(calculateScore(38_440_000, 384_400)).toBe(10);
+  });
+
+  it('clamps scores to the 0–1000 range', () => {
+    expect(calculateScore(384_400, 384_400)).toBeLessThanOrEqual(1000);
+    expect(calculateScore(38_440_000_000, 384_400)).toBeGreaterThanOrEqual(0);
+  });
+
+  it('calculates absolute log error symmetrically', () => {
+    expect(calculateLogError(3_844_000, 384_400)).toBeCloseTo(1, 12);
+    expect(calculateLogError(38_440, 384_400)).toBeCloseTo(1, 12);
+  });
+
+  it('calculates symmetric error multipliers and labels directions', () => {
+    expect(calculateErrorMultiplier(769_400, 384_400)).toBeCloseTo(2.002, 3);
+    expect(calculateErrorMultiplier(192_200, 384_400)).toBe(2);
+    expect(formatErrorMultiplier(769_400, 384_400)).toBe('2.0× too far');
+    expect(formatErrorMultiplier(192_200, 384_400)).toBe('2.0× too close');
+  });
+
+  it('returns a complete result for a guess', () => {
+    expect(scoreGuess(384_400, 384_400)).toEqual({
+      score: 1000,
+      logError: 0,
+      errorMultiplier: 1,
+      direction: 'exact',
+      errorDescription: '1.0× exact',
+    });
+  });
+
+  it('rejects invalid distances', () => {
+    expect(() => calculateScore(0, 384_400)).toThrow(RangeError);
+    expect(() => calculateErrorMultiplier(Number.NaN, 384_400)).toThrow(RangeError);
+  });
+});
