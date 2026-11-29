@@ -19,7 +19,7 @@
 - [x] **2.4** Animacja fazy `REVEAL` w `DistanceMode` — zostawienie półprzezroczystego „ducha” Księżyca w miejscu strzału, płynna interpolacja prawdziwego Księżyca na `384_400 km`, linia łącząca i automatyczne wykadrowanie kamery na wszystkie trzy punkty. (src/app/engine/modes/distance-mode.ts)
 
 ## Faza 3: Interfejs użytkownika (HUD) i spięcie MVP
-- [ ] **3.1** `ui/canvas/space-canvas.component.ts` — osadzenie `SceneManager`, `DistanceMode` i `GestureController` w komponencie Angulara z dwukierunkową synchronizacją z `GameStore`.
+- [x] **3.1** `ui/canvas/space-canvas.component.ts` — osadzenie `SceneManager`, `DistanceMode` i `GestureController` w komponencie Angulara z dwukierunkową synchronizacją z `GameStore`. (src/app/ui/canvas/space-canvas.component.ts)
 - [ ] **3.2** `ui/hud/distance-hud.component.ts` — górna belka z pytaniem rundy i dolny panel mobilny: odczyt odległości na żywo, pole ręcznego wpisania liczby (synchronizowane z 3D), selektor jednostek (`km`, `tys. km`, `średnice Ziemi`) i przycisk „Sprawdź”.
 - [ ] **3.3** `ui/reveal/reveal-panel.component.ts` — nakładka podsumowania rundy po kliknięciu „Sprawdź”: Twój strzał vs rzeczywistość, punkty `0–1000`, krótkie porównanie skali (ile średnic Ziemi) i przycisk „Zagraj ponownie”.
 
