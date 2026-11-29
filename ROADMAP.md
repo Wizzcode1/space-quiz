@@ -20,7 +20,7 @@
 
 ## Faza 3: Interfejs użytkownika (HUD) i spięcie MVP
 - [x] **3.1** `ui/canvas/space-canvas.component.ts` — osadzenie `SceneManager`, `DistanceMode` i `GestureController` w komponencie Angulara z dwukierunkową synchronizacją z `GameStore`. (src/app/ui/canvas/space-canvas.component.ts)
-- [ ] **3.2** `ui/hud/distance-hud.component.ts` — górna belka z pytaniem rundy i dolny panel mobilny: odczyt odległości na żywo, pole ręcznego wpisania liczby (synchronizowane z 3D), selektor jednostek (`km`, `tys. km`, `średnice Ziemi`) i przycisk „Sprawdź”.
+- [x] **3.2** `ui/hud/distance-hud.component.ts` — górna belka z pytaniem rundy i dolny panel mobilny: odczyt odległości na żywo, pole ręcznego wpisania liczby (synchronizowane z 3D), selektor jednostek (`km`, `tys. km`, `średnice Ziemi`) i przycisk „Sprawdź”. (src/app/ui/hud/distance-hud.component.ts)
 - [ ] **3.3** `ui/reveal/reveal-panel.component.ts` — nakładka podsumowania rundy po kliknięciu „Sprawdź”: Twój strzał vs rzeczywistość, punkty `0–1000`, krótkie porównanie skali (ile średnic Ziemi) i przycisk „Zagraj ponownie”.
 
 ## Faza 4: PWA i dystrybucja QR
