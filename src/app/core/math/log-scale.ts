@@ -1,43 +1,44 @@
-function assertValidRange(minKm: number, maxKm: number): void {
-  if (
-    !Number.isFinite(minKm) ||
-    !Number.isFinite(maxKm) ||
-    minKm <= 0 ||
-    maxKm <= 0 ||
-    minKm >= maxKm
-  ) {
-    throw new RangeError('minKm and maxKm must be finite and satisfy 0 < minKm < maxKm');
+function assertValidRange(min: number, max: number): void {
+  if (!Number.isFinite(min) || !Number.isFinite(max) || min <= 0 || max <= 0 || min >= max) {
+    throw new RangeError('min and max must be finite and satisfy 0 < min < max');
   }
 }
 
-export function normalizedToDistanceKm(x: number, minKm: number, maxKm: number): number {
-  assertValidRange(minKm, maxKm);
+export function normalizedToValue(x: number, min: number, max: number): number {
+  assertValidRange(min, max);
 
   if (!Number.isFinite(x)) {
     throw new RangeError('x must be finite');
   }
 
   const clampedX = Math.min(1, Math.max(0, x));
-  return minKm * Math.pow(maxKm / minKm, clampedX);
+  return min * Math.pow(max / min, clampedX);
 }
 
-export function distanceKmToNormalized(km: number, minKm: number, maxKm: number): number {
-  assertValidRange(minKm, maxKm);
+export function valueToNormalized(value: number, min: number, max: number): number {
+  assertValidRange(min, max);
 
-  if (!Number.isFinite(km) || km <= 0) {
-    throw new RangeError('km must be finite and greater than zero');
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new RangeError('value must be finite and greater than zero');
   }
 
-  if (km <= minKm) {
+  if (value <= min) {
     return 0;
   }
 
-  if (km >= maxKm) {
+  if (value >= max) {
     return 1;
   }
 
-  const normalized =
-    Math.log(km / minKm) / Math.log(maxKm / minKm);
+  const normalized = Math.log(value / min) / Math.log(max / min);
 
   return Math.min(1, Math.max(0, normalized));
+}
+
+export function normalizedToDistanceKm(x: number, minKm: number, maxKm: number): number {
+  return normalizedToValue(x, minKm, maxKm);
+}
+
+export function distanceKmToNormalized(km: number, minKm: number, maxKm: number): number {
+  return valueToNormalized(km, minKm, maxKm);
 }

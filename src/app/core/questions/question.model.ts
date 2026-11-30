@@ -1,4 +1,5 @@
 import { type DistanceUnit } from '../math/unit-converter';
+import { type SpeedUnit } from '../math/speed-converter';
 
 export type QuestionKind = 'distance' | 'speed' | 'choice' | 'what-if';
 
@@ -16,7 +17,7 @@ export interface BodyRef {
   color?: string;
 }
 
-export type SpeedUnit = 'km_h' | 'km_s' | 'm_s' | 'percent_c';
+export { type SpeedUnit } from '../math/speed-converter';
 
 export type SpeedPresetId = 'rotating-body' | 'orbiting-body' | 'linear-flyby';
 

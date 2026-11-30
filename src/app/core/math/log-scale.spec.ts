@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   distanceKmToNormalized,
   normalizedToDistanceKm,
+  normalizedToValue,
+  valueToNormalized,
 } from './log-scale';
 
 describe('log-scale', () => {
@@ -20,10 +22,7 @@ describe('log-scale', () => {
     });
 
     it('maps the midpoint to the geometric mean', () => {
-      expect(normalizedToDistanceKm(0.5, minKm, maxKm)).toBeCloseTo(
-        Math.sqrt(minKm * maxKm),
-        8,
-      );
+      expect(normalizedToDistanceKm(0.5, minKm, maxKm)).toBeCloseTo(Math.sqrt(minKm * maxKm), 8);
     });
   });
 
@@ -49,5 +48,17 @@ describe('log-scale', () => {
   it('rejects invalid logarithmic ranges', () => {
     expect(() => normalizedToDistanceKm(0.5, 0, maxKm)).toThrow(RangeError);
     expect(() => distanceKmToNormalized(384_400, maxKm, minKm)).toThrow(RangeError);
+  });
+
+  it('supports arbitrary positive quantities without distance semantics', () => {
+    for (const x of [0, 0.25, 0.5, 1]) {
+      const speed = normalizedToValue(x, 0.001, 1_000);
+      expect(valueToNormalized(speed, 0.001, 1_000)).toBeCloseTo(x, 12);
+    }
+  });
+
+  it('rejects non-finite scale inputs', () => {
+    expect(() => normalizedToValue(Number.NaN, 1, 10)).toThrow(RangeError);
+    expect(() => valueToNormalized(0, 1, 10)).toThrow(RangeError);
   });
 });

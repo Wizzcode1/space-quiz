@@ -1,6 +1,6 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { type DistanceUnit } from '../math/unit-converter';
-import { calculateScore, scoreGuess, type ScoringResult } from '../math/scoring';
+import { scoreChoice, scoreGuess, scoreSpeed, type ScoringResult } from '../math/scoring';
 import type {
   CorrectIndex,
   DistanceQuestion,
@@ -152,7 +152,7 @@ export class QuizSessionStore {
         return this.buildResult(
           question,
           answer,
-          calculateScore(answer.kmS, question.targetKmS),
+          scoreSpeed(answer.kmS, question.targetKmS),
           scoreGuess(answer.kmS, question.targetKmS),
         );
       }
@@ -163,7 +163,7 @@ export class QuizSessionStore {
         return this.buildResult(
           question,
           answer,
-          answer.index === question.correctIndex ? 1000 : 0,
+          scoreChoice(answer.index, question.correctIndex),
           null,
         );
       }
@@ -174,7 +174,7 @@ export class QuizSessionStore {
         return this.buildResult(
           question,
           answer,
-          answer.index === question.correctIndex ? 1000 : 0,
+          scoreChoice(answer.index, question.correctIndex),
           null,
         );
       }

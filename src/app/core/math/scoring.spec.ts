@@ -4,7 +4,9 @@ import {
   calculateLogError,
   calculateScore,
   formatErrorMultiplier,
+  scoreChoice,
   scoreGuess,
+  scoreSpeed,
 } from './scoring';
 
 describe('scoring', () => {
@@ -48,5 +50,17 @@ describe('scoring', () => {
   it('rejects invalid distances', () => {
     expect(() => calculateScore(0, 384_400)).toThrow(RangeError);
     expect(() => calculateErrorMultiplier(Number.NaN, 384_400)).toThrow(RangeError);
+  });
+
+  it('scores choice and speed questions', () => {
+    expect(scoreChoice(2, 2)).toBe(1000);
+    expect(scoreChoice(1, 2)).toBe(0);
+    expect(scoreSpeed(20, 10)).toBe(500);
+  });
+
+  it('rejects invalid choice indexes', () => {
+    expect(() => scoreChoice(-1, 2)).toThrow(RangeError);
+    expect(() => scoreChoice(1.5, 2)).toThrow(RangeError);
+    expect(() => scoreChoice(4, 2)).toThrow(RangeError);
   });
 });

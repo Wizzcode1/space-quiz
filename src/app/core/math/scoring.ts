@@ -26,10 +26,7 @@ export function calculateScore(guessKm: number, targetKm: number): number {
   return Math.round(Math.min(1000, Math.max(0, 1000 * Math.pow(10, -logError))));
 }
 
-export function calculateErrorMultiplier(
-  guessKm: number,
-  targetKm: number,
-): number {
+export function calculateErrorMultiplier(guessKm: number, targetKm: number): number {
   assertValidDistance(guessKm, 'guessKm');
   assertValidDistance(targetKm, 'targetKm');
 
@@ -40,10 +37,7 @@ export function calculateErrorMultiplier(
   return targetKm / guessKm;
 }
 
-export function getErrorDirection(
-  guessKm: number,
-  targetKm: number,
-): ErrorDirection {
+export function getErrorDirection(guessKm: number, targetKm: number): ErrorDirection {
   assertValidDistance(guessKm, 'guessKm');
   assertValidDistance(targetKm, 'targetKm');
 
@@ -54,10 +48,7 @@ export function getErrorDirection(
   return guessKm > targetKm ? 'too_far' : 'too_close';
 }
 
-export function formatErrorMultiplier(
-  guessKm: number,
-  targetKm: number,
-): string {
+export function formatErrorMultiplier(guessKm: number, targetKm: number): string {
   const direction = getErrorDirection(guessKm, targetKm);
   if (direction === 'exact') {
     return '1.0× exact';
@@ -86,4 +77,19 @@ export function scoreGuess(guessKm: number, targetKm: number): ScoringResult {
     direction,
     errorDescription: formatErrorMultiplier(guessKm, targetKm),
   };
+}
+
+export function scoreChoice(selectedIndex: number, correctIndex: number): number {
+  if (!Number.isInteger(selectedIndex) || selectedIndex < 0 || selectedIndex > 3) {
+    throw new RangeError('selectedIndex must be an integer from 0 to 3');
+  }
+  if (!Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex > 3) {
+    throw new RangeError('correctIndex must be an integer from 0 to 3');
+  }
+
+  return selectedIndex === correctIndex ? 1000 : 0;
+}
+
+export function scoreSpeed(guessKmS: number, targetKmS: number): number {
+  return calculateScore(guessKmS, targetKmS);
 }
