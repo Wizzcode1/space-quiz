@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { QUIZ_SESSION_LENGTH, QuizSessionStore } from '../../core/state/quiz-session.store';
+import { ChoiceMode } from '../../engine/modes/choice-mode';
 import { DistanceMode } from '../../engine/modes/distance-mode';
 import { SpeedMode } from '../../engine/modes/speed-mode';
 import type { RoundMode } from '../../engine/modes/round-mode.interface';
@@ -47,6 +48,8 @@ export class QuizShellComponent {
         return new DistanceMode(question, question.scale.minKm);
       case 'speed':
         return new SpeedMode(question);
+      case 'choice':
+        return new ChoiceMode(question);
       default:
         return null;
     }

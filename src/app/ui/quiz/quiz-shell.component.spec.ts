@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { D01 } from '../../core/data/questions/distance.data';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
+import { ChoiceMode } from '../../engine/modes/choice-mode';
 import type { RoundMode } from '../../engine/modes/round-mode.interface';
 import type { ChoiceQuestion, SpeedQuestion } from '../../core/questions/question.model';
 import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
@@ -107,6 +108,11 @@ describe('QuizShellComponent', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.querySelector('app-choice-panel')).toBeTruthy();
+    expect(element.querySelector('app-space-canvas')).toBeTruthy();
+    const canvas = fixture.debugElement.query(
+      (candidate) => candidate.componentInstance instanceof SpaceCanvasStub,
+    ).componentInstance as SpaceCanvasStub;
+    expect(canvas.mode()).toBeInstanceOf(ChoiceMode);
     expect(element.textContent).toContain(choiceQuestion.prompt);
     expect(element.querySelectorAll('.answer')).toHaveLength(4);
   });

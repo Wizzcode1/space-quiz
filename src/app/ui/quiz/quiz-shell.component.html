@@ -40,6 +40,9 @@
           <app-speed-hud [timeCompressionLabel]="speedTimeCompressionLabel()" />
         }
         @case ('choice') {
+          @if (roundMode(); as activeMode) {
+            <app-space-canvas [mode]="activeMode" />
+          }
           <app-choice-panel />
         }
         @case ('what-if') {
