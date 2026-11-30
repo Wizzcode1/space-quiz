@@ -57,5 +57,21 @@ describe('App', () => {
     await fixture.whenStable();
     expect(store.phase()).toBe('SUMMARY');
     expect(compiled.querySelector('[role="dialog"]')).toBeNull();
+    expect(compiled.querySelector('app-summary-screen')).toBeTruthy();
+    expect(compiled.querySelector('app-summary-screen')?.textContent).toContain('1000');
+
+    compiled.querySelector<HTMLButtonElement>('.replay')!.click();
+    await fixture.whenStable();
+    expect(store.phase()).toBe('QUESTION');
+
+    compiled.querySelector<HTMLButtonElement>('.submit')!.click();
+    await fixture.whenStable();
+    compiled.querySelector<HTMLButtonElement>('.again')!.click();
+    await fixture.whenStable();
+    expect(store.phase()).toBe('SUMMARY');
+
+    compiled.querySelector<HTMLButtonElement>('.menu')!.click();
+    await fixture.whenStable();
+    expect(store.phase()).toBe('WELCOME');
   });
 });

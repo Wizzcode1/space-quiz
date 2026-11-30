@@ -1,5 +1,7 @@
 @if (session.phase() === 'WELCOME') {
   <app-welcome-screen (start)="startGame()" />
+} @else if (session.phase() === 'SUMMARY') {
+  <app-summary-screen (replay)="startGame()" (menu)="backToMenu()" />
 } @else {
   <app-quiz-shell />
 }

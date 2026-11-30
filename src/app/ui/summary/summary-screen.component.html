@@ -1,0 +1,41 @@
+<main class="summary" aria-labelledby="summary-title">
+  <section class="hero">
+    <p class="eyebrow">Sesja zakończona</p>
+    <h1 id="summary-title">Twój wynik</h1>
+    <p class="total">
+      <output aria-label="Wynik końcowy">{{ displayedScore() }}</output>
+      <span>/ {{ rows().length * 1000 }}</span>
+    </p>
+    @if (isNewRecord()) {
+      <p class="new-record" aria-live="polite">Nowy rekord!</p>
+    } @else {
+      <p class="record">Rekord: {{ bestScore() }} pkt</p>
+    }
+  </section>
+
+  <section class="results" aria-labelledby="results-title">
+    <h2 id="results-title">Twoje odpowiedzi</h2>
+    <ol>
+      @for (row of rows(); track row.result.questionId) {
+        <li [class.correct]="row.result.score > 0" [class.incorrect]="row.result.score === 0">
+          <span class="number" aria-hidden="true">{{ row.index + 1 }}</span>
+          <div>
+            <p class="prompt">{{ row.prompt }}</p>
+            <p class="detail">{{ row.detail }}</p>
+          </div>
+          <span
+            class="marker"
+            [attr.aria-label]="row.marker === '✓' ? 'Poprawna odpowiedź' : row.marker === '✗' ? 'Błędna odpowiedź' : 'Odpowiedź punktowa'"
+          >
+            {{ row.marker }}
+          </span>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <nav class="actions" aria-label="Działania po zakończeniu quizu">
+    <button type="button" class="replay" (click)="playAgain()">Zagraj ponownie</button>
+    <button type="button" class="menu" (click)="backToMenu()">Menu</button>
+  </nav>
+</main>
