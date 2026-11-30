@@ -1,4 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
+import { type SpeedUnit } from '../math/speed-converter';
 import { type DistanceUnit } from '../math/unit-converter';
 import { scoreChoice, scoreGuess, scoreSpeed, type ScoringResult } from '../math/scoring';
 import type {
@@ -6,6 +7,7 @@ import type {
   DistanceQuestion,
   Question,
   QuestionKind,
+  SpeedQuestion,
 } from '../questions/question.model';
 
 export type QuizSessionPhase = 'WELCOME' | 'QUESTION' | 'REVEAL' | 'SUMMARY';
@@ -33,14 +35,18 @@ export class QuizSessionStore {
   private readonly currentIndexSignal = signal(0);
   private readonly resultsSignal = signal<readonly QuizResult[]>([]);
   private readonly currentDistanceKmSignal = signal(0);
+  private readonly currentSpeedKmSSignal = signal(0);
   private readonly selectedUnitSignal = signal<DistanceUnit>('km');
+  private readonly selectedSpeedUnitSignal = signal<SpeedUnit>('km_s');
 
   readonly phase = this.phaseSignal.asReadonly();
   readonly questions = this.questionsSignal.asReadonly();
   readonly currentIndex = this.currentIndexSignal.asReadonly();
   readonly results = this.resultsSignal.asReadonly();
   readonly currentDistanceKm = this.currentDistanceKmSignal.asReadonly();
+  readonly currentSpeedKmS = this.currentSpeedKmSSignal.asReadonly();
   readonly selectedUnit = this.selectedUnitSignal.asReadonly();
+  readonly selectedSpeedUnit = this.selectedSpeedUnitSignal.asReadonly();
 
   readonly currentQuestion = computed<Question | null>(
     () => this.questionsSignal()[this.currentIndexSignal()] ?? null,
@@ -80,6 +86,22 @@ export class QuizSessionStore {
 
   setSelectedUnit(unit: DistanceUnit): void {
     this.selectedUnitSignal.set(unit);
+  }
+
+  setSpeedKmS(speedKmS: number): void {
+    this.assertQuestionPhase();
+    const question = this.requireSpeedQuestion();
+    if (!Number.isFinite(speedKmS) || speedKmS < 0) {
+      throw new RangeError('speedKmS must be finite and greater than or equal to zero');
+    }
+
+    this.currentSpeedKmSSignal.set(
+      Math.min(question.scale.maxKmS, Math.max(question.scale.minKmS, speedKmS)),
+    );
+  }
+
+  setSelectedSpeedUnit(unit: SpeedUnit): void {
+    this.selectedSpeedUnitSignal.set(unit);
   }
 
   answer(answer: QuizAnswer): QuizResult {
@@ -130,7 +152,9 @@ export class QuizSessionStore {
     this.currentIndexSignal.set(0);
     this.resultsSignal.set([]);
     this.currentDistanceKmSignal.set(0);
+    this.currentSpeedKmSSignal.set(0);
     this.selectedUnitSignal.set('km');
+    this.selectedSpeedUnitSignal.set('km_s');
   }
 
   private createResult(question: Question, answer: QuizAnswer): QuizResult {
@@ -197,18 +221,32 @@ export class QuizSessionStore {
   }
 
   private prepareQuestion(question: Question): void {
-    if (question.kind !== 'distance') {
-      return;
+    switch (question.kind) {
+      case 'distance':
+        this.currentDistanceKmSignal.set(question.scale.minKm);
+        this.selectedUnitSignal.set(question.defaultUnit);
+        return;
+      case 'speed':
+        this.currentSpeedKmSSignal.set(question.scale.minKmS);
+        this.selectedSpeedUnitSignal.set(question.defaultUnit);
+        return;
+      default:
+        return;
     }
-
-    this.currentDistanceKmSignal.set(question.scale.minKm);
-    this.selectedUnitSignal.set(question.defaultUnit);
   }
 
   private requireDistanceQuestion(): DistanceQuestion {
     const question = this.currentQuestion();
     if (question?.kind !== 'distance') {
       throw new TypeError('The current question is not a distance question');
+    }
+    return question;
+  }
+
+  private requireSpeedQuestion(): SpeedQuestion {
+    const question = this.currentQuestion();
+    if (question?.kind !== 'speed') {
+      throw new TypeError('The current question is not a speed question');
     }
     return question;
   }

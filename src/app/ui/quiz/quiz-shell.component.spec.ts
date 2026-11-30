@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { D01 } from '../../core/data/questions/distance.data';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import type { RoundMode } from '../../engine/modes/round-mode.interface';
-import type { ChoiceQuestion } from '../../core/questions/question.model';
+import type { ChoiceQuestion, SpeedQuestion } from '../../core/questions/question.model';
 import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
 import { QuizShellComponent } from './quiz-shell.component';
 
@@ -26,6 +26,25 @@ const choiceQuestion: ChoiceQuestion = {
   source: 'https://science.nasa.gov/jupiter/',
   options: ['Mars', 'Jowisz', 'Wenus', 'Merkury'],
   correctIndex: 1,
+};
+
+const speedQuestion: SpeedQuestion = {
+  id: 'S01',
+  kind: 'speed',
+  category: 'exploration',
+  difficulty: 1,
+  prompt: 'Jak szybko porusza się sonda?',
+  explanation: 'Sonda porusza się z prędkością 20 km/s.',
+  source: 'https://science.nasa.gov/',
+  preset: 'linear-flyby',
+  subject: {
+    id: 'probe',
+    name: 'Sonda',
+    kind: 'probe',
+  },
+  targetKmS: 20,
+  scale: { minKmS: 1, maxKmS: 100 },
+  defaultUnit: 'km_s',
 };
 
 describe('QuizShellComponent', () => {
@@ -90,6 +109,18 @@ describe('QuizShellComponent', () => {
     expect(element.querySelector('app-choice-panel')).toBeTruthy();
     expect(element.textContent).toContain(choiceQuestion.prompt);
     expect(element.querySelectorAll('.answer')).toHaveLength(4);
+  });
+
+  it('uses the speed HUD and its preset time compression', async () => {
+    const store = TestBed.inject(QuizSessionStore);
+    store.startSession([speedQuestion]);
+    const fixture = TestBed.createComponent(QuizShellComponent);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('app-speed-hud')).toBeTruthy();
+    expect(element.textContent).toContain(speedQuestion.prompt);
+    expect(element.textContent).toContain('Kompresja czasu: 1 s =');
   });
 
   it('returns to the menu only after exit confirmation', async () => {

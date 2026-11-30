@@ -37,6 +37,7 @@
           @if (roundMode(); as activeMode) {
             <app-space-canvas [mode]="activeMode" />
           }
+          <app-speed-hud [timeCompressionLabel]="speedTimeCompressionLabel()" />
         }
         @case ('choice') {
           <app-choice-panel />

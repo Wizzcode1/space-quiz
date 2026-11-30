@@ -6,11 +6,18 @@ import type { RoundMode } from '../../engine/modes/round-mode.interface';
 import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
 import { ChoicePanelComponent } from '../hud/choice-panel.component';
 import { DistanceHudComponent } from '../hud/distance-hud.component';
+import { SpeedHudComponent } from '../hud/speed-hud.component';
 import { RevealPanelComponent } from '../reveal/reveal-panel.component';
 
 @Component({
   selector: 'app-quiz-shell',
-  imports: [SpaceCanvasComponent, ChoicePanelComponent, DistanceHudComponent, RevealPanelComponent],
+  imports: [
+    SpaceCanvasComponent,
+    ChoicePanelComponent,
+    DistanceHudComponent,
+    SpeedHudComponent,
+    RevealPanelComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quiz-shell.component.html',
   styleUrl: './quiz-shell.component.scss',
@@ -43,6 +50,11 @@ export class QuizShellComponent {
       default:
         return null;
     }
+  });
+
+  protected readonly speedTimeCompressionLabel = computed(() => {
+    const mode = this.roundMode();
+    return mode instanceof SpeedMode ? mode.timeCompressionLabel : '';
   });
 
   protected exitGame(): void {

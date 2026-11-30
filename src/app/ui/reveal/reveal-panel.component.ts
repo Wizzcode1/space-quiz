@@ -317,7 +317,13 @@ export class RevealPanelComponent {
         if (result.answer.kind !== 'speed' || result.scoring === null) {
           return null;
         }
-        return this.createSpeedView(question, result.answer.kmS, result.score, result.scoring);
+        return this.createSpeedView(
+          question,
+          result.answer.kmS,
+          result.score,
+          result.scoring,
+          this.store.selectedSpeedUnit(),
+        );
       }
       case 'choice':
       case 'what-if': {
@@ -354,13 +360,14 @@ export class RevealPanelComponent {
     guessKmS: number,
     score: number,
     scoring: ScoringResult,
+    unit: SpeedQuestion['defaultUnit'],
   ): RevealView {
     return {
       kind: 'speed',
       score,
       question,
-      guess: formatSpeed(guessKmS, question.defaultUnit),
-      actual: formatSpeed(question.targetKmS, question.defaultUnit),
+      guess: formatSpeed(guessKmS, unit),
+      actual: formatSpeed(question.targetKmS, unit),
       error:
         scoring.direction === 'exact'
           ? 'Trafiłeś idealnie!'

@@ -93,7 +93,8 @@
   overflow: hidden;
 }
 
-.question-stage > app-distance-hud {
+.question-stage > app-distance-hud,
+.question-stage > app-speed-hud {
   box-sizing: border-box;
   padding-top: calc(env(safe-area-inset-top) + 3.75rem);
 }

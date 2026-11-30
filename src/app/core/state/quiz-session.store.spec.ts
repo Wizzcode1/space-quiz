@@ -117,6 +117,23 @@ describe('QuizSessionStore', () => {
     expect(store.totalScore()).toBe(3000);
   });
 
+  it('tracks and clamps speed controls for speed questions', () => {
+    const store = createStore();
+    store.startSession([speedQuestion]);
+
+    expect(store.currentSpeedKmS()).toBe(speedQuestion.scale.minKmS);
+    expect(store.selectedSpeedUnit()).toBe(speedQuestion.defaultUnit);
+
+    store.setSpeedKmS(1_000);
+    expect(store.currentSpeedKmS()).toBe(speedQuestion.scale.maxKmS);
+
+    store.setSelectedSpeedUnit('percent_c');
+    expect(store.selectedSpeedUnit()).toBe('percent_c');
+
+    const result = store.answer({ kind: 'speed', kmS: store.currentSpeedKmS() });
+    expect(result.answer).toEqual({ kind: 'speed', kmS: speedQuestion.scale.maxKmS });
+  });
+
   it('finishes only after revealing the final question', () => {
     const store = createStore();
     store.startSession([choiceQuestion]);
@@ -151,5 +168,7 @@ describe('QuizSessionStore', () => {
     expect(store.currentIndex()).toBe(0);
     expect(store.results()).toEqual([]);
     expect(store.totalScore()).toBe(0);
+    expect(store.currentSpeedKmS()).toBe(0);
+    expect(store.selectedSpeedUnit()).toBe('km_s');
   });
 });

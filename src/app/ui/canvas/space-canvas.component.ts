@@ -79,8 +79,6 @@ export class SpaceCanvasComponent {
       if (activeMode === null) {
         throw new Error('SpaceCanvas requires an active round mode');
       }
-      const initialKm = this.store.currentDistanceKm();
-
       activeMode.initialize(sceneManager);
       sceneManager.onFrame((delta) => activeMode.update(delta));
 
@@ -88,7 +86,11 @@ export class SpaceCanvasComponent {
         if (question.kind === 'distance' && activeMode instanceof DistanceMode) {
           return new GestureController(
             canvas,
-            distanceKmToNormalized(initialKm, question.scale.minKm, question.scale.maxKm),
+            distanceKmToNormalized(
+              this.store.currentDistanceKm(),
+              question.scale.minKm,
+              question.scale.maxKm,
+            ),
             (normalized) => {
               if (this.store.phase() !== 'QUESTION') {
                 return;
@@ -103,6 +105,7 @@ export class SpaceCanvasComponent {
           return new GestureController(canvas, activeMode.normalized, (normalized) => {
             if (this.store.phase() === 'QUESTION') {
               activeMode.setNormalizedValue(normalized);
+              this.store.setSpeedKmS(activeMode.speedKmS);
             }
           });
         }
@@ -122,6 +125,7 @@ export class SpaceCanvasComponent {
       const engine = this.engine();
       const phase = this.store.phase();
       const distanceKm = this.store.currentDistanceKm();
+      const speedKmS = this.store.currentSpeedKmS();
       if (engine === null) {
         return;
       }
@@ -135,6 +139,12 @@ export class SpaceCanvasComponent {
       if (engine.mode instanceof SpeedMode) {
         if (phase === 'REVEAL') {
           engine.mode.reveal();
+          return;
+        }
+
+        engine.mode.setSpeedKmS(speedKmS);
+        if (Math.abs(engine.gestures.normalizedValue - engine.mode.normalized) > SYNC_EPSILON) {
+          engine.gestures.setNormalizedValue(engine.mode.normalized);
         }
         return;
       }
