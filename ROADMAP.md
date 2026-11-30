@@ -62,7 +62,7 @@ type Question = DistanceQuestion | SpeedQuestion | ChoiceQuestion | WhatIfQuesti
 
 ## Faza 4: PWA i dystrybucja QR
 > Można zrobić teraz (wczesny feedback na telefonie) — po Fazie 10 jest ponowny deploy (10.4).
-- [ ] **4.1** Konfiguracja ikon PWA (192/512 + maskable), `theme-color` / `apple-mobile-web-app-status-bar-style`, `ngsw-config.json` (prefetch app shell, lazy dla assetów) i weryfikacja offline na buildzie produkcyjnym (Lighthouse PWA ≥ 90). (public/icons/*, public/manifest.webmanifest, ngsw-config.json, src/index.html)
+- [x] **4.1** Konfiguracja ikon PWA (192/512 + maskable), `theme-color` / `apple-mobile-web-app-status-bar-style`, `ngsw-config.json` (prefetch app shell, lazy dla assetów) i weryfikacja offline na buildzie produkcyjnym (Lighthouse PWA ≥ 90). (public/icons/icon-maskable-192x192.png, public/icons/icon-maskable-512x512.png, public/manifest.webmanifest, ngsw-config.json, src/index.html)
 - [ ] **4.2** Deploy na hosting HTTPS (np. Cloudflare Pages / Netlify), stały adres, skrypt `pnpm qr` generujący `qr.svg` z adresem aplikacji. (docs/DEPLOY.md, scripts/qr.mjs)
 
 ## Faza 5: Model pytań i silnik sesji (czysty TS + Vitest)
