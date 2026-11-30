@@ -13,6 +13,7 @@ import {
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import { distanceKmToNormalized, normalizedToDistanceKm } from '../../core/math/log-scale';
 import { DistanceMode } from '../../engine/modes/distance-mode';
+import { SpeedMode } from '../../engine/modes/speed-mode';
 import type { RoundMode } from '../../engine/modes/round-mode.interface';
 import { GestureController } from '../../engine/gesture-controller';
 import { SceneManager } from '../../engine/scene-manager';
@@ -83,21 +84,30 @@ export class SpaceCanvasComponent {
       activeMode.initialize(sceneManager);
       sceneManager.onFrame((delta) => activeMode.update(delta));
 
-      const gestures =
-        question.kind === 'distance' && activeMode instanceof DistanceMode
-          ? new GestureController(
-              canvas,
-              distanceKmToNormalized(initialKm, question.scale.minKm, question.scale.maxKm),
-              (normalized) => {
-                if (this.store.phase() !== 'QUESTION') {
-                  return;
-                }
-                this.store.setDistanceKm(
-                  normalizedToDistanceKm(normalized, question.scale.minKm, question.scale.maxKm),
-                );
-              },
-            )
-          : null;
+      const gestures = (() => {
+        if (question.kind === 'distance' && activeMode instanceof DistanceMode) {
+          return new GestureController(
+            canvas,
+            distanceKmToNormalized(initialKm, question.scale.minKm, question.scale.maxKm),
+            (normalized) => {
+              if (this.store.phase() !== 'QUESTION') {
+                return;
+              }
+              this.store.setDistanceKm(
+                normalizedToDistanceKm(normalized, question.scale.minKm, question.scale.maxKm),
+              );
+            },
+          );
+        }
+        if (question.kind === 'speed' && activeMode instanceof SpeedMode) {
+          return new GestureController(canvas, activeMode.normalized, (normalized) => {
+            if (this.store.phase() === 'QUESTION') {
+              activeMode.setNormalizedValue(normalized);
+            }
+          });
+        }
+        return null;
+      })();
 
       sceneManager.start();
       destroyRef.onDestroy(() => {
@@ -118,7 +128,17 @@ export class SpaceCanvasComponent {
       if (!('mode' in engine)) {
         return;
       }
-      if (!(engine.mode instanceof DistanceMode) || engine.gestures === null) {
+      if (engine.gestures === null) {
+        return;
+      }
+
+      if (engine.mode instanceof SpeedMode) {
+        if (phase === 'REVEAL') {
+          engine.mode.reveal();
+        }
+        return;
+      }
+      if (!(engine.mode instanceof DistanceMode)) {
         return;
       }
 

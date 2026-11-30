@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { QUIZ_SESSION_LENGTH, QuizSessionStore } from '../../core/state/quiz-session.store';
 import { DistanceMode } from '../../engine/modes/distance-mode';
+import { SpeedMode } from '../../engine/modes/speed-mode';
 import type { RoundMode } from '../../engine/modes/round-mode.interface';
 import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
 import { ChoicePanelComponent } from '../hud/choice-panel.component';
@@ -34,10 +35,14 @@ export class QuizShellComponent {
 
   protected readonly roundMode = computed<RoundMode | null>(() => {
     const question = this.store.currentQuestion();
-    if (question?.kind !== 'distance') {
-      return null;
+    switch (question?.kind) {
+      case 'distance':
+        return new DistanceMode(question, question.scale.minKm);
+      case 'speed':
+        return new SpeedMode(question);
+      default:
+        return null;
     }
-    return new DistanceMode(question, question.scale.minKm);
   });
 
   protected exitGame(): void {

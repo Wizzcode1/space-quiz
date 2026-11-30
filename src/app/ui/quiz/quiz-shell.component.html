@@ -33,6 +33,11 @@
           }
           <app-distance-hud />
         }
+        @case ('speed') {
+          @if (roundMode(); as activeMode) {
+            <app-space-canvas [mode]="activeMode" />
+          }
+        }
         @case ('choice') {
           <app-choice-panel />
         }
