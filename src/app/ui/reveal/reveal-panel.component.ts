@@ -1,15 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-} from '@angular/core';
-import { GameStore } from '../../core/state/game.store';
-import {
-  convertKmToUnit,
-  formatDistance,
-  formatNumber,
-} from '../../core/math/unit-converter';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { QuizSessionStore } from '../../core/state/quiz-session.store';
+import { convertKmToUnit, formatDistance, formatNumber } from '../../core/math/unit-converter';
 
 @Component({
   selector: 'app-reveal-panel',
@@ -36,9 +27,7 @@ import {
         <p class="error">{{ errorText() }}</p>
         <p class="scale">{{ scaleText() }}</p>
 
-        <button type="button" class="again" (click)="playAgain()">
-          Zagraj ponownie
-        </button>
+        <button type="button" class="again" (click)="playAgain()">Zagraj ponownie</button>
       </section>
     }
   `,
@@ -127,19 +116,18 @@ import {
   `,
 })
 export class RevealPanelComponent {
-  private readonly store = inject(GameStore);
+  private readonly store = inject(QuizSessionStore);
 
   protected readonly result = computed(() =>
-    this.store.phase() === 'REVEAL' ? this.store.lastResult() : null,
+    this.store.phase() === 'REVEAL' ? this.store.currentResult()?.scoring : null,
   );
 
-  protected readonly guess = computed(() =>
-    formatDistance(this.store.currentDistanceKm(), 'km'),
-  );
+  protected readonly guess = computed(() => formatDistance(this.store.currentDistanceKm(), 'km'));
 
-  protected readonly actual = computed(() =>
-    formatDistance(this.store.round.targetDistanceKm, 'km'),
-  );
+  protected readonly actual = computed(() => {
+    const question = this.store.currentQuestion();
+    return question?.kind === 'distance' ? formatDistance(question.targetKm, 'km') : '';
+  });
 
   protected readonly errorText = computed(() => {
     const r = this.result();
@@ -157,14 +145,19 @@ export class RevealPanelComponent {
   });
 
   protected readonly scaleText = computed(() => {
-    const diameters = convertKmToUnit(
-      this.store.round.targetDistanceKm,
-      'earth_diameters',
-    );
+    const question = this.store.currentQuestion();
+    if (question?.kind !== 'distance') {
+      return '';
+    }
+    const diameters = convertKmToUnit(question.targetKm, 'earth_diameters');
     return `To około ${formatNumber(diameters, 1)} średnic Ziemi.`;
   });
 
   protected playAgain(): void {
-    this.store.resetRound();
+    if (this.store.currentIndex() === this.store.questions().length - 1) {
+      this.store.finish();
+      return;
+    }
+    this.store.next();
   }
 }

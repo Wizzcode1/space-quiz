@@ -1,11 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { GameStore } from '../../core/state/game.store';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import {
   convertKmToUnit,
   convertUnitToKm,
@@ -33,7 +27,7 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
   template: `
     <header class="top-bar">
       <p class="question">
-        Jak daleko jest {{ targetName }} od Ziemi?
+        {{ questionPrompt() }}
       </p>
     </header>
 
@@ -70,12 +64,7 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
           (blur)="stopEditing()"
           (keydown.enter)="blurTarget($event)"
         />
-        <button
-          type="button"
-          class="submit"
-          [disabled]="locked()"
-          (click)="submit()"
-        >
+        <button type="button" class="submit" [disabled]="locked()" (click)="submit()">
           Sprawdź
         </button>
       </div>
@@ -170,9 +159,8 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
   `,
 })
 export class DistanceHudComponent {
-  private readonly store = inject(GameStore);
+  private readonly store = inject(QuizSessionStore);
 
-  protected readonly targetName = 'Księżyc';
   protected readonly unitOptions = UNIT_OPTIONS;
 
   private readonly editing = signal(false);
@@ -180,12 +168,12 @@ export class DistanceHudComponent {
 
   protected readonly unit = computed<HudUnit>(() => {
     const selected = this.store.selectedUnit();
-    return UNIT_OPTIONS.some((o) => o.unit === selected)
-      ? (selected as HudUnit)
-      : 'km';
+    return UNIT_OPTIONS.some((o) => o.unit === selected) ? (selected as HudUnit) : 'km';
   });
 
-  protected readonly locked = computed(() => this.store.phase() !== 'GUESSING');
+  protected readonly questionPrompt = computed(() => this.store.currentQuestion()?.prompt ?? '');
+
+  protected readonly locked = computed(() => this.store.phase() !== 'QUESTION');
 
   protected readonly readout = computed(() =>
     formatDistance(this.store.currentDistanceKm(), this.unit()),
@@ -229,6 +217,9 @@ export class DistanceHudComponent {
   }
 
   protected submit(): void {
-    this.store.submitGuess();
+    this.store.answer({
+      kind: 'distance',
+      km: this.store.currentDistanceKm(),
+    });
   }
 }

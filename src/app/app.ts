@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { D01 } from './core/data/questions/distance.data';
+import { QuizSessionStore } from './core/state/quiz-session.store';
 import { SpaceCanvasComponent } from './ui/canvas/space-canvas.component';
 import { DistanceHudComponent } from './ui/hud/distance-hud.component';
 import { RevealPanelComponent } from './ui/reveal/reveal-panel.component';
@@ -10,4 +12,10 @@ import { RevealPanelComponent } from './ui/reveal/reveal-panel.component';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {}
+export class App {
+  private readonly session = inject(QuizSessionStore);
+
+  constructor() {
+    this.session.startSession([D01]);
+  }
+}

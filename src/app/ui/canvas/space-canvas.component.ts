@@ -9,11 +9,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { GameStore } from '../../core/state/game.store';
-import {
-  distanceKmToNormalized,
-  normalizedToDistanceKm,
-} from '../../core/math/log-scale';
+import { QuizSessionStore } from '../../core/state/quiz-session.store';
+import { distanceKmToNormalized, normalizedToDistanceKm } from '../../core/math/log-scale';
 import { DistanceMode } from '../../engine/modes/distance-mode';
 import { GestureController } from '../../engine/gesture-controller';
 import { SceneManager } from '../../engine/scene-manager';
@@ -46,16 +43,19 @@ const SYNC_EPSILON = 1e-6;
   `,
 })
 export class SpaceCanvasComponent {
-  private readonly store = inject(GameStore);
-  private readonly canvasRef =
-    viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly store = inject(QuizSessionStore);
+  private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly engine = signal<CanvasEngine | null>(null);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
-      const { minDistanceKm, maxDistanceKm } = this.store.round;
+      const question = this.store.currentQuestion();
+      if (question?.kind !== 'distance') {
+        throw new Error('SpaceCanvas requires an active distance question');
+      }
+      const { minKm, maxKm } = question.scale;
       const canvas = this.canvasRef().nativeElement;
       const initialKm = this.store.currentDistanceKm();
 
@@ -66,14 +66,12 @@ export class SpaceCanvasComponent {
 
       const gestures = new GestureController(
         canvas,
-        distanceKmToNormalized(initialKm, minDistanceKm, maxDistanceKm),
+        distanceKmToNormalized(initialKm, minKm, maxKm),
         (normalized) => {
-          if (this.store.phase() !== 'GUESSING') {
+          if (this.store.phase() !== 'QUESTION') {
             return;
           }
-          this.store.setDistanceKm(
-            normalizedToDistanceKm(normalized, minDistanceKm, maxDistanceKm),
-          );
+          this.store.setDistanceKm(normalizedToDistanceKm(normalized, minKm, maxKm));
         },
       );
 
@@ -95,17 +93,18 @@ export class SpaceCanvasComponent {
       }
 
       if (phase === 'REVEAL') {
+        engine.mode.setDistanceKm(distanceKm);
         engine.mode.reveal();
         return;
       }
 
-      const { minDistanceKm, maxDistanceKm } = this.store.round;
+      const question = this.store.currentQuestion();
+      if (question?.kind !== 'distance') {
+        return;
+      }
+      const { minKm, maxKm } = question.scale;
       engine.mode.setDistanceKm(distanceKm);
-      const normalized = distanceKmToNormalized(
-        distanceKm,
-        minDistanceKm,
-        maxDistanceKm,
-      );
+      const normalized = distanceKmToNormalized(distanceKm, minKm, maxKm);
       // Skip echoes of the gesture's own value so an active drag isn't cancelled.
       if (Math.abs(engine.gestures.normalizedValue - normalized) > SYNC_EPSILON) {
         engine.gestures.setNormalizedValue(normalized);
