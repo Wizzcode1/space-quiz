@@ -63,7 +63,7 @@ type Question = DistanceQuestion | SpeedQuestion | ChoiceQuestion | WhatIfQuesti
 ## Faza 4: PWA i dystrybucja QR
 > Można zrobić teraz (wczesny feedback na telefonie) — po Fazie 10 jest ponowny deploy (10.4).
 - [x] **4.1** Konfiguracja ikon PWA (192/512 + maskable), `theme-color` / `apple-mobile-web-app-status-bar-style`, `ngsw-config.json` (prefetch app shell, lazy dla assetów) i weryfikacja offline na buildzie produkcyjnym (Lighthouse PWA ≥ 90). (public/icons/icon-maskable-192x192.png, public/icons/icon-maskable-512x512.png, public/manifest.webmanifest, ngsw-config.json, src/index.html)
-- [ ] **4.2** Deploy na hosting HTTPS (np. Cloudflare Pages / Netlify), stały adres, skrypt `pnpm qr` generujący `qr.svg` z adresem aplikacji. (docs/DEPLOY.md, scripts/qr.mjs)
+- [x] **4.2** Deploy na hosting HTTPS (GitHub Pages), stały adres, skrypt `pnpm qr` generujący `qr.svg` z adresem aplikacji. (docs/DEPLOY.md, scripts/qr.mjs, .github/workflows/deploy-pages.yml, qr.svg)
 
 ## Faza 5: Model pytań i silnik sesji (czysty TS + Vitest)
 - [ ] **5.1** `core/questions/question.model.ts` — typy z sekcji „Model pytania”, `BodyRef`, `SpeedPresetId`, `ScenarioPresetId`, type guardy oraz `validateQuestion()` / `validateQuestionBank()` (unikalne ID, prefiks ID zgodny z `kind`, 4 opcje, `correctIndex` w zakresie, `target` w `scale`, długość `explanation`/`theory`) + testy. (src/app/core/questions/question.model.ts, src/app/core/questions/question.validator.ts, *.spec.ts)
