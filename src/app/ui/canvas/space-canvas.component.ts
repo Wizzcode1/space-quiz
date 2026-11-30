@@ -6,6 +6,7 @@ import {
   effect,
   ElementRef,
   inject,
+  input,
   signal,
   viewChild,
 } from '@angular/core';
@@ -19,6 +20,10 @@ interface CanvasEngine {
   readonly sceneManager: SceneManager;
   readonly mode: DistanceMode;
   readonly gestures: GestureController;
+}
+
+interface IdleCanvasEngine {
+  readonly sceneManager: SceneManager;
 }
 
 const SYNC_EPSILON = 1e-6;
@@ -45,21 +50,31 @@ const SYNC_EPSILON = 1e-6;
 export class SpaceCanvasComponent {
   private readonly store = inject(QuizSessionStore);
   private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
-  private readonly engine = signal<CanvasEngine | null>(null);
+  private readonly engine = signal<CanvasEngine | IdleCanvasEngine | null>(null);
+
+  readonly idle = input(false);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
+      const canvas = this.canvasRef().nativeElement;
+      const sceneManager = new SceneManager(canvas);
+      if (this.idle()) {
+        sceneManager.setIdleMode(true);
+        sceneManager.start();
+        destroyRef.onDestroy(() => sceneManager.dispose());
+        this.engine.set({ sceneManager });
+        return;
+      }
+
       const question = this.store.currentQuestion();
       if (question?.kind !== 'distance') {
         throw new Error('SpaceCanvas requires an active distance question');
       }
       const { minKm, maxKm } = question.scale;
-      const canvas = this.canvasRef().nativeElement;
       const initialKm = this.store.currentDistanceKm();
 
-      const sceneManager = new SceneManager(canvas);
       const mode = new DistanceMode(initialKm);
       mode.initialize(sceneManager);
       sceneManager.onFrame((delta) => mode.update(delta));
@@ -89,6 +104,9 @@ export class SpaceCanvasComponent {
       const phase = this.store.phase();
       const distanceKm = this.store.currentDistanceKm();
       if (engine === null) {
+        return;
+      }
+      if (!('mode' in engine)) {
         return;
       }
 

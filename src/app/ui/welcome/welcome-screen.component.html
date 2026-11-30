@@ -1,0 +1,38 @@
+<app-space-canvas class="background" [idle]="true" aria-hidden="true" />
+
+<main class="welcome">
+  <section class="intro" aria-labelledby="welcome-title">
+    <p class="eyebrow">Kosmiczny quiz skali</p>
+    <h1 id="welcome-title">Jak wielki jest <span>kosmos?</span></h1>
+    <p class="lead">Oceń odległości, prędkości i rozmiary bezpośrednio w przestrzeni 3D.</p>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Zasady</h2>
+    <ol>
+      <li>
+        <span class="rule-number">01</span>
+        <p><strong>5 pytań</strong><small>Jedna krótka sesja</small></p>
+      </li>
+      <li>
+        <span class="rule-number">02</span>
+        <p><strong>4 typy zadań</strong><small>Skala, wybór, prędkość i scenariusze</small></p>
+      </li>
+      <li>
+        <span class="rule-number">03</span>
+        <p><strong>maks. 5000 pkt</strong><small>Im precyzyjniej, tym więcej punktów</small></p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="actions">
+    <p class="record">
+      <span>Twój rekord</span>
+      <output>{{ bestScore() }} pkt</output>
+    </p>
+    <button type="button" (click)="startGame()">
+      <span>Start</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </section>
+</main>

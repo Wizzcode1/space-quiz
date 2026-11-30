@@ -7,6 +7,7 @@ const STAR_FIELD_RADIUS = 5_000_000;
 const CAMERA_NEAR = 1;
 const CAMERA_FAR = 20_000_000;
 const MAX_DELTA_SECONDS = 0.1;
+const CAMERA_Z = 1000;
 
 export class SceneManager {
   readonly scene = new THREE.Scene();
@@ -21,6 +22,10 @@ export class SceneManager {
   private readonly lights: THREE.Light[];
   private animationFrameId: number | null = null;
   private disposed = false;
+  private idleMode = false;
+  private idleMotionEnabled = true;
+  private idleElapsedSeconds = 0;
+  private motionPreference: MediaQueryList | null = null;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
@@ -28,7 +33,7 @@ export class SceneManager {
     this.renderer.setClearColor(0x05070e, 1);
 
     this.camera = new THREE.PerspectiveCamera(45, 1, CAMERA_NEAR, CAMERA_FAR);
-    this.camera.position.set(0, 0, 1000);
+    this.camera.position.set(0, 0, CAMERA_Z);
 
     const ambient = new THREE.AmbientLight(0xffffff, 0.35);
     const sun = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -71,6 +76,26 @@ export class SceneManager {
     return () => this.frameCallbacks.delete(callback);
   }
 
+  setIdleMode(enabled: boolean): void {
+    this.idleMode = enabled;
+    this.idleElapsedSeconds = 0;
+
+    if (enabled && this.motionPreference === null && typeof window.matchMedia === 'function') {
+      this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.motionPreference.addEventListener('change', this.onMotionPreferenceChange);
+    }
+    if (!enabled && this.motionPreference !== null) {
+      this.motionPreference.removeEventListener('change', this.onMotionPreferenceChange);
+      this.motionPreference = null;
+    }
+
+    this.idleMotionEnabled = this.motionPreference?.matches !== true;
+    if (!enabled || !this.idleMotionEnabled) {
+      this.camera.position.set(0, 0, CAMERA_Z);
+      this.camera.lookAt(0, 0, 0);
+    }
+  }
+
   dispose(): void {
     if (this.disposed) {
       return;
@@ -79,9 +104,14 @@ export class SceneManager {
     this.stop();
     this.resizeObserver.disconnect();
     this.frameCallbacks.clear();
+    this.setIdleMode(false);
 
     this.scene.traverse((object) => {
-      if (object instanceof THREE.Mesh || object instanceof THREE.Points || object instanceof THREE.Line) {
+      if (
+        object instanceof THREE.Mesh ||
+        object instanceof THREE.Points ||
+        object instanceof THREE.Line
+      ) {
         object.geometry.dispose();
         const materials: THREE.Material[] = Array.isArray(object.material)
           ? object.material
@@ -99,9 +129,28 @@ export class SceneManager {
   private readonly tick = (): void => {
     this.animationFrameId = requestAnimationFrame(this.tick);
     const delta = Math.min(this.clock.getDelta(), MAX_DELTA_SECONDS);
+    this.updateIdleCamera(delta);
     this.frameCallbacks.forEach((callback) => callback(delta));
     this.renderer.render(this.scene, this.camera);
   };
+
+  private readonly onMotionPreferenceChange = (event: MediaQueryListEvent): void => {
+    this.idleMotionEnabled = !event.matches;
+    if (!this.idleMotionEnabled) {
+      this.camera.position.set(0, 0, CAMERA_Z);
+      this.camera.lookAt(0, 0, 0);
+    }
+  };
+
+  private updateIdleCamera(deltaSeconds: number): void {
+    if (!this.idleMode || !this.idleMotionEnabled) {
+      return;
+    }
+    this.idleElapsedSeconds += deltaSeconds;
+    this.camera.position.x = Math.sin(this.idleElapsedSeconds * 0.05) * 50;
+    this.camera.position.y = Math.sin(this.idleElapsedSeconds * 0.03) * 25;
+    this.camera.lookAt(0, 0, 0);
+  }
 
   private resize(): void {
     const width = this.canvas.clientWidth;
