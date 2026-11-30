@@ -45,4 +45,8 @@ export class ScenarioPresetRegistry {
   }
 }
 
-export const scenarioPresetRegistry = new ScenarioPresetRegistry();
+export const scenarioPresetRegistry = new ScenarioPresetRegistry([
+  ['binary-merger', () => import('./presets/binary-merger')],
+  ['tidal-disruption', () => import('./presets/tidal-disruption')],
+  ['stellar-collapse', () => import('./presets/stellar-collapse')],
+]);
