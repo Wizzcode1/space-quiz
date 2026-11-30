@@ -1,3 +1,5 @@
-<app-space-canvas />
-<app-distance-hud />
-<app-reveal-panel />
+@if (session.phase() === 'WELCOME') {
+  <app-welcome-screen (start)="startGame()" />
+} @else {
+  <app-quiz-shell />
+}

@@ -1,0 +1,47 @@
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { QUIZ_SESSION_LENGTH, QuizSessionStore } from '../../core/state/quiz-session.store';
+import { DistanceMode } from '../../engine/modes/distance-mode';
+import type { RoundMode } from '../../engine/modes/round-mode.interface';
+import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
+import { DistanceHudComponent } from '../hud/distance-hud.component';
+import { RevealPanelComponent } from '../reveal/reveal-panel.component';
+
+@Component({
+  selector: 'app-quiz-shell',
+  imports: [SpaceCanvasComponent, DistanceHudComponent, RevealPanelComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './quiz-shell.component.html',
+  styleUrl: './quiz-shell.component.scss',
+})
+export class QuizShellComponent {
+  private readonly store = inject(QuizSessionStore);
+
+  protected readonly currentQuestions = computed(() => {
+    const question = this.store.currentQuestion();
+    return question === null ? [] : [question];
+  });
+
+  protected readonly progressLabel = computed(
+    () => `${this.store.currentIndex() + 1} / ${QUIZ_SESSION_LENGTH}`,
+  );
+
+  protected readonly progressPercent = computed(
+    () => ((this.store.currentIndex() + 1) / QUIZ_SESSION_LENGTH) * 100,
+  );
+
+  protected readonly totalScore = this.store.totalScore;
+
+  protected readonly roundMode = computed<RoundMode | null>(() => {
+    const question = this.store.currentQuestion();
+    if (question?.kind !== 'distance') {
+      return null;
+    }
+    return new DistanceMode(question.scale.minKm);
+  });
+
+  protected exitGame(): void {
+    if (window.confirm('Czy na pewno chcesz zakończyć quiz i wrócić do menu?')) {
+      this.store.backToMenu();
+    }
+  }
+}

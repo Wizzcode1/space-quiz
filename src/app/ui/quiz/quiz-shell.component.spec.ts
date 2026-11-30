@@ -1,0 +1,84 @@
+import { Component, input } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { D01 } from '../../core/data/questions/distance.data';
+import { QuizSessionStore } from '../../core/state/quiz-session.store';
+import type { RoundMode } from '../../engine/modes/round-mode.interface';
+import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
+import { QuizShellComponent } from './quiz-shell.component';
+
+@Component({
+  selector: 'app-space-canvas',
+  template: '',
+})
+class SpaceCanvasStub {
+  readonly idle = input(false);
+  readonly mode = input<RoundMode | null>(null);
+}
+
+describe('QuizShellComponent', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [QuizShellComponent],
+    })
+      .overrideComponent(QuizShellComponent, {
+        remove: { imports: [SpaceCanvasComponent] },
+        add: { imports: [SpaceCanvasStub] },
+      })
+      .compileComponents();
+  });
+
+  it('shows session progress, score and the active question HUD', async () => {
+    const store = TestBed.inject(QuizSessionStore);
+    store.startSession([D01]);
+
+    const fixture = TestBed.createComponent(QuizShellComponent);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.textContent).toContain('1 / 5');
+    expect(element.textContent).toContain('0 pkt');
+    expect(element.textContent).toContain(D01.prompt);
+    expect(element.querySelector('app-space-canvas')).toBeTruthy();
+
+    store.answer({ kind: 'distance', km: D01.targetKm });
+    await fixture.whenStable();
+    expect(element.textContent).toContain('1000 pkt');
+  });
+
+  it('replaces the canvas mode when the question changes', async () => {
+    const store = TestBed.inject(QuizSessionStore);
+    const secondQuestion = { ...D01, id: 'D02' };
+    store.startSession([D01, secondQuestion]);
+    const fixture = TestBed.createComponent(QuizShellComponent);
+    await fixture.whenStable();
+
+    const firstCanvas = fixture.debugElement.query(
+      (candidate) => candidate.componentInstance instanceof SpaceCanvasStub,
+    ).componentInstance as SpaceCanvasStub;
+    const firstMode = firstCanvas.mode();
+
+    store.answer({ kind: 'distance', km: D01.targetKm });
+    store.next();
+    await fixture.whenStable();
+
+    const secondCanvas = fixture.debugElement.query(
+      (candidate) => candidate.componentInstance instanceof SpaceCanvasStub,
+    ).componentInstance as SpaceCanvasStub;
+    expect(secondCanvas.mode()).not.toBe(firstMode);
+  });
+
+  it('returns to the menu only after exit confirmation', async () => {
+    const store = TestBed.inject(QuizSessionStore);
+    store.startSession([D01]);
+    const fixture = TestBed.createComponent(QuizShellComponent);
+    await fixture.whenStable();
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.exit')!.click();
+    expect(store.phase()).toBe('QUESTION');
+
+    confirm.mockReturnValue(true);
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.exit')!.click();
+    expect(store.phase()).toBe('WELCOME');
+  });
+});

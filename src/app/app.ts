@@ -1,21 +1,20 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { D01 } from './core/data/questions/distance.data';
 import { QuizSessionStore } from './core/state/quiz-session.store';
-import { SpaceCanvasComponent } from './ui/canvas/space-canvas.component';
-import { DistanceHudComponent } from './ui/hud/distance-hud.component';
-import { RevealPanelComponent } from './ui/reveal/reveal-panel.component';
+import { QuizShellComponent } from './ui/quiz/quiz-shell.component';
+import { WelcomeScreenComponent } from './ui/welcome/welcome-screen.component';
 
 @Component({
-  imports: [SpaceCanvasComponent, DistanceHudComponent, RevealPanelComponent],
+  imports: [WelcomeScreenComponent, QuizShellComponent],
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {
-  private readonly session = inject(QuizSessionStore);
+  protected readonly session = inject(QuizSessionStore);
 
-  constructor() {
+  protected startGame(): void {
     this.session.startSession([D01]);
   }
 }

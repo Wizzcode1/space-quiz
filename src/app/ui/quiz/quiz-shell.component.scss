@@ -1,0 +1,136 @@
+:host {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  color: #f3f6ff;
+  font-family: system-ui, sans-serif;
+}
+
+.quiz,
+.question-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.session-bar {
+  position: absolute;
+  z-index: 5;
+  top: calc(env(safe-area-inset-top) + 0.5rem);
+  right: calc(env(safe-area-inset-right) + 0.75rem);
+  left: calc(env(safe-area-inset-left) + 0.75rem);
+  display: grid;
+  grid-template-columns: auto minmax(7rem, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.exit {
+  min-height: 2.75rem;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.65rem;
+  background: rgba(8, 12, 28, 0.8);
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.progress {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #79a6ff;
+  transition: width 200ms ease-out;
+}
+
+.score {
+  margin: 0;
+  min-width: 4.4rem;
+  text-align: right;
+}
+
+.score span,
+.score output {
+  display: block;
+}
+
+.score span {
+  color: rgba(243, 246, 255, 0.58);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.score output {
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.question-stage {
+  overflow: hidden;
+}
+
+.question-stage > app-distance-hud {
+  box-sizing: border-box;
+  padding-top: calc(env(safe-area-inset-top) + 3.75rem);
+}
+
+.unsupported {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(80%, 24rem);
+  margin: 0;
+  padding: 1rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.8rem;
+  background: rgba(8, 12, 28, 0.8);
+  text-align: center;
+}
+
+button:focus-visible {
+  outline: 3px solid #79a6ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .question-stage {
+    animation: question-in 240ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-track span {
+    transition: none;
+  }
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+  }
+}

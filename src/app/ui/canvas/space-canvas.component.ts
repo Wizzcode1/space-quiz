@@ -13,13 +13,14 @@ import {
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import { distanceKmToNormalized, normalizedToDistanceKm } from '../../core/math/log-scale';
 import { DistanceMode } from '../../engine/modes/distance-mode';
+import type { RoundMode } from '../../engine/modes/round-mode.interface';
 import { GestureController } from '../../engine/gesture-controller';
 import { SceneManager } from '../../engine/scene-manager';
 
 interface CanvasEngine {
   readonly sceneManager: SceneManager;
-  readonly mode: DistanceMode;
-  readonly gestures: GestureController;
+  readonly mode: RoundMode;
+  readonly gestures: GestureController | null;
 }
 
 interface IdleCanvasEngine {
@@ -53,6 +54,7 @@ export class SpaceCanvasComponent {
   private readonly engine = signal<CanvasEngine | IdleCanvasEngine | null>(null);
 
   readonly idle = input(false);
+  readonly mode = input<RoundMode | null>(null);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -69,34 +71,41 @@ export class SpaceCanvasComponent {
       }
 
       const question = this.store.currentQuestion();
-      if (question?.kind !== 'distance') {
-        throw new Error('SpaceCanvas requires an active distance question');
+      if (question === null) {
+        throw new Error('SpaceCanvas requires an active question');
       }
-      const { minKm, maxKm } = question.scale;
+      const activeMode = this.mode();
+      if (activeMode === null) {
+        throw new Error('SpaceCanvas requires an active round mode');
+      }
       const initialKm = this.store.currentDistanceKm();
 
-      const mode = new DistanceMode(initialKm);
-      mode.initialize(sceneManager);
-      sceneManager.onFrame((delta) => mode.update(delta));
+      activeMode.initialize(sceneManager);
+      sceneManager.onFrame((delta) => activeMode.update(delta));
 
-      const gestures = new GestureController(
-        canvas,
-        distanceKmToNormalized(initialKm, minKm, maxKm),
-        (normalized) => {
-          if (this.store.phase() !== 'QUESTION') {
-            return;
-          }
-          this.store.setDistanceKm(normalizedToDistanceKm(normalized, minKm, maxKm));
-        },
-      );
+      const gestures =
+        question.kind === 'distance' && activeMode instanceof DistanceMode
+          ? new GestureController(
+              canvas,
+              distanceKmToNormalized(initialKm, question.scale.minKm, question.scale.maxKm),
+              (normalized) => {
+                if (this.store.phase() !== 'QUESTION') {
+                  return;
+                }
+                this.store.setDistanceKm(
+                  normalizedToDistanceKm(normalized, question.scale.minKm, question.scale.maxKm),
+                );
+              },
+            )
+          : null;
 
       sceneManager.start();
       destroyRef.onDestroy(() => {
-        gestures.dispose();
-        mode.dispose();
+        gestures?.dispose();
+        activeMode.dispose();
         sceneManager.dispose();
       });
-      this.engine.set({ sceneManager, mode, gestures });
+      this.engine.set({ sceneManager, mode: activeMode, gestures });
     });
 
     effect(() => {
@@ -107,6 +116,9 @@ export class SpaceCanvasComponent {
         return;
       }
       if (!('mode' in engine)) {
+        return;
+      }
+      if (!(engine.mode instanceof DistanceMode) || engine.gestures === null) {
         return;
       }
 

@@ -1,0 +1,44 @@
+<section class="quiz" aria-label="Sesja quizu">
+  <header class="session-bar">
+    <button type="button" class="exit" aria-label="Wyjdź do menu" (click)="exitGame()">
+      Wyjdź
+    </button>
+
+    <div class="progress">
+      <span>{{ progressLabel() }}</span>
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Postęp quizu"
+        [attr.aria-valuenow]="progressPercent()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <span [style.width.%]="progressPercent()"></span>
+      </div>
+    </div>
+
+    <p class="score">
+      <span>Wynik</span>
+      <output>{{ totalScore() }} pkt</output>
+    </p>
+  </header>
+
+  @for (question of currentQuestions(); track question.id) {
+    <section class="question-stage" [attr.data-question-id]="question.id">
+      @switch (question.kind) {
+        @case ('distance') {
+          @if (roundMode(); as activeMode) {
+            <app-space-canvas [mode]="activeMode" />
+          }
+          <app-distance-hud />
+        }
+        @default {
+          <p class="unsupported">Tryb dla tego typu pytania nie jest jeszcze dostępny.</p>
+        }
+      }
+
+      <app-reveal-panel />
+    </section>
+  }
+</section>
