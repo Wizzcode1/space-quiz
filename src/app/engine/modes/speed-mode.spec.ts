@@ -76,7 +76,7 @@ describe('SpeedMode', () => {
     expect(mode.timeCompressionLabel).toBe('1 s = 1 h');
   });
 
-  it('rejects invalid scales and unsupported presets', () => {
+  it('rejects invalid scales', () => {
     expect(
       () =>
         new SpeedMode({
@@ -85,12 +85,16 @@ describe('SpeedMode', () => {
           scale: { minKmS: 10, maxKmS: 1 },
         }),
     ).toThrow(RangeError);
-    expect(
-      () =>
-        new SpeedMode({
-          ...question,
-          preset: 'orbiting-body',
-        }),
-    ).toThrow(/not supported/);
+  });
+
+  it('creates all supported speed presets with preset-specific compression', () => {
+    const orbiting = new SpeedMode({ ...question, preset: 'orbiting-body' });
+    const linear = new SpeedMode({ ...question, preset: 'linear-flyby' });
+    modes.push(orbiting, linear);
+
+    expect(orbiting.timeCompression).toBeGreaterThan(0);
+    expect(orbiting.timeCompressionLabel).toMatch(/^1 s = /);
+    expect(linear.timeCompression).toBeGreaterThan(0);
+    expect(linear.timeCompressionLabel).toMatch(/^1 s = /);
   });
 });

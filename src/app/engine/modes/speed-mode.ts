@@ -2,17 +2,16 @@ import type { SpeedQuestion } from '../../core/questions/question.model';
 import { normalizedToValue, valueToNormalized } from '../../core/math/log-scale';
 import type { SceneManager } from '../scene-manager';
 import type { RoundMode } from './round-mode.interface';
-import {
-  RotatingBodyPreset,
-  ROTATING_BODY_TIME_LABEL,
-  ROTATING_BODY_TIME_COMPRESSION,
-} from './speed-presets/rotating-body';
+import { RotatingBodyPreset } from './speed-presets/rotating-body';
+import type { SpeedPreset } from './speed-presets/speed-preset.interface';
+import { OrbitingBodyPreset } from './speed-presets/orbiting-body';
+import { LinearFlybyPreset } from './speed-presets/linear-flyby';
 
 export class SpeedMode implements RoundMode {
-  readonly timeCompression = ROTATING_BODY_TIME_COMPRESSION;
-  readonly timeCompressionLabel = ROTATING_BODY_TIME_LABEL;
+  readonly timeCompression: number;
+  readonly timeCompressionLabel: string;
 
-  private readonly preset: RotatingBodyPreset;
+  private readonly preset: SpeedPreset;
   private normalizedValue: number;
   private sceneManager: SceneManager | null = null;
   private revealing = false;
@@ -26,12 +25,10 @@ export class SpeedMode implements RoundMode {
     if (!Number.isFinite(initialNormalized)) {
       throw new RangeError('initialNormalized must be finite');
     }
-    if (question.preset !== 'rotating-body') {
-      throw new RangeError(`Speed preset "${question.preset}" is not supported by SpeedMode`);
-    }
-
     this.normalizedValue = Math.min(1, Math.max(0, initialNormalized));
-    this.preset = new RotatingBodyPreset(question.subject);
+    this.preset = this.createPreset();
+    this.timeCompression = this.preset.timeCompression;
+    this.timeCompressionLabel = this.preset.timeCompressionLabel;
   }
 
   get normalized(): number {
@@ -114,6 +111,21 @@ export class SpeedMode implements RoundMode {
       return minKmS + normalized * (maxKmS - minKmS);
     }
     return normalizedToValue(normalized, minKmS, maxKmS);
+  }
+
+  private createPreset(): SpeedPreset {
+    switch (this.question.preset) {
+      case 'rotating-body':
+        return new RotatingBodyPreset(this.question.subject);
+      case 'orbiting-body':
+        return new OrbitingBodyPreset(this.question.subject, this.question.targetKmS);
+      case 'linear-flyby':
+        return new LinearFlybyPreset(this.question.subject, this.question.targetKmS);
+      default:
+        throw new RangeError(
+          `Speed preset "${this.question.preset}" is not supported by SpeedMode`,
+        );
+    }
   }
 
   private normalizedFromSpeed(speedKmS: number): number {

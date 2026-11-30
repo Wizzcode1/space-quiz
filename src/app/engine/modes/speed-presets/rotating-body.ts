@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { BodyRef } from '../../../core/questions/question.model';
 import { BodyFactory } from '../../bodies/body-factory';
+import type { SpeedPreset } from './speed-preset.interface';
 
 const SECONDS_PER_HOUR = 3_600;
 const CAMERA_MARGIN = 3.8;
@@ -11,7 +12,10 @@ const LATITUDES_DEGREES = [0, 52] as const;
 export const ROTATING_BODY_TIME_COMPRESSION = SECONDS_PER_HOUR;
 export const ROTATING_BODY_TIME_LABEL = '1 s = 1 h';
 
-export class RotatingBodyPreset {
+export class RotatingBodyPreset implements SpeedPreset {
+  readonly timeCompression = ROTATING_BODY_TIME_COMPRESSION;
+  readonly timeCompressionLabel = ROTATING_BODY_TIME_LABEL;
+
   private readonly bodyFactory = new BodyFactory();
   private readonly root = new THREE.Group();
   private readonly bodyPivot = new THREE.Group();
