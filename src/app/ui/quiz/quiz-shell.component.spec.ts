@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { D01 } from '../../core/data/questions/distance.data';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import type { RoundMode } from '../../engine/modes/round-mode.interface';
+import type { ChoiceQuestion } from '../../core/questions/question.model';
 import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
 import { QuizShellComponent } from './quiz-shell.component';
 
@@ -14,6 +15,18 @@ class SpaceCanvasStub {
   readonly idle = input(false);
   readonly mode = input<RoundMode | null>(null);
 }
+
+const choiceQuestion: ChoiceQuestion = {
+  id: 'C01',
+  kind: 'choice',
+  category: 'solar-system',
+  difficulty: 1,
+  prompt: 'Która planeta jest największa?',
+  explanation: 'Jowisz jest największą planetą.',
+  source: 'https://science.nasa.gov/jupiter/',
+  options: ['Mars', 'Jowisz', 'Wenus', 'Merkury'],
+  correctIndex: 1,
+};
 
 describe('QuizShellComponent', () => {
   beforeEach(async () => {
@@ -65,6 +78,18 @@ describe('QuizShellComponent', () => {
       (candidate) => candidate.componentInstance instanceof SpaceCanvasStub,
     ).componentInstance as SpaceCanvasStub;
     expect(secondCanvas.mode()).not.toBe(firstMode);
+  });
+
+  it('uses the choice panel for choice questions', async () => {
+    const store = TestBed.inject(QuizSessionStore);
+    store.startSession([choiceQuestion]);
+    const fixture = TestBed.createComponent(QuizShellComponent);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('app-choice-panel')).toBeTruthy();
+    expect(element.textContent).toContain(choiceQuestion.prompt);
+    expect(element.querySelectorAll('.answer')).toHaveLength(4);
   });
 
   it('returns to the menu only after exit confirmation', async () => {

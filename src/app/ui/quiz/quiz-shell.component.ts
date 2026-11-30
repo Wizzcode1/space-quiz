@@ -3,12 +3,13 @@ import { QUIZ_SESSION_LENGTH, QuizSessionStore } from '../../core/state/quiz-ses
 import { DistanceMode } from '../../engine/modes/distance-mode';
 import type { RoundMode } from '../../engine/modes/round-mode.interface';
 import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
+import { ChoicePanelComponent } from '../hud/choice-panel.component';
 import { DistanceHudComponent } from '../hud/distance-hud.component';
 import { RevealPanelComponent } from '../reveal/reveal-panel.component';
 
 @Component({
   selector: 'app-quiz-shell',
-  imports: [SpaceCanvasComponent, DistanceHudComponent, RevealPanelComponent],
+  imports: [SpaceCanvasComponent, ChoicePanelComponent, DistanceHudComponent, RevealPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quiz-shell.component.html',
   styleUrl: './quiz-shell.component.scss',
