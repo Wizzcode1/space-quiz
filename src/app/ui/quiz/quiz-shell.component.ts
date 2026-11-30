@@ -37,7 +37,7 @@ export class QuizShellComponent {
     if (question?.kind !== 'distance') {
       return null;
     }
-    return new DistanceMode(question.scale.minKm);
+    return new DistanceMode(question, question.scale.minKm);
   });
 
   protected exitGame(): void {

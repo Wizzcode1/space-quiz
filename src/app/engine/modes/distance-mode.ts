@@ -1,46 +1,38 @@
 import * as THREE from 'three';
-import { D01 } from '../../core/data/questions/distance.data';
-import type { BodyRef } from '../../core/questions/question.model';
+import type { BodyRef, DistanceQuestion } from '../../core/questions/question.model';
+import { distanceKmToNormalized } from '../../core/math/log-scale';
 import type { RoundMode } from './round-mode.interface';
 import type { SceneManager } from '../scene-manager';
 
 const SPHERE_SEGMENTS = 48;
 const CAMERA_MARGIN = 1.12;
-const MARKER_THRESHOLD_PX = 8;
+const MARKER_THRESHOLD_PX = 1;
 const MARKER_RADIUS_PX = 5;
+const LABEL_HEIGHT_PX = 18;
+const LABEL_OFFSET_PX = 14;
 const REVEAL_DURATION_SECONDS = 1.5;
+const DEFAULT_BODY_COLOR = 0x999da6;
 
-function requireRadius(body: BodyRef): number {
-  if (body.radiusKm === undefined) {
-    throw new TypeError(`Body "${body.id}" requires radiusKm for DistanceMode`);
-  }
-  return body.radiusKm;
+interface BodyVisual {
+  readonly reference: BodyRef;
+  readonly radiusKm: number;
+  readonly mesh: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
+  readonly marker: THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial>;
+  label: THREE.Sprite | null;
+  labelTexture: THREE.CanvasTexture | null;
 }
 
-const EARTH_RADIUS_KM = requireRadius(D01.bodies[0]);
-const MOON_RADIUS_KM = requireRadius(D01.bodies[1]);
+function bodyRadius(body: BodyRef): number {
+  const radiusKm = body.radiusKm ?? 0;
+  if (!Number.isFinite(radiusKm) || radiusKm < 0) {
+    throw new RangeError(`Body "${body.id}" radiusKm must be a non-negative finite number`);
+  }
+  return radiusKm;
+}
 
 export class DistanceMode implements RoundMode {
-  private readonly earthGeometry = new THREE.SphereGeometry(
-    EARTH_RADIUS_KM,
-    SPHERE_SEGMENTS,
-    SPHERE_SEGMENTS,
-  );
-  private readonly earthMaterial = new THREE.MeshStandardMaterial({
-    color: 0x238b83,
-    roughness: 0.82,
-    metalness: 0,
-  });
-  private readonly moonGeometry = new THREE.SphereGeometry(
-    MOON_RADIUS_KM,
-    SPHERE_SEGMENTS,
-    SPHERE_SEGMENTS,
-  );
-  private readonly moonMaterial = new THREE.MeshStandardMaterial({
-    color: 0x999da6,
-    roughness: 0.92,
-    metalness: 0,
-  });
+  private readonly first: BodyVisual;
+  private readonly second: BodyVisual;
   private readonly ghostMaterial = new THREE.MeshStandardMaterial({
     color: 0xd8dce4,
     roughness: 0.92,
@@ -49,9 +41,7 @@ export class DistanceMode implements RoundMode {
     opacity: 0.28,
     depthWrite: false,
   });
-  private readonly earth = new THREE.Mesh(this.earthGeometry, this.earthMaterial);
-  private readonly moon = new THREE.Mesh(this.moonGeometry, this.moonMaterial);
-  private readonly moonGhost = new THREE.Mesh(this.moonGeometry, this.ghostMaterial);
+  private readonly secondGhost: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
   private readonly revealLineGeometry = new THREE.BufferGeometry();
   private readonly revealLineMaterial = new THREE.LineBasicMaterial({
     color: 0xd8dce4,
@@ -61,17 +51,22 @@ export class DistanceMode implements RoundMode {
   });
   private readonly revealLinePositions = new THREE.Float32BufferAttribute(new Float32Array(9), 3);
   private readonly revealLine = new THREE.Line(this.revealLineGeometry, this.revealLineMaterial);
-  private readonly earthMarker = this.createMarker(0x6bbaff);
-  private readonly moonMarker = this.createMarker(0xd8dce4);
   private sceneManager: SceneManager | null = null;
   private distanceKm: number;
   private revealElapsedSeconds = 0;
   private revealing = false;
   private disposed = false;
 
-  constructor(initialDistanceKm = D01.scale.minKm) {
+  constructor(
+    private readonly question: Readonly<DistanceQuestion>,
+    initialDistanceKm = question.scale.minKm,
+  ) {
+    this.assertScale();
+    this.first = this.createBody(question.bodies[0]);
+    this.second = this.createBody(question.bodies[1]);
+    this.secondGhost = new THREE.Mesh(this.second.mesh.geometry, this.ghostMaterial);
     this.distanceKm = this.clampDistance(initialDistanceKm);
-    this.moonGhost.visible = false;
+    this.secondGhost.visible = false;
     this.revealLine.visible = false;
     this.revealLineGeometry.setAttribute('position', this.revealLinePositions);
   }
@@ -85,13 +80,17 @@ export class DistanceMode implements RoundMode {
     }
 
     this.sceneManager = sceneManager;
+    this.initializeBodyLabel(this.first);
+    this.initializeBodyLabel(this.second);
     sceneManager.scene.add(
-      this.earth,
-      this.moon,
-      this.moonGhost,
+      this.first.mesh,
+      this.second.mesh,
+      this.secondGhost,
       this.revealLine,
-      this.earthMarker,
-      this.moonMarker,
+      this.first.marker,
+      this.second.marker,
+      this.first.label!,
+      this.second.label!,
     );
     this.positionBodies();
     this.update(0);
@@ -100,7 +99,7 @@ export class DistanceMode implements RoundMode {
   setDistanceKm(distanceKm: number): void {
     this.distanceKm = this.clampDistance(distanceKm);
     this.revealing = false;
-    this.moonGhost.visible = false;
+    this.secondGhost.visible = false;
     this.revealLine.visible = false;
     this.positionBodies();
   }
@@ -118,8 +117,8 @@ export class DistanceMode implements RoundMode {
 
     this.revealing = true;
     this.revealElapsedSeconds = 0;
-    this.moonGhost.position.copy(this.moon.position);
-    this.moonGhost.visible = true;
+    this.secondGhost.position.copy(this.second.mesh.position);
+    this.secondGhost.visible = this.second.radiusKm > 0;
     this.revealLine.visible = true;
     this.updateRevealLine();
   }
@@ -144,30 +143,7 @@ export class DistanceMode implements RoundMode {
       return;
     }
 
-    const halfWidth = this.distanceKm / 2 + EARTH_RADIUS_KM;
-    const requiredDistance = Math.max(
-      halfWidth / Math.tan(horizontalHalfFov),
-      EARTH_RADIUS_KM / Math.tan(verticalHalfFov),
-    );
-    camera.position.set(0, 0, requiredDistance * CAMERA_MARGIN);
-    camera.lookAt(0, 0, 0);
-
-    this.updateMarker(
-      this.earthMarker,
-      EARTH_RADIUS_KM,
-      this.earth.position,
-      viewport.y,
-      verticalHalfFov,
-      camera,
-    );
-    this.updateMarker(
-      this.moonMarker,
-      MOON_RADIUS_KM,
-      this.moon.position,
-      viewport.y,
-      verticalHalfFov,
-      camera,
-    );
+    this.frameCamera(viewport.y, verticalHalfFov, horizontalHalfFov);
   }
 
   dispose(): void {
@@ -177,32 +153,36 @@ export class DistanceMode implements RoundMode {
     this.disposed = true;
     const scene = this.sceneManager?.scene;
     scene?.remove(
-      this.earth,
-      this.moon,
-      this.moonGhost,
+      this.first.mesh,
+      this.second.mesh,
+      this.secondGhost,
       this.revealLine,
-      this.earthMarker,
-      this.moonMarker,
+      this.first.marker,
+      this.second.marker,
     );
-    this.earthGeometry.dispose();
-    this.earthMaterial.dispose();
-    this.moonGeometry.dispose();
-    this.moonMaterial.dispose();
+    if (this.first.label !== null) {
+      scene?.remove(this.first.label);
+    }
+    if (this.second.label !== null) {
+      scene?.remove(this.second.label);
+    }
+
+    this.disposeBody(this.first);
+    this.disposeBody(this.second);
     this.ghostMaterial.dispose();
     this.revealLineGeometry.dispose();
     this.revealLineMaterial.dispose();
-    this.earthMarker.geometry.dispose();
-    this.earthMarker.material.dispose();
-    this.moonMarker.geometry.dispose();
-    this.moonMarker.material.dispose();
     this.sceneManager = null;
   }
 
   private positionBodies(): void {
-    this.earth.position.set(-this.distanceKm / 2, 0, 0);
-    this.moon.position.set(this.distanceKm / 2, 0, 0);
-    this.earthMarker.position.copy(this.earth.position);
-    this.moonMarker.position.copy(this.moon.position);
+    const distance = this.toFramedDistanceKm(this.distanceKm);
+    this.first.mesh.position.set(-distance / 2, 0, 0);
+    this.second.mesh.position.set(distance / 2, 0, 0);
+    this.first.marker.position.copy(this.first.mesh.position);
+    this.second.marker.position.copy(this.second.mesh.position);
+    this.first.label?.position.copy(this.first.mesh.position);
+    this.second.label?.position.copy(this.second.mesh.position);
   }
 
   private updateReveal(
@@ -218,87 +198,120 @@ export class DistanceMode implements RoundMode {
       1,
     );
     const easedProgress = progress * progress * (3 - 2 * progress);
-    const targetMoonX = this.earth.position.x + D01.targetKm;
-    this.moon.position.set(
-      THREE.MathUtils.lerp(this.moonGhost.position.x, targetMoonX, easedProgress),
+    const targetSecondX =
+      this.first.mesh.position.x + this.toFramedDistanceKm(this.question.targetKm);
+    this.second.mesh.position.set(
+      THREE.MathUtils.lerp(this.secondGhost.position.x, targetSecondX, easedProgress),
       0,
       0,
     );
-    this.moonMarker.position.copy(this.moon.position);
+    this.second.marker.position.copy(this.second.mesh.position);
     this.updateRevealLine();
 
-    const minX = Math.min(
-      this.earth.position.x - EARTH_RADIUS_KM,
-      this.moonGhost.position.x - MOON_RADIUS_KM,
-      this.moon.position.x - MOON_RADIUS_KM,
-    );
-    const maxX = Math.max(
-      this.earth.position.x + EARTH_RADIUS_KM,
-      this.moonGhost.position.x + MOON_RADIUS_KM,
-      this.moon.position.x + MOON_RADIUS_KM,
-    );
-    const centerX = (minX + maxX) / 2;
-    const halfWidth = (maxX - minX) / 2;
-    const requiredDistance = Math.max(
-      halfWidth / Math.tan(horizontalHalfFov),
-      EARTH_RADIUS_KM / Math.tan(verticalHalfFov),
-    );
+    this.frameCamera(viewportHeight, verticalHalfFov, horizontalHalfFov);
+  }
+
+  private frameCamera(
+    viewportHeight: number,
+    verticalHalfFov: number,
+    horizontalHalfFov: number,
+  ): void {
     const camera = this.sceneManager?.camera;
     if (camera === undefined) {
       return;
     }
-    camera.position.set(centerX, 0, requiredDistance * CAMERA_MARGIN);
+
+    const maxRadius = Math.max(this.first.radiusKm, this.second.radiusKm);
+    const logarithmicFrameDistance = this.question.scale.maxKm;
+    const minX = -logarithmicFrameDistance / 2 - this.first.radiusKm;
+    const maxX = logarithmicFrameDistance / 2 + this.second.radiusKm;
+    const centerX = (minX + maxX) / 2;
+    const halfWidth = Math.max((maxX - minX) / 2, maxRadius, Number.EPSILON);
+    const requiredDistance = Math.max(
+      halfWidth / Math.tan(horizontalHalfFov),
+      maxRadius / Math.tan(verticalHalfFov),
+    );
+    const cameraDistance = requiredDistance * CAMERA_MARGIN;
+
+    camera.position.set(centerX, 0, cameraDistance);
     camera.lookAt(centerX, 0, 0);
-    this.updateMarker(
-      this.earthMarker,
-      EARTH_RADIUS_KM,
-      this.earth.position,
-      viewportHeight,
-      verticalHalfFov,
-      camera,
-    );
-    this.updateMarker(
-      this.moonMarker,
-      MOON_RADIUS_KM,
-      this.moon.position,
-      viewportHeight,
-      verticalHalfFov,
-      camera,
-    );
+    camera.near = Math.max(cameraDistance * 0.05, 0.001);
+    camera.far = cameraDistance * 4 + maxRadius;
+    camera.updateProjectionMatrix();
+
+    this.updateBodyIndicators(this.first, viewportHeight, verticalHalfFov, camera);
+    this.updateBodyIndicators(this.second, viewportHeight, verticalHalfFov, camera);
   }
 
   private updateRevealLine(): void {
-    this.revealLinePositions.setXYZ(0, this.earth.position.x, 0, 0);
-    this.revealLinePositions.setXYZ(1, this.moonGhost.position.x, 0, 0);
-    this.revealLinePositions.setXYZ(2, this.moon.position.x, 0, 0);
+    this.revealLinePositions.setXYZ(0, this.first.mesh.position.x, 0, 0);
+    this.revealLinePositions.setXYZ(1, this.secondGhost.position.x, 0, 0);
+    this.revealLinePositions.setXYZ(2, this.second.mesh.position.x, 0, 0);
     this.revealLinePositions.needsUpdate = true;
     this.revealLineGeometry.computeBoundingSphere();
   }
 
-  private updateMarker(
-    marker: THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial>,
-    bodyRadiusKm: number,
-    bodyPosition: THREE.Vector3,
+  private updateBodyIndicators(
+    body: BodyVisual,
     viewportHeight: number,
     verticalHalfFov: number,
     camera: THREE.PerspectiveCamera,
   ): void {
-    const depth = camera.position.distanceTo(bodyPosition);
-    const diameterPixels = (bodyRadiusKm * viewportHeight) / (Math.tan(verticalHalfFov) * depth);
-    marker.visible = diameterPixels < MARKER_THRESHOLD_PX;
-    if (marker.visible) {
-      const worldUnitsPerPixel = (2 * Math.tan(verticalHalfFov) * depth) / viewportHeight;
-      marker.scale.setScalar((worldUnitsPerPixel * MARKER_RADIUS_PX) / 1.12);
+    const depth = camera.position.distanceTo(body.mesh.position);
+    const radiusPixels = (body.radiusKm * viewportHeight) / (2 * Math.tan(verticalHalfFov) * depth);
+    const useMarker = radiusPixels < MARKER_THRESHOLD_PX;
+
+    body.marker.visible = useMarker;
+    if (body.label !== null) {
+      body.label.visible = useMarker;
     }
+    body.mesh.visible = body.radiusKm > 0 && !useMarker;
+    if (!useMarker || body.label === null) {
+      return;
+    }
+
+    const worldUnitsPerPixel = (2 * Math.tan(verticalHalfFov) * depth) / viewportHeight;
+    const markerScale = (worldUnitsPerPixel * MARKER_RADIUS_PX) / 1.12;
+    const labelScale = worldUnitsPerPixel * LABEL_HEIGHT_PX;
+    body.marker.position.copy(body.mesh.position);
+    body.marker.scale.setScalar(markerScale);
+    body.label.position
+      .copy(body.mesh.position)
+      .add(new THREE.Vector3(markerScale, worldUnitsPerPixel * LABEL_OFFSET_PX, 0));
+    body.label.scale.set(labelScale * 4, labelScale, 1);
   }
 
-  private createMarker(color: number): THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial> {
+  private createBody(reference: BodyRef): BodyVisual {
+    const radiusKm = bodyRadius(reference);
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(radiusKm, SPHERE_SEGMENTS, SPHERE_SEGMENTS),
+      new THREE.MeshStandardMaterial({
+        color: reference.color ?? DEFAULT_BODY_COLOR,
+        roughness: 0.88,
+        metalness: 0,
+      }),
+    );
+    const marker = this.createMarker(reference.color ?? DEFAULT_BODY_COLOR);
+
+    return {
+      reference,
+      radiusKm,
+      mesh,
+      marker,
+      label: null,
+      labelTexture: null,
+    };
+  }
+
+  private createMarker(
+    color: string | number,
+  ): THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial> {
     const marker = new THREE.Mesh(
       new THREE.TorusGeometry(1, 0.12, 4, 48),
       new THREE.MeshBasicMaterial({
         color,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.82,
         depthTest: false,
       }),
     );
@@ -307,10 +320,81 @@ export class DistanceMode implements RoundMode {
     return marker;
   }
 
+  private createLabel(name: string): { sprite: THREE.Sprite; texture: THREE.CanvasTexture } {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 128;
+    const context = canvas.getContext('2d');
+    if (context === null) {
+      throw new Error('Cannot create a label without a 2D canvas context');
+    }
+
+    context.fillStyle = 'rgba(5, 7, 14, 0.78)';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = '#f4f6fb';
+    context.font = '600 44px system-ui, sans-serif';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(name, canvas.width / 2, canvas.height / 2, canvas.width - 24);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
+    const sprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: texture,
+        transparent: true,
+        depthTest: false,
+      }),
+    );
+    sprite.visible = false;
+    sprite.renderOrder = 2;
+    return { sprite, texture };
+  }
+
+  private initializeBodyLabel(body: BodyVisual): void {
+    const label = this.createLabel(body.reference.name);
+    body.label = label.sprite;
+    body.labelTexture = label.texture;
+  }
+
+  private disposeBody(body: BodyVisual): void {
+    body.mesh.geometry.dispose();
+    body.mesh.material.dispose();
+    body.marker.geometry.dispose();
+    body.marker.material.dispose();
+    body.label?.material.dispose();
+    body.labelTexture?.dispose();
+  }
+
+  private assertScale(): void {
+    const { minKm, maxKm } = this.question.scale;
+    if (!Number.isFinite(minKm) || !Number.isFinite(maxKm) || minKm <= 0 || maxKm <= minKm) {
+      throw new RangeError('Distance question scale must satisfy 0 < minKm < maxKm');
+    }
+    if (!Number.isFinite(this.question.targetKm) || this.question.targetKm <= 0) {
+      throw new RangeError('Distance question targetKm must be a positive finite number');
+    }
+    if (this.question.targetKm < minKm || this.question.targetKm > maxKm) {
+      throw new RangeError('Distance question targetKm must be inside its scale');
+    }
+  }
+
   private clampDistance(distanceKm: number): number {
     if (!Number.isFinite(distanceKm) || distanceKm <= 0) {
       throw new RangeError('distanceKm must be a positive finite number');
     }
-    return THREE.MathUtils.clamp(distanceKm, D01.scale.minKm, D01.scale.maxKm);
+    return THREE.MathUtils.clamp(distanceKm, this.question.scale.minKm, this.question.scale.maxKm);
+  }
+
+  private toFramedDistanceKm(distanceKm: number): number {
+    const { minKm, maxKm } = this.question.scale;
+    const normalized = distanceKmToNormalized(distanceKm, minKm, maxKm);
+    const minimumVisibleDistance = Math.min(
+      maxKm,
+      Math.max(minKm, this.first.radiusKm + this.second.radiusKm),
+    );
+    return THREE.MathUtils.lerp(minimumVisibleDistance, maxKm, normalized);
   }
 }
