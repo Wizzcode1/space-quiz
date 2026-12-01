@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { BodyKind, BodyRef } from '../../core/questions/question.model';
-import { BodyFactory, temperatureToColor } from './body-factory';
+import { BodyFactory, setMaterialOpacity, temperatureToColor } from './body-factory';
 
 const factories: BodyFactory[] = [];
 
@@ -66,6 +66,22 @@ describe('BodyFactory', () => {
     const tailDirection = new THREE.Vector3(1, 0, 0).applyQuaternion(visual.quaternion);
 
     expect(tailDirection.dot(new THREE.Vector3(0, 1, 0))).toBeCloseTo(-1);
+  });
+
+  it('applies ghost opacity to cloned procedural planet shaders', () => {
+    const planet = makeFactory().create(body('planet'));
+    const surface = planet.getObjectByName('planet:surface') as THREE.Mesh<
+      THREE.BufferGeometry,
+      THREE.ShaderMaterial
+    >;
+    const ghostMaterial = surface.material.clone();
+
+    setMaterialOpacity(ghostMaterial, 0.3);
+
+    expect(ghostMaterial.transparent).toBe(true);
+    expect(ghostMaterial.uniforms['opacity'].value).toBe(0.3);
+    expect(surface.material.uniforms['opacity'].value).toBe(1);
+    ghostMaterial.dispose();
   });
 
   it('shares geometry and cached materials between matching bodies', () => {

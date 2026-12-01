@@ -305,7 +305,7 @@ export class BodyFactory {
 
     const material = this.trackMaterial(
       new THREE.ShaderMaterial({
-        uniforms: { baseColor: { value: color.clone() } },
+        uniforms: { baseColor: { value: color.clone() }, opacity: { value: 1 } },
         vertexShader,
         fragmentShader,
       }),
@@ -429,6 +429,18 @@ export class BodyFactory {
   }
 }
 
+/** Opacity for built-in materials and for BodyFactory shaders, which read it from a uniform. */
+export function setMaterialOpacity(material: THREE.Material, opacity: number): void {
+  material.transparent = true;
+  material.opacity = opacity;
+  if (material instanceof THREE.ShaderMaterial) {
+    const uniform = material.uniforms['opacity'] as THREE.IUniform<number> | undefined;
+    if (uniform !== undefined) {
+      uniform.value = opacity;
+    }
+  }
+}
+
 export function temperatureToColor(temperatureKelvin: number): THREE.Color {
   if (!Number.isFinite(temperatureKelvin) || temperatureKelvin <= 0) {
     throw new RangeError('Temperature must be a positive finite number');
@@ -480,6 +492,7 @@ const PLANET_VERTEX_SHADER = /* glsl */ `
 
 const PLANET_FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 baseColor;
+  uniform float opacity;
   varying vec3 vNormal;
   varying vec3 vPosition;
 
@@ -510,6 +523,6 @@ const PLANET_FRAGMENT_SHADER = /* glsl */ `
     float lighting = 0.34 + 0.66 * max(dot(normalize(vNormal), normalize(vec3(-0.5, 0.7, 1.0))), 0.0);
     vec3 color = baseColor * mix(0.58, 1.22, terrain);
     color *= mix(0.82, 1.06, latitudeGradient) * lighting;
-    gl_FragColor = vec4(color, 1.0);
+    gl_FragColor = vec4(color, opacity);
   }
 `;

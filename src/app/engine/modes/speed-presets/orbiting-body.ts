@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { BodyRef } from '../../../core/questions/question.model';
-import { BodyFactory } from '../../bodies/body-factory';
+import { BodyFactory, setMaterialOpacity } from '../../bodies/body-factory';
 import {
   formatTimeCompression,
   timeCompressionForDistance,
@@ -44,8 +44,7 @@ export class OrbitingBodyPreset implements SpeedPreset {
       if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
         const original = object.material as THREE.Material;
         const material = original.clone();
-        material.transparent = true;
-        material.opacity = 0.3;
+        setMaterialOpacity(material, 0.3);
         material.depthWrite = false;
         object.material = material;
         this.ghostMaterials.add(material);
