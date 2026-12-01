@@ -8,6 +8,7 @@ import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
 import { ChoicePanelComponent } from '../hud/choice-panel.component';
 import { DistanceHudComponent } from '../hud/distance-hud.component';
 import { SpeedHudComponent } from '../hud/speed-hud.component';
+import { WhatIfHudComponent } from '../hud/what-if-hud.component';
 import { RevealPanelComponent } from '../reveal/reveal-panel.component';
 
 @Component({
@@ -17,6 +18,7 @@ import { RevealPanelComponent } from '../reveal/reveal-panel.component';
     ChoicePanelComponent,
     DistanceHudComponent,
     SpeedHudComponent,
+    WhatIfHudComponent,
     RevealPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

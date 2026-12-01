@@ -7,6 +7,7 @@ import {
   ElementRef,
   inject,
   input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -56,6 +57,7 @@ export class SpaceCanvasComponent {
 
   readonly idle = input(false);
   readonly mode = input<RoundMode | null>(null);
+  readonly initialized = output<RoundMode>();
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -80,6 +82,7 @@ export class SpaceCanvasComponent {
         throw new Error('SpaceCanvas requires an active round mode');
       }
       activeMode.initialize(sceneManager);
+      this.initialized.emit(activeMode);
       sceneManager.onFrame((delta) => activeMode.update(delta));
 
       const gestures = (() => {

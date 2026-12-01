@@ -46,14 +46,16 @@
           <app-choice-panel />
         }
         @case ('what-if') {
-          <app-choice-panel />
+          <app-what-if-hud />
         }
         @default {
           <p class="unsupported">Tryb dla tego typu pytania nie jest jeszcze dostępny.</p>
         }
       }
 
-      <app-reveal-panel />
+      @if (question.kind !== 'what-if') {
+        <app-reveal-panel />
+      }
     </section>
   }
 </section>

@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, HostListener, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  HostListener,
+  inject,
+  input,
+} from '@angular/core';
 import type { CorrectIndex } from '../../core/questions/question.model';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
 
@@ -10,6 +17,9 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
   template: `
     @if (question(); as activeQuestion) {
       <header class="question-header">
+        @if (eyebrow()) {
+          <p class="eyebrow">{{ eyebrow() }}</p>
+        }
         <p class="question">{{ activeQuestion.prompt }}</p>
       </header>
 
@@ -62,6 +72,15 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
       font-size: clamp(1.1rem, 4vw, 1.5rem);
       font-weight: 700;
       text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      color: #a9c2ff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
     }
     .answers {
       display: grid;
@@ -134,6 +153,8 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
 })
 export class ChoicePanelComponent {
   private readonly store = inject(QuizSessionStore);
+
+  readonly eyebrow = input('');
 
   protected readonly OPTION_LABELS = OPTION_LABELS;
 
