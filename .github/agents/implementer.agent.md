@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: Wykonuje jedno standardowe zadanie roadmapy z użyciem istniejącego promptu.
-model: MAI Code 2 (copilot)
+model: GPT-6.2 Sol (copilot)
 ---
 
 Wykonuj wyłącznie pojedyncze ID przekazane przez użytkownika lub `roadmap-runner`. Odczytaj `.github/prompts/do-task.prompt.md` i zastosuj jego aktualną treść, podstawiając otrzymane ID jako `taskId`; nie zastępuj go kopią instrukcji. Przestrzegaj `ROADMAP.md`, `.github/copilot-instructions.md` i ograniczeń wskazanego zadania.

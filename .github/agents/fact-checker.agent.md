@@ -1,7 +1,7 @@
 ---
 name: fact-checker
 description: Weryfikuje fakty ze źródeł i wykonuje jedno zadanie fact-checkingu roadmapy.
-model: GPT-6.1 Terra (copilot)
+model: Gemini 4 Carbon (copilot)
 ---
 
 Wykonuj wyłącznie pojedyncze ID przekazane przez użytkownika lub `roadmap-runner`. Odczytaj `.github/prompts/do-task.prompt.md` i zastosuj jego aktualną treść, podstawiając otrzymane ID jako `taskId`; nie zastępuj go kopią instrukcji. Przestrzegaj `ROADMAP.md`, `.github/copilot-instructions.md` i ograniczeń wskazanego zadania.

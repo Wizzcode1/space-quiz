@@ -275,7 +275,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     kind: 'what-if',
     category: 'exploration',
     difficulty: 1,
-    prompt: 'Sonda kosmiczna przelatuje blisko pędzącego wokół Słońca Jowisza po odpowiednio dobranej trajektorii. Co zyskuje dzięki temu manewrowi?',
+    prompt: 'Sonda kosmiczna przelatuje po odpowiednio dobranej trajektorii blisko Jowisza, który krąży wokół Słońca. Co zyskuje dzięki temu manewrowi?',
     explanation:
       'Sonda wykorzystuje asystę grawitacyjną: zakrzywia swój tor i przejmuje drobną część energii orbitalnej planety. Dzięki temu wyraźnie przyspiesza względem Słońca i zmienia kierunek lotu bez zużycia paliwa.',
     source: 'https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/',
