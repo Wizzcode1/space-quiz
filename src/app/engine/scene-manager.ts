@@ -4,6 +4,7 @@ export type FrameCallback = (deltaSeconds: number) => void;
 
 const STAR_COUNT = 1500;
 const STAR_FIELD_RADIUS = 5_000_000;
+const STAR_FIELD_FAR_FRACTION = 0.9;
 const CAMERA_NEAR = 1;
 const CAMERA_FAR = 20_000_000;
 const MAX_DELTA_SECONDS = 0.1;
@@ -19,6 +20,7 @@ export class SceneManager {
   private readonly frameCallbacks = new Set<FrameCallback>();
   private readonly starGeometry: THREE.BufferGeometry;
   private readonly starMaterial: THREE.PointsMaterial;
+  private readonly stars: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
   private readonly lights: THREE.Light[];
   private animationFrameId: number | null = null;
   private disposed = false;
@@ -47,8 +49,13 @@ export class SceneManager {
       size: 2,
       sizeAttenuation: false,
       depthWrite: false,
+      depthTest: false,
     });
-    this.scene.add(new THREE.Points(this.starGeometry, this.starMaterial));
+    this.stars = new THREE.Points(this.starGeometry, this.starMaterial);
+    this.stars.name = 'scene:stars';
+    this.stars.renderOrder = -1;
+    this.stars.frustumCulled = false;
+    this.scene.add(this.stars);
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(this.canvas);
@@ -124,6 +131,8 @@ export class SceneManager {
     this.lights.forEach((light) => light.dispose());
     this.scene.clear();
     this.renderer.dispose();
+    // dispose() keeps the GL context alive; release it so remounted canvases don't hit the browser limit.
+    this.renderer.forceContextLoss();
   }
 
   private readonly tick = (): void => {
@@ -131,8 +140,16 @@ export class SceneManager {
     const delta = Math.min(this.clock.getDelta(), MAX_DELTA_SECONDS);
     this.updateIdleCamera(delta);
     this.frameCallbacks.forEach((callback) => callback(delta));
+    this.updateStarField();
     this.renderer.render(this.scene, this.camera);
   };
+
+  /** Keeps the star sky centred on the camera and inside its far plane, whatever scale a mode uses. */
+  private updateStarField(): void {
+    this.stars.position.copy(this.camera.position);
+    const farLimit = (this.camera.far * STAR_FIELD_FAR_FRACTION) / STAR_FIELD_RADIUS;
+    this.stars.scale.setScalar(Math.min(1, farLimit));
+  }
 
   private readonly onMotionPreferenceChange = (event: MediaQueryListEvent): void => {
     this.idleMotionEnabled = !event.matches;
