@@ -1,4 +1,20 @@
-import type { DistanceQuestion } from '../../questions/question.model';
+import type { BodyRef, DistanceQuestion } from '../../questions/question.model';
+
+const EARTH: Readonly<BodyRef> = {
+  id: 'earth',
+  name: 'Ziemia',
+  kind: 'planet',
+  radiusKm: 6_371,
+  color: '#238b83',
+};
+
+const SUN: Readonly<BodyRef> = {
+  id: 'sun',
+  name: 'Słońce',
+  kind: 'star',
+  radiusKm: 696_340,
+  color: '#f4b942',
+};
 
 export const D01: Readonly<DistanceQuestion> = {
   id: 'D01',
@@ -10,13 +26,7 @@ export const D01: Readonly<DistanceQuestion> = {
     'Średnia odległość Ziemi od Księżyca wynosi około 384 400 km. Światło pokonuje tę drogę w około 1,3 sekundy.',
   source: 'https://science.nasa.gov/moon/facts/',
   bodies: [
-    {
-      id: 'earth',
-      name: 'Ziemia',
-      kind: 'planet',
-      radiusKm: 6_371,
-      color: '#238b83',
-    },
+    EARTH,
     {
       id: 'moon',
       name: 'Księżyc',
@@ -30,4 +40,451 @@ export const D01: Readonly<DistanceQuestion> = {
   defaultUnit: 'km',
 };
 
-export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [D01];
+export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
+  D01,
+  {
+    id: 'D02',
+    kind: 'distance',
+    category: 'solar-system',
+    difficulty: 1,
+    prompt: 'Jaka jest średnia odległość Ziemi od Słońca?',
+    explanation:
+      'Jedna jednostka astronomiczna ma 149 597 870,7 km i odpowiada średniej odległości Ziemia–Słońce. Światło ze Słońca dociera do nas po około 8 minutach 20 sekundach.',
+    source: 'https://science.nasa.gov/solar-system/planets/earth/facts/',
+    bodies: [EARTH, SUN],
+    targetKm: 149_597_870.7,
+    scale: { minKm: 1_000_000, maxKm: 1_000_000_000 },
+    defaultUnit: 'au',
+  },
+  {
+    id: 'D03',
+    kind: 'distance',
+    category: 'solar-system',
+    difficulty: 1,
+    prompt: 'Ile kilometrów dzieli Ziemię od Marsa podczas przeciętnego rozdzielenia obu planet?',
+    explanation:
+      'Średnia odległość między Ziemią i Marsem wynosi w przybliżeniu 225 milionów km. Pozycje obu planet ciągle się zmieniają, więc odległość jest znacznie mniejsza podczas opozycji.',
+    source: 'https://science.nasa.gov/mars/facts/',
+    bodies: [
+      EARTH,
+      {
+        id: 'mars',
+        name: 'Mars',
+        kind: 'planet',
+        radiusKm: 3_390,
+        color: '#b45a3c',
+      },
+    ],
+    targetKm: 225_000_000,
+    scale: { minKm: 10_000_000, maxKm: 1_000_000_000 },
+    defaultUnit: 'million_km',
+  },
+  {
+    id: 'D04',
+    kind: 'distance',
+    category: 'solar-system',
+    difficulty: 1,
+    prompt: 'Jak blisko Ziemi może przejść Wenus przy największym zbliżeniu?',
+    explanation:
+      'Minimalna możliwa odległość między środkami Ziemi i Wenus to około 38 milionów km. Spośród planet Wenus potrafi zbliżyć się do Ziemi najbardziej.',
+    source: 'https://science.nasa.gov/venus/facts/',
+    bodies: [
+      EARTH,
+      {
+        id: 'venus',
+        name: 'Wenus',
+        kind: 'planet',
+        radiusKm: 6_052,
+        color: '#d7a85f',
+      },
+    ],
+    targetKm: 38_000_000,
+    scale: { minKm: 1_000_000, maxKm: 500_000_000 },
+    defaultUnit: 'million_km',
+  },
+  {
+    id: 'D05',
+    kind: 'distance',
+    category: 'solar-system',
+    difficulty: 2,
+    prompt: 'Jaka jest średnia odległość Jowisza od Słońca?',
+    explanation:
+      'Jowisz krąży średnio 778,6 miliona km od Słońca, czyli około 5,2 jednostki astronomicznej. Jedno okrążenie zajmuje mu niemal 12 ziemskich lat.',
+    source: 'https://science.nasa.gov/jupiter/facts/',
+    bodies: [
+      SUN,
+      {
+        id: 'jupiter',
+        name: 'Jowisz',
+        kind: 'planet',
+        radiusKm: 69_911,
+        color: '#c79a75',
+      },
+    ],
+    targetKm: 778_600_000,
+    scale: { minKm: 50_000_000, maxKm: 5_000_000_000 },
+    defaultUnit: 'million_km',
+  },
+  {
+    id: 'D06',
+    kind: 'distance',
+    category: 'solar-system',
+    difficulty: 2,
+    prompt: 'Jak daleko od Słońca krąży Neptun?',
+    explanation:
+      'Neptun znajduje się średnio około 4,5 miliarda km od Słońca, czyli 30,1 jednostki astronomicznej. Pełne okrążenie Słońca zajmuje mu około 165 ziemskich lat.',
+    source: 'https://science.nasa.gov/neptune/facts/',
+    bodies: [
+      SUN,
+      {
+        id: 'neptune',
+        name: 'Neptun',
+        kind: 'planet',
+        radiusKm: 24_622,
+        color: '#4566c8',
+      },
+    ],
+    targetKm: 4_500_000_000,
+    scale: { minKm: 500_000_000, maxKm: 20_000_000_000 },
+    defaultUnit: 'au',
+  },
+  {
+    id: 'D07',
+    kind: 'distance',
+    category: 'solar-system',
+    difficulty: 2,
+    prompt: 'Ile wynosi średnia odległość Plutona od Słońca?',
+    explanation:
+      'Pluton krąży średnio 5,9 miliarda km od Słońca. Jego silnie wydłużona orbita miejscami prowadzi go bliżej Słońca niż Neptuna.',
+    source: 'https://science.nasa.gov/dwarf-planets/pluto/facts/',
+    bodies: [
+      SUN,
+      {
+        id: 'pluto',
+        name: 'Pluton',
+        kind: 'planet',
+        radiusKm: 1_188,
+        color: '#b9a28f',
+      },
+    ],
+    targetKm: 5_900_000_000,
+    scale: { minKm: 1_000_000_000, maxKm: 30_000_000_000 },
+    defaultUnit: 'au',
+  },
+  {
+    id: 'D08',
+    kind: 'distance',
+    category: 'solar-system',
+    difficulty: 2,
+    prompt: 'Jak daleko od Słońca zaczyna się wewnętrzna część Pasa Kuipera?',
+    explanation:
+      'Wewnętrzną krawędź Pasa Kuipera przyjmuje się przy około 30 jednostkach astronomicznych, czyli 4,5 miliarda km. Strefa ta zaczyna się w pobliżu orbity Neptuna.',
+    source: 'https://science.nasa.gov/solar-system/kuiper-belt/facts/',
+    bodies: [
+      SUN,
+      {
+        id: 'kuiper-belt-inner',
+        name: 'Pas Kuipera',
+        kind: 'comet',
+        radiusKm: 1,
+        color: '#8993ad',
+      },
+    ],
+    targetKm: 4_488_000_000,
+    scale: { minKm: 1_000_000_000, maxKm: 20_000_000_000 },
+    defaultUnit: 'au',
+  },
+  {
+    id: 'D09',
+    kind: 'distance',
+    category: 'exploration',
+    difficulty: 1,
+    prompt: 'Na jakiej typowej wysokości nad Ziemią krąży ISS?',
+    explanation:
+      'Międzynarodowa Stacja Kosmiczna krąży średnio około 420 km nad powierzchnią Ziemi. Jej orbita stopniowo opada, dlatego stacja okresowo wykonuje manewry podnoszenia wysokości.',
+    source: 'https://www.nasa.gov/international-space-station/',
+    bodies: [
+      {
+        id: EARTH.id,
+        name: EARTH.name,
+        kind: EARTH.kind,
+        color: EARTH.color,
+      },
+      {
+        id: 'iss',
+        name: 'ISS',
+        kind: 'spacecraft',
+        radiusKm: 0.05,
+        color: '#d9e2ec',
+      },
+    ],
+    targetKm: 420,
+    scale: { minKm: 100, maxKm: 2_000 },
+    defaultUnit: 'km',
+  },
+  {
+    id: 'D10',
+    kind: 'distance',
+    category: 'exploration',
+    difficulty: 1,
+    prompt: 'Jak wysoko nad powierzchnią Ziemi biegnie orbita geostacjonarna?',
+    explanation:
+      'Orbita geostacjonarna leży około 35 786 km nad równikiem. Satelita na tej orbicie okrąża Ziemię dokładnie raz na dobę, więc pozostaje nad tym samym miejscem.',
+    source: 'https://www.nasa.gov/directorates/esd/space-weather-program/orbits/',
+    bodies: [
+      {
+        id: EARTH.id,
+        name: EARTH.name,
+        kind: EARTH.kind,
+        color: EARTH.color,
+      },
+      {
+        id: 'geostationary-satellite',
+        name: 'Satelita',
+        kind: 'spacecraft',
+        radiusKm: 0.01,
+        color: '#d9e2ec',
+      },
+    ],
+    targetKm: 35_786,
+    scale: { minKm: 5_000, maxKm: 200_000 },
+    defaultUnit: 'thousand_km',
+  },
+  {
+    id: 'D11',
+    kind: 'distance',
+    category: 'exploration',
+    difficulty: 2,
+    prompt: 'Jak daleko od Ziemi pracuje Teleskop Jamesa Webba przy punkcie L2?',
+    explanation:
+      'Teleskop Jamesa Webba krąży wokół punktu L2 około 1,5 miliona km od Ziemi, po nocnej stronie naszej planety. Jest to około cztery razy dalej niż Księżyc.',
+    source: 'https://science.nasa.gov/mission/webb/orbit/',
+    bodies: [
+      EARTH,
+      {
+        id: 'james-webb',
+        name: 'Webb',
+        kind: 'spacecraft',
+        radiusKm: 0.02,
+        color: '#d8c98b',
+      },
+    ],
+    targetKm: 1_500_000,
+    scale: { minKm: 100_000, maxKm: 10_000_000 },
+    defaultUnit: 'million_km',
+  },
+  {
+    id: 'D12',
+    kind: 'distance',
+    category: 'exploration',
+    difficulty: 3,
+    prompt: 'Jak daleko od Słońca znajdzie się Voyager 1 około roku 2026?',
+    explanation:
+      'Około 2026 roku Voyager 1 będzie oddalony od Słońca o mniej więcej 25 miliardów km. To ponad 169 jednostek astronomicznych, a sygnał radiowy potrzebuje ponad 23 godzin na przebycie tej drogi.',
+    source: 'https://science.nasa.gov/mission/voyager/voyager-1/',
+    bodies: [
+      SUN,
+      {
+        id: 'voyager-1',
+        name: 'Voyager 1',
+        kind: 'probe',
+        radiusKm: 0.005,
+        color: '#d6c58f',
+      },
+    ],
+    targetKm: 25_300_000_000,
+    scale: { minKm: 1_000_000_000, maxKm: 100_000_000_000 },
+    defaultUnit: 'au',
+  },
+  {
+    id: 'D13',
+    kind: 'distance',
+    category: 'solar-system',
+    difficulty: 3,
+    prompt: 'W jakiej odległości od Słońca znajduje się typowo heliopauza?',
+    explanation:
+      'Heliopauza, granica między wiatrem słonecznym a ośrodkiem międzygwiazdowym, leży w przybliżeniu 120 jednostek astronomicznych od Słońca. Jej dokładna odległość zmienia się wraz z aktywnością Słońca.',
+    source: 'https://science.nasa.gov/heliosphere/',
+    bodies: [
+      SUN,
+      {
+        id: 'heliopause',
+        name: 'Heliopauza',
+        kind: 'probe',
+        color: '#8ad8ef',
+      },
+    ],
+    targetKm: 17_950_000_000,
+    scale: { minKm: 1_000_000_000, maxKm: 100_000_000_000 },
+    defaultUnit: 'au',
+  },
+  {
+    id: 'D14',
+    kind: 'distance',
+    category: 'stars',
+    difficulty: 2,
+    prompt: 'Jak daleko od Słońca znajduje się Proxima Centauri?',
+    explanation:
+      'Proxima Centauri, najbliższa Słońcu gwiazda, znajduje się około 4,25 roku świetlnego od nas. Światło pokonuje tę odległość przez nieco ponad cztery lata.',
+    source: 'https://science.nasa.gov/universe/stars/',
+    bodies: [
+      SUN,
+      {
+        id: 'proxima-centauri',
+        name: 'Proxima Centauri',
+        kind: 'star',
+        radiusKm: 107_280,
+        color: '#d75d55',
+      },
+    ],
+    targetKm: 40_200_000_000_000,
+    scale: { minKm: 1_000_000_000_000, maxKm: 100_000_000_000_000 },
+    defaultUnit: 'light_years',
+  },
+  {
+    id: 'D15',
+    kind: 'distance',
+    category: 'stars',
+    difficulty: 2,
+    prompt: 'Jak daleko od Słońca znajduje się Syriusz?',
+    explanation:
+      'Syriusz leży około 8,6 roku świetlnego od Słońca. Jest to najjaśniejsza gwiazda nocnego nieba, choć prawdziwy układ tworzą dwie gwiazdy.',
+    source: 'https://science.nasa.gov/universe/stars/',
+    bodies: [
+      SUN,
+      {
+        id: 'sirius',
+        name: 'Syriusz',
+        kind: 'star',
+        radiusKm: 1_190_000,
+        color: '#dbe9ff',
+      },
+    ],
+    targetKm: 81_400_000_000_000,
+    scale: { minKm: 10_000_000_000_000, maxKm: 500_000_000_000_000 },
+    defaultUnit: 'light_years',
+  },
+  {
+    id: 'D16',
+    kind: 'distance',
+    category: 'stars',
+    difficulty: 3,
+    prompt: 'Jak daleko od Ziemi znajduje się Betelgeza?',
+    explanation:
+      'Betelgeza znajduje się około 550–650 lat świetlnych od Ziemi; do pytania przyjmujemy 640 lat świetlnych. Jest czerwonym nadolbrzymem, który przygotowuje się do końcowego etapu ewolucji.',
+    source: 'https://science.nasa.gov/universe/exoplanets/what-is-betelgeuse/',
+    bodies: [
+      EARTH,
+      {
+        id: 'betelgeuse',
+        name: 'Betelgeza',
+        kind: 'star',
+        radiusKm: 530_000_000,
+        color: '#e36c45',
+      },
+    ],
+    targetKm: 6_050_000_000_000_000,
+    scale: { minKm: 100_000_000_000_000, maxKm: 10_000_000_000_000_000 },
+    defaultUnit: 'light_years',
+  },
+  {
+    id: 'D17',
+    kind: 'distance',
+    category: 'galaxies-cosmology',
+    difficulty: 3,
+    prompt: 'Jak daleko od centrum Drogi Mlecznej znajduje się Słońce?',
+    explanation:
+      'Słońce znajduje się około 26 000 lat świetlnych od centrum Drogi Mlecznej. Okolica gwiazdy centralnej zawiera supermasywną czarną dziurę Sagittarius A*.',
+    source: 'https://science.nasa.gov/universe/galaxies/milky-way/',
+    bodies: [
+      SUN,
+      {
+        id: 'sagittarius-a',
+        name: 'Centrum Galaktyki',
+        kind: 'black-hole',
+        radiusKm: 12_000_000,
+        color: '#05070e',
+      },
+    ],
+    targetKm: 246_000_000_000_000_000,
+    scale: { minKm: 10_000_000_000_000_000, maxKm: 1_000_000_000_000_000_000 },
+    defaultUnit: 'light_years',
+  },
+  {
+    id: 'D18',
+    kind: 'distance',
+    category: 'galaxies-cosmology',
+    difficulty: 3,
+    prompt: 'Jaka jest przybliżona średnica dysku Drogi Mlecznej?',
+    explanation:
+      'Widoczny dysk Drogi Mlecznej ma średnicę około 100 000 lat świetlnych. Rozciągające się poza nim halo jest znacznie większe i zawiera ciemną materię.',
+    source: 'https://science.nasa.gov/universe/galaxies/milky-way/',
+    bodies: [
+      {
+        id: 'milky-way-edge-a',
+        name: 'Krawędź Drogi Mlecznej',
+        kind: 'galaxy',
+        color: '#8b82d8',
+      },
+      {
+        id: 'milky-way-edge-b',
+        name: 'Przeciwna krawędź',
+        kind: 'galaxy',
+        color: '#8b82d8',
+      },
+    ],
+    targetKm: 946_000_000_000_000_000,
+    scale: { minKm: 100_000_000_000_000_000, maxKm: 10_000_000_000_000_000_000 },
+    defaultUnit: 'light_years',
+  },
+  {
+    id: 'D19',
+    kind: 'distance',
+    category: 'galaxies-cosmology',
+    difficulty: 3,
+    prompt: 'Jak daleko od Drogi Mlecznej znajduje się Galaktyka Andromedy?',
+    explanation:
+      'Galaktyka Andromedy leży około 2,5 miliona lat świetlnych od Drogi Mlecznej. Jest najbliższą dużą galaktyką spiralną i już teraz zbliża się do naszej Galaktyki.',
+    source: 'https://science.nasa.gov/universe/galaxies/andromeda-galaxy/',
+    bodies: [
+      {
+        id: 'milky-way',
+        name: 'Droga Mleczna',
+        kind: 'galaxy',
+        color: '#8b82d8',
+      },
+      {
+        id: 'andromeda',
+        name: 'Andromeda',
+        kind: 'galaxy',
+        color: '#c7a7dc',
+      },
+    ],
+    targetKm: 23_700_000_000_000_000_000,
+    scale: { minKm: 1_000_000_000_000_000_000, maxKm: 100_000_000_000_000_000_000 },
+    defaultUnit: 'light_years',
+  },
+  {
+    id: 'D20',
+    kind: 'distance',
+    category: 'black-holes',
+    difficulty: 3,
+    prompt: 'Jak daleko od Ziemi znajduje się M87*, pierwsza sfotografowana czarna dziura?',
+    explanation:
+      'M87* leży w galaktyce Messier 87 około 55 milionów lat świetlnych od Ziemi. W 2019 roku teleskop Event Horizon Telescope opublikował pierwszy obraz cienia supermasywnej czarnej dziury.',
+    source: 'https://science.nasa.gov/missions/event-horizon-telescope/',
+    bodies: [
+      EARTH,
+      {
+        id: 'm87-star',
+        name: 'M87*',
+        kind: 'black-hole',
+        radiusKm: 28_000_000_000,
+        color: '#05070e',
+      },
+    ],
+    targetKm: 520_000_000_000_000_000_000,
+    scale: { minKm: 10_000_000_000_000_000_000, maxKm: 10_000_000_000_000_000_000_000 },
+    defaultUnit: 'light_years',
+  },
+];
