@@ -39,7 +39,7 @@ describe('speed-converter', () => {
   it('provides short aliases and UI formatting', () => {
     expect(kmSToUnit(36, 'km_s')).toBe(36);
     expect(unitToKmS(129_600, 'km_h')).toBe(36);
-    expect(formatSpeed(7.8, 'km_s')).toBe('7.8 km/s');
+    expect(formatSpeed(7.8, 'km_s')).toBe('7,8 km/s');
     expect(formatSpeed(SPEED_OF_LIGHT_KM_S, 'percent_c')).toBe('100 % c');
   });
 

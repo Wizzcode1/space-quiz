@@ -42,7 +42,7 @@ describe('SpeedHudComponent', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.textContent).toContain(speedQuestion.prompt);
-    expect(element.textContent).toContain('0.01 km/s');
+    expect(element.textContent).toContain('0,01 km/s');
     expect(element.textContent).toContain('1 s = 1 h');
   });
 

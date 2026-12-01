@@ -67,7 +67,7 @@ describe('RevealPanelComponent', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.textContent).toContain('Twój strzał');
-    expect(element.textContent).toContain('384,400 km');
+    expect(element.textContent).toContain('384\u00a0400 km');
     expect(element.textContent).toContain('Trafiłeś idealnie!');
     expect(element.textContent).toContain(D01.explanation);
     expect(element.querySelector<HTMLAnchorElement>('.source')?.href).toBe(D01.source);

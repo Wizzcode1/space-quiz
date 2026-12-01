@@ -1,8 +1,8 @@
 {
   "name": "Cosmic Scale",
   "short_name": "Cosmic Scale",
-  "description": "A space quiz for exploring the scale of the universe.",
-  "lang": "en",
+  "description": "Kosmiczny quiz o skali Wszechświata.",
+  "lang": "pl",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",

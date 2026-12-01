@@ -40,7 +40,7 @@ export function formatTimeCompression(timeCompression: number): string {
 
 function formatFactor(value: number): string {
   if (value >= 100 || (value > 0 && value < 0.01)) {
-    return value.toExponential(1).replace('+', '');
+    return value.toExponential(1).replace('+', '').replace('.', ',');
   }
-  return new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format(value);
+  return new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 }).format(value);
 }

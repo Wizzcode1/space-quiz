@@ -185,7 +185,7 @@ export class DistanceHudComponent {
     }
     const option = UNIT_OPTIONS.find((o) => o.unit === this.unit());
     const value = convertKmToUnit(this.store.currentDistanceKm(), this.unit());
-    return String(Number(value.toFixed(option?.fractionDigits ?? 2)));
+    return String(Number(value.toFixed(option?.fractionDigits ?? 2))).replace('.', ',');
   });
 
   protected selectUnit(unit: HudUnit): void {

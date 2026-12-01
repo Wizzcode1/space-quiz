@@ -49,20 +49,22 @@ describe('unit-converter', () => {
   });
 
   it('formats numbers with grouping and configurable precision', () => {
-    expect(formatNumber(384400)).toBe('384,400');
-    expect(formatNumber(384.4, 1)).toBe('384.4');
-    expect(formatNumber(384.444, 2)).toBe('384.44');
+    expect(formatNumber(384400)).toBe('384\u00a0400');
+    expect(formatNumber(384.4, 1)).toBe('384,4');
+    expect(formatNumber(384.444, 2)).toBe('384,44');
+    expect(formatNumber(2, 1, 1)).toBe('2,0');
   });
 
   it('formats km and selected unit values for UI', () => {
-    expect(formatDistance(384_400, 'km')).toBe('384,400 km');
-    expect(formatDistance(384_400, 'thousand_km')).toBe('384.4 tys. km');
-    expect(formatDistance(384_400, 'earth_diameters')).toBe('30.17 diameters Earth');
+    expect(formatDistance(384_400, 'km')).toBe('384\u00a0400 km');
+    expect(formatDistance(384_400, 'thousand_km')).toBe('384,4 tys. km');
+    expect(formatDistance(384_400, 'earth_diameters')).toBe('30,17 \u015brednic Ziemi');
   });
 
   it('rejects invalid values and precision', () => {
     expect(() => convertKmToUnit(-1, 'km')).toThrow(RangeError);
     expect(() => convertUnitToKm(Number.NaN, 'au')).toThrow(RangeError);
     expect(() => formatNumber(12, -1)).toThrow(RangeError);
+    expect(() => formatNumber(12, 1, 2)).toThrow(RangeError);
   });
 });

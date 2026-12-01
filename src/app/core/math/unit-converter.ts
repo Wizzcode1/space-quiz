@@ -19,9 +19,9 @@ const UNIT_LABELS: Readonly<Record<DistanceUnit, string>> = {
   km: 'km',
   thousand_km: 'tys. km',
   million_km: 'mln km',
-  earth_diameters: 'diameters Earth',
-  au: 'AU',
-  light_years: 'ly',
+  earth_diameters: 'średnic Ziemi',
+  au: 'j.a.',
+  light_years: 'lś',
 };
 
 function assertValidValue(value: number): void {
@@ -56,7 +56,11 @@ export function unitToKm(value: number, unit: DistanceUnit): number {
   return convertUnitToKm(value, unit);
 }
 
-export function formatNumber(value: number, maximumFractionDigits = 2): string {
+export function formatNumber(
+  value: number,
+  maximumFractionDigits = 2,
+  minimumFractionDigits = 0,
+): string {
   assertValidValue(value);
 
   if (!Number.isInteger(maximumFractionDigits) ||
@@ -64,8 +68,14 @@ export function formatNumber(value: number, maximumFractionDigits = 2): string {
       maximumFractionDigits > 20) {
     throw new RangeError('maximumFractionDigits must be an integer from 0 to 20');
   }
+  if (!Number.isInteger(minimumFractionDigits) ||
+      minimumFractionDigits < 0 ||
+      minimumFractionDigits > maximumFractionDigits) {
+    throw new RangeError('minimumFractionDigits must be an integer from 0 to maximumFractionDigits');
+  }
 
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('pl-PL', {
+    minimumFractionDigits,
     maximumFractionDigits,
     useGrouping: true,
   }).format(value);

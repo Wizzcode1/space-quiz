@@ -324,8 +324,8 @@ export class RevealPanelComponent {
             scoring.direction === 'exact'
               ? 'Trafiłeś idealnie!'
               : scoring.direction === 'too_far'
-                ? `Za daleko — ${scoring.errorMultiplier.toFixed(1)}× więcej niż w rzeczywistości`
-                : `Za blisko — ${scoring.errorMultiplier.toFixed(1)}× mniej niż w rzeczywistości`,
+                ? `Za daleko — ${formatNumber(scoring.errorMultiplier, 1, 1)}× więcej niż w rzeczywistości`
+                : `Za blisko — ${formatNumber(scoring.errorMultiplier, 1, 1)}× mniej niż w rzeczywistości`,
           scale: `To około ${formatNumber(diameters, 1)} średnic Ziemi.`,
         };
       }
@@ -388,8 +388,8 @@ export class RevealPanelComponent {
         scoring.direction === 'exact'
           ? 'Trafiłeś idealnie!'
           : scoring.direction === 'too_far'
-            ? `Za szybko — ${scoring.errorMultiplier.toFixed(1)}× szybciej niż w rzeczywistości`
-            : `Za wolno — ${scoring.errorMultiplier.toFixed(1)}× wolniej niż w rzeczywistości`,
+            ? `Za szybko — ${formatNumber(scoring.errorMultiplier, 1, 1)}× szybciej niż w rzeczywistości`
+            : `Za wolno — ${formatNumber(scoring.errorMultiplier, 1, 1)}× wolniej niż w rzeczywistości`,
       subject: question.subject.name,
     };
   }

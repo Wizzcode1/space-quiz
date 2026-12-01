@@ -31,7 +31,7 @@ describe('SummaryScreenComponent', () => {
     expect(element.textContent).toContain(D01.prompt);
     expect(element.querySelectorAll('.results li')).toHaveLength(5);
     expect(element.textContent).toContain('1000 pkt');
-    expect(element.textContent).toContain('1.0× idealnie');
+    expect(element.textContent).toContain('1,0× idealnie');
 
     const stored = JSON.parse(localStorage.getItem(SCORE_STORAGE_KEY)!) as {
       bestScore: number;

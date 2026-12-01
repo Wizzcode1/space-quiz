@@ -191,7 +191,7 @@ export class SpeedHudComponent {
 
     const option = UNIT_OPTIONS.find((candidate) => candidate.unit === this.unit());
     const value = convertKmSToUnit(this.store.currentSpeedKmS(), this.unit());
-    return String(Number(value.toFixed(option?.fractionDigits ?? 2)));
+    return String(Number(value.toFixed(option?.fractionDigits ?? 2))).replace('.', ',');
   });
 
   protected selectUnit(unit: HudSpeedUnit): void {

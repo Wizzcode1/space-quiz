@@ -8,6 +8,7 @@ import {
   signal,
   type AfterViewInit,
 } from '@angular/core';
+import { formatNumber } from '../../core/math/unit-converter';
 import type { QuizResult } from '../../core/state/quiz-session.store';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import { ScoreStorage } from '../../core/storage/score-storage';
@@ -101,7 +102,7 @@ export class SummaryScreenComponent implements AfterViewInit, OnDestroy {
       return `${result.score} pkt`;
     }
 
-    const multiplier = result.scoring.errorMultiplier.toFixed(1);
+    const multiplier = formatNumber(result.scoring.errorMultiplier, 1, 1);
     const direction =
       result.scoring.direction === 'exact'
         ? 'idealnie'
