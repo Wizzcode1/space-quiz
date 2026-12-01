@@ -53,7 +53,7 @@ describe('App', () => {
     expect(store.phase()).toBe('REVEAL');
     expect(compiled.querySelector('[role="dialog"]')?.textContent).toContain('Twój strzał');
 
-    compiled.querySelector<HTMLButtonElement>('.again')!.click();
+    compiled.querySelector<HTMLButtonElement>('.next')!.click();
     await fixture.whenStable();
     expect(store.phase()).toBe('SUMMARY');
     expect(compiled.querySelector('[role="dialog"]')).toBeNull();
@@ -66,7 +66,7 @@ describe('App', () => {
 
     compiled.querySelector<HTMLButtonElement>('.submit')!.click();
     await fixture.whenStable();
-    compiled.querySelector<HTMLButtonElement>('.again')!.click();
+    compiled.querySelector<HTMLButtonElement>('.next')!.click();
     await fixture.whenStable();
     expect(store.phase()).toBe('SUMMARY');
 
