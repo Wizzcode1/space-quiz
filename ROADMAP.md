@@ -104,7 +104,7 @@ type Question = DistanceQuestion | SpeedQuestion | ChoiceQuestion | WhatIfQuesti
 - [ ] **9.6** Fact-check całej bazy (osobny model) + `question-bank.spec.ts`: rozkład min. `20/15/40/25`, spójność z `docs/QUESTION-CATALOG.md`, unikalność ID i promptów, presety/warianty istnieją w rejestrze, każda kategoria ≥ 10 pytań, każda trudność ≥ 20 pytań. Raport poprawek w `docs/FACT-CHECK.md`. (src/app/core/data/questions/question-bank.spec.ts, docs/FACT-CHECK.md)
 
 ## Faza 10: Szlify i release
-- [ ] **10.1** Wydajność mobile: limit DPR (`min(devicePixelRatio, 2)`), lazy-load presetów scenariuszy, pauza renderu przy `visibilitychange`, budżet 60 FPS na średnim Androidzie, brak wycieków po 5 pytaniach (heap snapshot). (src/app/engine/*)
+- [x] **10.1** Wydajność mobile: limit DPR (`min(devicePixelRatio, 2)`), lazy-load presetów scenariuszy, pauza renderu przy `visibilitychange`, budżet 60 FPS na średnim Androidzie, brak wycieków po 5 pytaniach (heap snapshot). (src/app/engine/render-budget.ts, render-budget.spec.ts, scene-manager.ts, scene-manager.spec.ts, scenarios/scenario-registry.spec.ts; pomiar FPS i heap snapshot na fizycznym Androidzie — do ręcznej weryfikacji)
 - [ ] **10.2** Haptyka (`navigator.vibrate` przy odpowiedzi), opcjonalne dźwięki (wycisz domyślnie), dostępność: focus, kontrast, `aria-live`, obsługa klawiatury w całej sesji. (src/app/ui/*)
 - [ ] **10.3** E2E Playwright (viewport mobilny): pełna sesja 5 pytań każdego typu z seedem, zapis rekordu, powrót do menu. (e2e/*)
 - [ ] **10.4** Aktualizacja `ngsw-config.json` (nowe chunki presetów), ponowny deploy, test offline całej sesji, QR bez zmian. (ngsw-config.json)
