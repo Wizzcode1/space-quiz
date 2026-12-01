@@ -53,4 +53,10 @@ export const scenarioPresetRegistry = new ScenarioPresetRegistry([
   ['impact', () => import('./presets/impact')],
   ['flyby', () => import('./presets/flyby')],
   ['galaxy-merger', () => import('./presets/galaxy-merger')],
+  ['lensing', () => import('./presets/lensing')],
+  ['expansion', () => import('./presets/expansion')],
+  ['particle-burst', () => import('./presets/particle-burst')],
+  ['event-horizon', () => import('./presets/event-horizon')],
+  ['drop-test', () => import('./presets/drop-test')],
+  ['rotation-stop', () => import('./presets/rotation-stop')],
 ]);

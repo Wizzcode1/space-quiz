@@ -181,3 +181,181 @@ describe('orbital mechanics scenario presets', () => {
     expect(harness.scene.children).toHaveLength(0);
   });
 });
+
+describe('effects scenario presets', () => {
+  it.each([
+    ['lensing', {}],
+    ['expansion', {}],
+    ['particle-burst', { variant: 'water-vacuum' }],
+    ['event-horizon', {}],
+    ['drop-test', {}],
+    ['rotation-stop', {}],
+  ] as const)('registers and plays %s', async (id, params) => {
+    expect(scenarioPresetRegistry.has(id)).toBe(true);
+    const harness = await loadPreset(id, params);
+
+    await harness.preset!.playSetup();
+    await harness.preset!.playOutcome();
+    expect(harness.scene.getObjectByName(`scenario:${id}`)).toBeDefined();
+
+    harness.preset!.dispose();
+    harness.preset = null;
+    expect(harness.scene.children).toHaveLength(0);
+  });
+
+  it('builds a gravitational lensing shader that forms an Einstein ring', async () => {
+    const harness = await loadPreset('lensing');
+    await harness.preset!.playSetup();
+    await harness.preset!.playOutcome();
+
+    const plane = harness.scene.getObjectByName('lensing:distortion-plane') as THREE.Mesh;
+    expect(plane.material).toBeInstanceOf(THREE.ShaderMaterial);
+    const uniforms = (plane.material as THREE.ShaderMaterial).uniforms;
+    expect(uniforms['uLensStrength'].value).toBeGreaterThan(1);
+    expect((uniforms['uSourceOffset'].value as THREE.Vector2).length()).toBeCloseTo(0, 5);
+    const ring = harness.scene.getObjectByName('lensing:einstein-ring') as THREE.Mesh;
+    expect((ring.material as THREE.MeshBasicMaterial).opacity).toBeGreaterThan(0.5);
+  });
+
+  it('expands the galaxy lattice and redshifts distant galaxies more strongly', async () => {
+    const harness = await loadPreset('expansion');
+    harness.preset!.skip();
+
+    const root = harness.scene.getObjectByName('scenario:expansion');
+    expect(root?.userData['expansionScale']).toBeGreaterThan(2);
+    expect(root?.userData['redshiftAmount']).toBe(1);
+
+    const galaxies = harness.scene.getObjectByName('expansion:galaxies') as THREE.Points;
+    const positions = galaxies.geometry.getAttribute('position') as THREE.BufferAttribute;
+    const colors = galaxies.geometry.getAttribute('color') as THREE.BufferAttribute;
+
+    let nearestIndex = 0;
+    let farthestIndex = 0;
+    let nearestDist = Infinity;
+    let farthestDist = -Infinity;
+    for (let index = 0; index < positions.count; index++) {
+      const dist = Math.hypot(
+        positions.getX(index),
+        positions.getY(index),
+        positions.getZ(index),
+      );
+      if (dist < nearestDist) {
+        nearestDist = dist;
+        nearestIndex = index;
+      }
+      if (dist > farthestDist) {
+        farthestDist = dist;
+        farthestIndex = index;
+      }
+    }
+
+    // Farthest galaxy has a higher red-to-blue ratio than the nearest galaxy
+    const nearRatio = colors.getX(nearestIndex) / Math.max(0.001, colors.getZ(nearestIndex));
+    const farRatio = colors.getX(farthestIndex) / Math.max(0.001, colors.getZ(farthestIndex));
+    expect(farRatio).toBeGreaterThan(nearRatio);
+  });
+
+  it.each(['water-vacuum', 'cme-aurora', 'pulsar'])(
+    'supports the %s particle burst variant',
+    async (variant) => {
+      const harness = await loadPreset('particle-burst', { variant });
+      await harness.preset!.playSetup();
+      harness.preset!.skip();
+
+      expect(harness.scene.getObjectByName('particle-burst:water-vacuum')?.visible).toBe(
+        variant === 'water-vacuum',
+      );
+      expect(harness.scene.getObjectByName('particle-burst:cme-aurora')?.visible).toBe(
+        variant === 'cme-aurora',
+      );
+      expect(harness.scene.getObjectByName('particle-burst:pulsar')?.visible).toBe(
+        variant === 'pulsar',
+      );
+
+      if (variant === 'cme-aurora') {
+        const aurora = harness.scene.getObjectByName('particle-burst:aurora-north') as THREE.Mesh;
+        expect((aurora.material as THREE.MeshBasicMaterial).opacity).toBeGreaterThan(0.5);
+      }
+    },
+  );
+
+  it('rejects unsupported particle burst variants before attaching a scene', async () => {
+    const harness = createContext();
+    harness.preset = await scenarioPresetRegistry.load('particle-burst', harness.context);
+
+    expect(() => harness.preset!.build({ variant: 'invalid' })).toThrow(
+      'Unsupported particle burst variant',
+    );
+    expect(harness.scene.children).toHaveLength(0);
+  });
+
+  it('freezes and redshifts the infalling object outside the event horizon', async () => {
+    const harness = await loadPreset('event-horizon');
+    await harness.preset!.playSetup();
+    await harness.preset!.playOutcome();
+
+    const root = harness.scene.getObjectByName('scenario:event-horizon');
+    const horizonRadius = root?.userData['horizonRadius'] as number;
+    const infalling = harness.scene.getObjectByName('event-horizon:infalling-object') as THREE.Mesh;
+    const material = infalling.material as THREE.MeshBasicMaterial;
+
+    expect(infalling.position.x).toBeGreaterThan(horizonRadius);
+    expect(material.color.r).toBeGreaterThan(material.color.b);
+    expect(material.opacity).toBeLessThan(0.5);
+  });
+
+  it('drops hammer and feather together to the exact same lunar ground height', async () => {
+    const harness = await loadPreset('drop-test');
+    await harness.preset!.playSetup();
+    await harness.preset!.playOutcome();
+
+    const root = harness.scene.getObjectByName('scenario:drop-test');
+    const groundY = root?.userData['groundY'] as number;
+    const hammer = harness.scene.getObjectByName('drop-test:hammer')!;
+    const feather = harness.scene.getObjectByName('drop-test:feather')!;
+
+    expect(hammer.position.y).toBeCloseTo(groundY, 5);
+    expect(feather.position.y).toBeCloseTo(groundY, 5);
+    expect(hammer.position.y).toBeCloseTo(feather.position.y, 5);
+  });
+
+  it('keeps the landed drop-test pose when the outcome is skipped', async () => {
+    const played = await loadPreset('drop-test');
+    await played.preset!.playSetup();
+    await played.preset!.playOutcome();
+    const skipped = await loadPreset('drop-test');
+    await skipped.preset!.playSetup();
+    skipped.preset!.skip();
+
+    for (const name of ['drop-test:hammer', 'drop-test:feather']) {
+      const playedObject = played.scene.getObjectByName(name)!;
+      const skippedObject = skipped.scene.getObjectByName(name)!;
+      expect(Math.abs(playedObject.rotation.z)).toBeLessThan(0.5);
+      expect(skippedObject.rotation.z).toBeCloseTo(playedObject.rotation.z, 5);
+    }
+  });
+
+  it('continues the pulsar spin from the paused angle into the outcome', async () => {
+    const harness = await loadPreset('particle-burst', { variant: 'pulsar' });
+    await harness.preset!.playSetup();
+    const axis = harness.scene.getObjectByName('particle-burst:pulsar-axis')!;
+    const pausedRotation = axis.rotation.y;
+
+    await harness.preset!.playOutcome();
+
+    expect(axis.rotation.y).toBeCloseTo(pausedRotation + Math.PI * 12, 5);
+  });
+
+  it('stops Earth rotation while surging surface particles eastward', async () => {
+    const harness = await loadPreset('rotation-stop');
+    await harness.preset!.playSetup();
+    harness.preset!.skip();
+
+    const root = harness.scene.getObjectByName('scenario:rotation-stop');
+    expect(root?.userData).toMatchObject({
+      equatorSpeedKmH: 1670,
+      earthStopped: true,
+      eastwardSurge: 1,
+    });
+  });
+});
