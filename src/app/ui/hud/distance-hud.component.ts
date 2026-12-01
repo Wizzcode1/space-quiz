@@ -7,19 +7,29 @@ import {
   type DistanceUnit,
 } from '../../core/math/unit-converter';
 
-type HudUnit = Extract<DistanceUnit, 'km' | 'thousand_km' | 'earth_diameters'>;
-
 interface UnitOption {
-  readonly unit: HudUnit;
+  readonly unit: DistanceUnit;
   readonly label: string;
   readonly fractionDigits: number;
 }
 
-const UNIT_OPTIONS: readonly UnitOption[] = [
-  { unit: 'km', label: 'km', fractionDigits: 0 },
-  { unit: 'thousand_km', label: 'tys. km', fractionDigits: 1 },
-  { unit: 'earth_diameters', label: 'średnice Ziemi', fractionDigits: 2 },
-];
+const ALL_UNIT_OPTIONS: Readonly<Record<DistanceUnit, UnitOption>> = {
+  km: { unit: 'km', label: 'km', fractionDigits: 0 },
+  thousand_km: { unit: 'thousand_km', label: 'tys. km', fractionDigits: 1 },
+  earth_diameters: { unit: 'earth_diameters', label: 'średnice Ziemi', fractionDigits: 2 },
+  million_km: { unit: 'million_km', label: 'mln km', fractionDigits: 2 },
+  au: { unit: 'au', label: 'j.a.', fractionDigits: 3 },
+  light_years: { unit: 'light_years', label: 'lś', fractionDigits: 3 },
+};
+
+const UNIT_GROUPS: Readonly<Record<DistanceUnit, readonly DistanceUnit[]>> = {
+  km: ['km', 'thousand_km', 'earth_diameters'],
+  thousand_km: ['km', 'thousand_km', 'earth_diameters'],
+  earth_diameters: ['km', 'thousand_km', 'earth_diameters'],
+  million_km: ['thousand_km', 'million_km', 'au'],
+  au: ['million_km', 'au', 'light_years'],
+  light_years: ['million_km', 'au', 'light_years'],
+};
 
 @Component({
   selector: 'app-distance-hud',
@@ -35,7 +45,7 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
       <output class="readout" aria-live="off">{{ readout() }}</output>
 
       <div class="units" role="radiogroup" aria-label="Jednostka">
-        @for (option of unitOptions; track option.unit) {
+        @for (option of unitOptions(); track option.unit) {
           <button
             type="button"
             role="radio"
@@ -161,14 +171,19 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
 export class DistanceHudComponent {
   private readonly store = inject(QuizSessionStore);
 
-  protected readonly unitOptions = UNIT_OPTIONS;
-
   private readonly editing = signal(false);
   private readonly draft = signal('');
 
-  protected readonly unit = computed<HudUnit>(() => {
+  protected readonly unitOptions = computed<readonly UnitOption[]>(() => {
+    const question = this.store.currentQuestion();
+    const defaultUnit: DistanceUnit = question?.kind === 'distance' ? question.defaultUnit : 'km';
+    return UNIT_GROUPS[defaultUnit].map((unit) => ALL_UNIT_OPTIONS[unit]);
+  });
+
+  protected readonly unit = computed<DistanceUnit>(() => {
     const selected = this.store.selectedUnit();
-    return UNIT_OPTIONS.some((o) => o.unit === selected) ? (selected as HudUnit) : 'km';
+    const options = this.unitOptions();
+    return options.some((o) => o.unit === selected) ? selected : options[0].unit;
   });
 
   protected readonly questionPrompt = computed(() => this.store.currentQuestion()?.prompt ?? '');
@@ -183,12 +198,12 @@ export class DistanceHudComponent {
     if (this.editing()) {
       return this.draft();
     }
-    const option = UNIT_OPTIONS.find((o) => o.unit === this.unit());
+    const option = ALL_UNIT_OPTIONS[this.unit()];
     const value = convertKmToUnit(this.store.currentDistanceKm(), this.unit());
-    return String(Number(value.toFixed(option?.fractionDigits ?? 2))).replace('.', ',');
+    return String(Number(value.toFixed(option.fractionDigits))).replace('.', ',');
   });
 
-  protected selectUnit(unit: HudUnit): void {
+  protected selectUnit(unit: DistanceUnit): void {
     this.store.setSelectedUnit(unit);
   }
 
