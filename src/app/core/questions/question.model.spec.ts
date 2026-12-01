@@ -100,4 +100,23 @@ describe('question type guards', () => {
     expect(isBodyRef({ ...earth, kind: 'unknown' })).toBe(false);
     expect(isBodyRef({ ...earth, radiusKm: undefined })).toBe(true);
   });
+
+  it('validates optional speed preset configuration fields', () => {
+    expect(
+      isSpeedQuestion({
+        ...speedQuestion,
+        preset: 'orbiting-body',
+        orbitRadiusKm: 670_900,
+        centralBody: { id: 'jupiter', name: 'Jowisz', kind: 'planet', radiusKm: 69_911 },
+      }),
+    ).toBe(true);
+    expect(
+      isSpeedQuestion({
+        ...speedQuestion,
+        latitudeDeg: 52,
+      }),
+    ).toBe(true);
+    expect(isSpeedQuestion({ ...speedQuestion, orbitRadiusKm: 0 })).toBe(false);
+    expect(isSpeedQuestion({ ...speedQuestion, latitudeDeg: 95 })).toBe(false);
+  });
 });

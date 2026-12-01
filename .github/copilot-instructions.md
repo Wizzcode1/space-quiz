@@ -26,8 +26,14 @@
    - Never rely on hover states or mouse wheel as the only interaction.
    - Respect `env(safe-area-inset-*)` in HUD layout for notched phones.
 
+## Question Bank Expansion (AI Agents)
+- Living catalog & authoring reference: `docs/QUESTION-CATALOG.md` (must stay 1:1 synced with code IDs).
+- New question batches go into `src/app/core/data/questions/batches/batch-NNN-<slug>.data.ts` and are registered in `src/app/core/data/questions/batches/index.ts` (loaded lazily via `QuestionBankLoader` to keep the initial bundle small).
+- Before authoring questions, run `pnpm questions:status` (next IDs & priority pools) and `pnpm questions:search "<query>"` (deduplication).
+- Validate every question change with `pnpm questions:check`, `pnpm test --watch=false`, and `pnpm build`.
+
 ## Workflow Rules
-- Execute ONLY the single task requested from `ROADMAP.md`. Do not add unrequested features or refactor unrelated files.
-- After implementing a task, immediately mark its item `[x]` in `ROADMAP.md` with a 1-line note of touched files.
+- Execute ONLY the single task requested from `ROADMAP.md` (or the requested question batch when running `/add-questions` / `/fact-check-questions`). Do not add unrequested features or refactor unrelated files.
+- After implementing a roadmap task, immediately mark its item `[x]` in `ROADMAP.md` with a 1-line note of touched files.
 - After completing each task, create a local commit on the current branch before starting another task. Never push; the user pushes manually.
 - Use a commit message with only a concise description of the completed work, matching the existing commit style (for example, `feat(ui): add welcome screen`). Do not add a message body, trailers, co-author lines, or other metadata.

@@ -59,6 +59,13 @@ export class ScoreStorage {
     return this.historyIds;
   }
 
+  getRecentQuestionIds(sessionLimit: number = SCORE_HISTORY_LIMIT): readonly string[] {
+    if (!Number.isInteger(sessionLimit) || sessionLimit < 0) {
+      throw new RangeError('sessionLimit must be a non-negative integer');
+    }
+    return this.data.sessions.slice(0, sessionLimit).flatMap((session) => [...session.questionIds]);
+  }
+
   save(score: number, questionIds: readonly string[]): boolean {
     if (!Number.isFinite(score) || score < 0) {
       throw new RangeError('score must be finite and greater than or equal to zero');

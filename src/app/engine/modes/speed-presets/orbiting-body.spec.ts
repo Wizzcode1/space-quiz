@@ -67,4 +67,19 @@ describe('OrbitingBodyPreset', () => {
 
     expect(dispose).toHaveBeenCalledOnce();
   });
+
+  it('supports custom centralBody and orbitRadiusKm for non-Earth systems', () => {
+    const europa: BodyRef = { id: 'europa', name: 'Europa', kind: 'moon', radiusKm: 1_560.8 };
+    const jupiter: BodyRef = { id: 'jupiter', name: 'Jowisz', kind: 'planet', radiusKm: 69_911 };
+    const preset = new OrbitingBodyPreset(europa, 13.74, {
+      orbitRadiusKm: 670_900,
+      centralBody: jupiter,
+    });
+    const scene = new THREE.Scene();
+    presets.push(preset);
+    preset.initialize(scene, new THREE.PerspectiveCamera());
+
+    const central = scene.getObjectByName('orbiting-body:central-body');
+    expect(central?.userData['centralBodyId']).toBe('jupiter');
+  });
 });

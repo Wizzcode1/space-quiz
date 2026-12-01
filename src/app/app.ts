@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { pickSessionQuestions } from './core/data/questions/question-bank';
+import { QuestionBankLoader } from './core/data/questions/question-bank.loader';
 import { QuizSessionStore } from './core/state/quiz-session.store';
 import { ScoreStorage } from './core/storage/score-storage';
 import { QuizShellComponent } from './ui/quiz/quiz-shell.component';
@@ -15,11 +15,21 @@ import { WelcomeScreenComponent } from './ui/welcome/welcome-screen.component';
 })
 export class App {
   protected readonly session = inject(QuizSessionStore);
+  protected readonly questionBank = inject(QuestionBankLoader);
+
+  constructor() {
+    void this.questionBank.preload();
+  }
 
   protected startGame(): void {
-    const historyIds = new ScoreStorage().getHistoryIds();
+    const historyIds = new ScoreStorage().getRecentQuestionIds();
     const seed = (Date.now() ^ Math.floor(Math.random() * 0x1_0000_0000)) >>> 0;
-    this.session.startSession(pickSessionQuestions(seed, historyIds));
+    const picked = this.questionBank.pickSession(seed, historyIds);
+    if (picked instanceof Promise) {
+      void picked.then((questions) => this.session.startSession(questions));
+      return;
+    }
+    this.session.startSession(picked);
   }
 
   protected backToMenu(): void {

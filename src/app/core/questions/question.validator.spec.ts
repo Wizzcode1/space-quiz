@@ -130,6 +130,30 @@ describe('validateQuestion', () => {
     ).toBe(true);
     expect(validateQuestion({ ...choice, source: 'NASA' })).toBe(true);
   });
+
+  it('validates rotating-body radius and scenario preset variants', () => {
+    expect(
+      validateQuestion({
+        ...speed,
+        preset: 'rotating-body',
+        subject: { id: 'mystery', name: 'Obiekt', kind: 'planet' },
+      }),
+    ).toBe(false);
+    expect(
+      validateQuestion({
+        ...whatIf,
+        scenario: 'binary-merger',
+        params: { variant: 'ns-ns' },
+      }),
+    ).toBe(true);
+    expect(
+      validateQuestion({
+        ...whatIf,
+        scenario: 'binary-merger',
+        params: { variant: 'unsupported-variant' },
+      }),
+    ).toBe(false);
+  });
 });
 
 describe('validateQuestionBank', () => {

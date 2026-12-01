@@ -12,6 +12,10 @@ const LATITUDES_DEGREES = [0, 52] as const;
 export const ROTATING_BODY_TIME_COMPRESSION = SECONDS_PER_HOUR;
 export const ROTATING_BODY_TIME_LABEL = '1 s = 1 h';
 
+export interface RotatingBodyOptions {
+  readonly latitudeDeg?: number;
+}
+
 export class RotatingBodyPreset implements SpeedPreset {
   readonly timeCompression = ROTATING_BODY_TIME_COMPRESSION;
   readonly timeCompressionLabel = ROTATING_BODY_TIME_LABEL;
@@ -33,14 +37,36 @@ export class RotatingBodyPreset implements SpeedPreset {
     depthTest: false,
     depthWrite: false,
   });
+  private readonly effectiveRadiusKm: number;
+  private readonly markerLatitudes: readonly number[];
   private scene: THREE.Scene | null = null;
   private disposed = false;
 
-  constructor(private readonly reference: Readonly<BodyRef>) {
+  constructor(
+    private readonly reference: Readonly<BodyRef>,
+    options: RotatingBodyOptions = {},
+  ) {
     const radiusKm = reference.radiusKm;
     if (radiusKm === undefined || !Number.isFinite(radiusKm) || radiusKm <= 0) {
       throw new RangeError('Rotating body requires a positive finite radiusKm');
     }
+
+    const latitudeDeg = options.latitudeDeg;
+    if (
+      latitudeDeg !== undefined &&
+      (!Number.isFinite(latitudeDeg) || latitudeDeg <= -90 || latitudeDeg >= 90)
+    ) {
+      throw new RangeError('latitudeDeg must be finite and strictly between -90 and 90');
+    }
+
+    this.effectiveRadiusKm =
+      latitudeDeg === undefined
+        ? radiusKm
+        : radiusKm * Math.cos(THREE.MathUtils.degToRad(latitudeDeg));
+    this.markerLatitudes =
+      latitudeDeg === undefined
+        ? LATITUDES_DEGREES
+        : [...new Set([...LATITUDES_DEGREES, latitudeDeg])];
 
     this.root.name = 'preset:rotating-body';
     this.bodyPivot.name = 'rotating-body:actual-rotation';
@@ -120,7 +146,7 @@ export class RotatingBodyPreset implements SpeedPreset {
   ): void {
     const radiusKm = this.reference.radiusKm!;
     const markerRadiusKm = radiusKm * MARKER_RADIUS_RATIO;
-    for (const latitudeDegrees of LATITUDES_DEGREES) {
+    for (const latitudeDegrees of this.markerLatitudes) {
       const latitude = THREE.MathUtils.degToRad(latitudeDegrees);
       const latitudeRadius = radiusKm * Math.cos(latitude) * MARKER_SURFACE_OFFSET;
       const marker = new THREE.Mesh(this.markerGeometry, material);
@@ -135,6 +161,6 @@ export class RotatingBodyPreset implements SpeedPreset {
     if (!Number.isFinite(speedKmS) || speedKmS < 0) {
       throw new RangeError('speedKmS must be finite and greater than or equal to zero');
     }
-    return speedKmS / this.reference.radiusKm!;
+    return speedKmS / this.effectiveRadiusKm;
   }
 }

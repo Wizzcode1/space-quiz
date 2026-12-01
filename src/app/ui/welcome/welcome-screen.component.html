@@ -2,7 +2,12 @@
 
 <main class="welcome">
   <section class="intro" aria-labelledby="welcome-title">
-    <p class="eyebrow">Kosmiczny quiz skali</p>
+    <p class="eyebrow">
+      Kosmiczny quiz skali
+      @if (questionCount(); as count) {
+        <span>· {{ count }} pytań w bazie</span>
+      }
+    </p>
     <h1 id="welcome-title">Jak wielki jest <span>kosmos?</span></h1>
     <p class="lead">Oceń odległości, prędkości i rozmiary bezpośrednio w przestrzeni 3D.</p>
   </section>

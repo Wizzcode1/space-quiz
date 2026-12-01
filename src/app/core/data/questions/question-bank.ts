@@ -1,3 +1,4 @@
+import { BATCH_QUESTIONS } from './batches';
 import { CHOICE_QUESTIONS } from './choice.data';
 import { DISTANCE_QUESTIONS } from './distance.data';
 import { SPEED_QUESTIONS } from './speed.data';
@@ -10,18 +11,29 @@ export const ALL_QUESTIONS: readonly Question[] = [
   ...SPEED_QUESTIONS,
   ...CHOICE_QUESTIONS,
   ...WHAT_IF_QUESTIONS,
+  ...BATCH_QUESTIONS,
 ];
 
 export function pickSessionQuestions(
   seed: number,
   historyIds: Iterable<string> = [],
+  questions: readonly Question[] = ALL_QUESTIONS,
 ): readonly Question[] {
-  try {
-    return pickQuestions(ALL_QUESTIONS, { seed, historyIds });
-  } catch (error) {
-    if (error instanceof RangeError) {
-      return pickQuestions(ALL_QUESTIONS, { seed });
+  const orderedHistory = Array.from(new Set(historyIds));
+  const step = 5;
+
+  for (let keep = orderedHistory.length; keep > 0; keep = Math.max(0, keep - step)) {
+    try {
+      return pickQuestions(questions, {
+        seed,
+        historyIds: orderedHistory.slice(0, keep),
+      });
+    } catch (error) {
+      if (!(error instanceof RangeError)) {
+        throw error;
+      }
     }
-    throw error;
   }
+
+  return pickQuestions(questions, { seed });
 }

@@ -107,4 +107,15 @@ describe('ScoreStorage', () => {
     expect(() => scores.save(100, [''])).toThrow(TypeError);
     expect(scores.scores).toEqual([]);
   });
+
+  it('returns recent question IDs across up to ten sessions for larger banks', () => {
+    const scores = new ScoreStorage(null);
+
+    for (let i = 1; i <= 6; i += 1) {
+      scores.save(i * 100, [`Q${i}`]);
+    }
+
+    expect(scores.getRecentQuestionIds()).toEqual(['Q6', 'Q5', 'Q4', 'Q3', 'Q2', 'Q1']);
+    expect(scores.getRecentQuestionIds(2)).toEqual(['Q6', 'Q5']);
+  });
 });

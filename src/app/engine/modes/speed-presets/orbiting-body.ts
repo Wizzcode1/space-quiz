@@ -13,11 +13,29 @@ const CAMERA_DISTANCE = 24;
 const LIGHT_YEAR_KM = 9_460_730_472_580.8;
 
 const ORBIT_RADII_KM: Readonly<Record<string, number>> = {
+  mercury: 57_909_050,
+  venus: 108_208_000,
   earth: 149_597_870.7,
+  mars: 227_939_366,
+  jupiter: 778_479_000,
+  saturn: 1_433_530_000,
+  uranus: 2_870_972_000,
+  neptune: 4_500_000_000,
+  pluto: 5_906_380_000,
   moon: 384_400,
+  io: 421_700,
+  europa: 670_900,
+  ganymede: 1_070_400,
+  callisto: 1_882_700,
+  titan: 1_221_870,
   iss: 6_771,
   sun: 26_000 * LIGHT_YEAR_KM,
 };
+
+export interface OrbitingBodyOptions {
+  readonly orbitRadiusKm?: number;
+  readonly centralBody?: Readonly<BodyRef>;
+}
 
 export class OrbitingBodyPreset implements SpeedPreset {
   readonly timeCompression: number;
@@ -33,7 +51,17 @@ export class OrbitingBodyPreset implements SpeedPreset {
   private scene: THREE.Scene | null = null;
   private disposed = false;
 
-  constructor(reference: Readonly<BodyRef>, targetSpeedKmS: number) {
+  constructor(
+    reference: Readonly<BodyRef>,
+    targetSpeedKmS: number,
+    options: OrbitingBodyOptions = {},
+  ) {
+    if (
+      options.orbitRadiusKm !== undefined &&
+      (!Number.isFinite(options.orbitRadiusKm) || options.orbitRadiusKm <= 0)
+    ) {
+      throw new RangeError('orbitRadiusKm must be a positive finite number');
+    }
     const body = this.bodyFactory.create({ ...reference, radiusKm: undefined });
     const ghost = this.bodyFactory.create({ ...reference, radiusKm: undefined });
     body.scale.setScalar(0.72);
@@ -54,12 +82,16 @@ export class OrbitingBodyPreset implements SpeedPreset {
     this.root.name = 'preset:orbiting-body';
     this.orbitPivot.name = 'orbiting-body:actual-orbit';
     this.ghostPivot.name = 'orbiting-body:ghost-orbit';
-    this.orbitRadiusKm = this.resolveOrbitRadius(reference);
+    this.orbitRadiusKm = options.orbitRadiusKm ?? this.resolveOrbitRadius(reference);
     this.orbitPivot.add(body);
     this.ghostPivot.add(ghost);
     this.ghostPivot.visible = false;
     this.orbitTrail = this.createOrbitTrail();
-    this.root.add(this.createCentralBody(reference), this.orbitTrail, this.orbitPivot);
+    this.root.add(
+      this.createCentralBody(reference, options.centralBody),
+      this.orbitTrail,
+      this.orbitPivot,
+    );
     this.root.add(this.ghostPivot);
 
     const circumferenceKm = Math.PI * 2 * this.orbitRadiusKm;
@@ -137,16 +169,21 @@ export class OrbitingBodyPreset implements SpeedPreset {
     return (speedKmS / this.orbitRadiusKm) * this.timeCompression;
   }
 
-  private createCentralBody(reference: Readonly<BodyRef>): THREE.Group {
+  private createCentralBody(
+    reference: Readonly<BodyRef>,
+    explicitCentral?: Readonly<BodyRef>,
+  ): THREE.Group {
     const normalizedId = reference.id.toLowerCase();
     const central: BodyRef =
-      normalizedId === 'earth'
-        ? { id: 'sun', name: 'Słońce', kind: 'star', color: '#ffd27a' }
-        : normalizedId === 'sun'
-          ? { id: 'galaxy-core', name: 'Centrum Galaktyki', kind: 'star', color: '#f4c27a' }
-          : { id: 'earth', name: 'Ziemia', kind: 'planet', color: '#238b83' };
+      explicitCentral ??
+      (normalizedId === 'sun'
+        ? { id: 'galaxy-core', name: 'Centrum Galaktyki', kind: 'star', color: '#f4c27a' }
+        : reference.kind === 'planet' || reference.kind === 'comet'
+          ? { id: 'sun', name: 'Słońce', kind: 'star', color: '#ffd27a' }
+          : { id: 'earth', name: 'Ziemia', kind: 'planet', color: '#238b83' });
     const body = this.bodyFactory.create({ ...central, radiusKm: undefined });
     body.name = 'orbiting-body:central-body';
+    body.userData['centralBodyId'] = central.id;
     body.scale.setScalar(1.6);
     return body;
   }

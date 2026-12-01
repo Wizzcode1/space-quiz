@@ -116,9 +116,14 @@ export class SpeedMode implements RoundMode {
   private createPreset(): SpeedPreset {
     switch (this.question.preset) {
       case 'rotating-body':
-        return new RotatingBodyPreset(this.question.subject);
+        return new RotatingBodyPreset(this.question.subject, {
+          latitudeDeg: this.question.latitudeDeg,
+        });
       case 'orbiting-body':
-        return new OrbitingBodyPreset(this.question.subject, this.question.targetKmS);
+        return new OrbitingBodyPreset(this.question.subject, this.question.targetKmS, {
+          orbitRadiusKm: this.question.orbitRadiusKm,
+          centralBody: this.question.centralBody,
+        });
       case 'linear-flyby':
         return new LinearFlybyPreset(this.question.subject, this.question.targetKmS);
       default:

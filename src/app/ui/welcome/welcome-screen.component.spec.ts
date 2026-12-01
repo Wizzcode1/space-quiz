@@ -68,4 +68,12 @@ describe('WelcomeScreenComponent', () => {
 
     expect(start).toHaveBeenCalledOnce();
   });
+
+  it('displays the dynamic question bank count when provided', async () => {
+    const fixture = TestBed.createComponent(WelcomeScreenComponent);
+    fixture.componentRef.setInput('questionCount', 142);
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('142 pytań w bazie');
+  });
 });

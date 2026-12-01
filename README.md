@@ -71,6 +71,23 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+## Question catalog & AI question ingestion
+
+All quiz questions are cataloged in [`docs/QUESTION-CATALOG.md`](docs/QUESTION-CATALOG.md) and loaded lazily at runtime via `QuestionBankLoader`. New AI-researched question packs are added under `src/app/core/data/questions/batches/` and registered in `src/app/core/data/questions/batches/index.ts`.
+
+Use the built-in CLI to inspect gaps, deduplicate topics, and validate the bank against 3D engine presets and `docs/QUESTION-CATALOG.md`:
+
+```powershell
+pnpm questions:status
+pnpm questions:search "Wenus"
+pnpm questions:check
+```
+
+Dedicated Copilot agents and prompts in `.github/agents/` and `.github/prompts/`:
+- `question-curator` + `/add-questions` — researches primary astronomical sources and adds a new `batch-NNN-<slug>.data.ts` pack.
+- `fact-checker` + `/fact-check-questions` — independently verifies numerical facts, units, distractors, and `https://` sources using a separate model.
+- `question-runner` — orchestrates multi-batch question expansion runs sequentially.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:

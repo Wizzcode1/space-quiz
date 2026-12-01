@@ -409,7 +409,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 2,
     prompt: 'Czym jest mikrofalowe promieniowanie tła?',
     explanation:
-      'To najstarsze światło, które możemy obserwować — promieniowanie uwolnione około 380 tysięcy lat po Wielkim Wybuchu, gdy Wszechświat ochłodził się na tyle, by powstały neutralne atomy.',
+      'To najstarsze światło, które możemy obserwować we Wszechświecie. Zostało uwolnione około 380 tysięcy lat po Wielkim Wybuchu, gdy materia ochłodziła się na tyle, by powstały neutralne atomy.',
     source: 'https://science.nasa.gov/universe/cosmic-microwave-background/',
     options: [
       'Światło pierwszych powstałych gwiazd',

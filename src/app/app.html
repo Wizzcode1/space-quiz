@@ -1,5 +1,5 @@
 @if (session.phase() === 'WELCOME') {
-  <app-welcome-screen (start)="startGame()" />
+  <app-welcome-screen [questionCount]="questionBank.questionCount()" (start)="startGame()" />
 } @else if (session.phase() === 'SUMMARY') {
   <app-summary-screen (replay)="startGame()" (menu)="backToMenu()" />
 } @else {

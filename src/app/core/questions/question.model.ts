@@ -61,6 +61,9 @@ export interface SpeedQuestion extends QuestionBase {
   targetKmS: number;
   scale: { minKmS: number; maxKmS: number };
   defaultUnit: SpeedUnit;
+  orbitRadiusKm?: number;
+  centralBody?: BodyRef;
+  latitudeDeg?: number;
 }
 
 export type QuestionOptions = [string, string, string, string];
@@ -84,7 +87,14 @@ export interface WhatIfQuestion extends QuestionBase {
 
 export type Question = DistanceQuestion | SpeedQuestion | ChoiceQuestion | WhatIfQuestion;
 
-const CATEGORIES: readonly Category[] = [
+export const QUESTION_KINDS: readonly QuestionKind[] = [
+  'distance',
+  'speed',
+  'choice',
+  'what-if',
+];
+
+export const CATEGORIES: readonly Category[] = [
   'solar-system',
   'stars',
   'galaxies-cosmology',
@@ -93,7 +103,7 @@ const CATEGORIES: readonly Category[] = [
   'earth-moon',
 ];
 
-const BODY_KINDS: readonly BodyKind[] = [
+export const BODY_KINDS: readonly BodyKind[] = [
   'planet',
   'moon',
   'star',
@@ -104,7 +114,7 @@ const BODY_KINDS: readonly BodyKind[] = [
   'probe',
 ];
 
-const DISTANCE_UNITS: readonly DistanceUnit[] = [
+export const DISTANCE_UNITS: readonly DistanceUnit[] = [
   'km',
   'thousand_km',
   'million_km',
@@ -113,11 +123,15 @@ const DISTANCE_UNITS: readonly DistanceUnit[] = [
   'light_years',
 ];
 
-const SPEED_UNITS: readonly SpeedUnit[] = ['km_h', 'km_s', 'm_s', 'percent_c'];
+export const SPEED_UNITS: readonly SpeedUnit[] = ['km_h', 'km_s', 'm_s', 'percent_c'];
 
-const SPEED_PRESETS: readonly SpeedPresetId[] = ['rotating-body', 'orbiting-body', 'linear-flyby'];
+export const SPEED_PRESETS: readonly SpeedPresetId[] = [
+  'rotating-body',
+  'orbiting-body',
+  'linear-flyby',
+];
 
-const SCENARIO_PRESETS: readonly ScenarioPresetId[] = [
+export const SCENARIO_PRESETS: readonly ScenarioPresetId[] = [
   'binary-merger',
   'tidal-disruption',
   'stellar-collapse',
@@ -207,6 +221,10 @@ export function isSpeedQuestion(value: unknown): value is SpeedQuestion {
   }
 
   const scale = value['scale'];
+  const orbitRadiusKm = value['orbitRadiusKm'];
+  const centralBody = value['centralBody'];
+  const latitudeDeg = value['latitudeDeg'];
+
   return (
     isOneOf(value['preset'], SPEED_PRESETS) &&
     isBodyRef(value['subject']) &&
@@ -214,7 +232,11 @@ export function isSpeedQuestion(value: unknown): value is SpeedQuestion {
     isRecord(scale) &&
     isFiniteNumber(scale['minKmS']) &&
     isFiniteNumber(scale['maxKmS']) &&
-    isOneOf(value['defaultUnit'], SPEED_UNITS)
+    isOneOf(value['defaultUnit'], SPEED_UNITS) &&
+    (orbitRadiusKm === undefined || (isFiniteNumber(orbitRadiusKm) && orbitRadiusKm > 0)) &&
+    (centralBody === undefined || isBodyRef(centralBody)) &&
+    (latitudeDeg === undefined ||
+      (isFiniteNumber(latitudeDeg) && latitudeDeg >= -90 && latitudeDeg <= 90))
   );
 }
 

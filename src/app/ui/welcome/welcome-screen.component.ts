@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
 import { ScoreStorage } from '../../core/storage/score-storage';
 import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
 
@@ -10,6 +10,7 @@ import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
   styleUrl: './welcome-screen.component.scss',
 })
 export class WelcomeScreenComponent {
+  readonly questionCount = input<number | null>(null);
   readonly start = output<void>();
 
   protected readonly bestScore = signal(new ScoreStorage().getBestScore());

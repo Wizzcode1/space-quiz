@@ -81,4 +81,17 @@ describe('RotatingBodyPreset', () => {
   it('rejects a body without a positive radius', () => {
     expect(() => new RotatingBodyPreset({ ...earth, radiusKm: undefined })).toThrow(RangeError);
   });
+
+  it('supports custom latitude markers and latitude-scaled rotation', () => {
+    const preset = new RotatingBodyPreset(earth, { latitudeDeg: 60 });
+    const scene = new THREE.Scene();
+    presets.push(preset);
+    preset.initialize(scene, new THREE.PerspectiveCamera());
+
+    expect(scene.getObjectByName('rotating-body:actual-marker:60')).toBeTruthy();
+    preset.update(1, 0.2325, 0.2325);
+    expect(rotation(scene, 'rotating-body:actual-rotation')).toBeCloseTo(
+      (0.2325 / (earth.radiusKm! * 0.5)) * ROTATING_BODY_TIME_COMPRESSION,
+    );
+  });
 });
