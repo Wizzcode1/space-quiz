@@ -97,7 +97,7 @@ type Question = DistanceQuestion | SpeedQuestion | ChoiceQuestion | WhatIfQuesti
 ## Faza 9: Baza 100 pytań
 > Każde pytanie: treść PL, `explanation`, `source`, poprawne wartości liczbowe z jednostkami SI w danych. Katalog tematów — sekcja niżej. Wartości liczbowe i fakty weryfikuje 9.6.
 - [x] **9.1** Pytania `distance` **D01–D20** (zakresy `scale` dobrane tak, by cel nie leżał na brzegu; domyślna jednostka per pytanie). (src/app/core/data/questions/distance.data.ts)
-- [ ] **9.2** Pytania `speed` **S01–S15** (preset, kompresja czasu, obiekt porównawczy). (src/app/core/data/questions/speed.data.ts)
+- [x] **9.2** Pytania `speed` **S01–S15** (preset, kompresja czasu, obiekt porównawczy). (src/app/core/data/questions/speed.data.ts)
 - [ ] **9.3** Pytania `choice` **C01–C20** (dystraktory wiarygodne, tego samego rzędu wielkości). (src/app/core/data/questions/choice.data.ts)
 - [ ] **9.4** Pytania `choice` **C21–C40**. (src/app/core/data/questions/choice.data.ts)
 - [ ] **9.5** Pytania `what-if` **W01–W25** z `theory` (3–5 zdań, bez żargonu, z jedną liczbą „wow”) i parametrami presetów. (src/app/core/data/questions/what-if.data.ts)
