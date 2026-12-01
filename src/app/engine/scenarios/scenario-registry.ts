@@ -49,4 +49,8 @@ export const scenarioPresetRegistry = new ScenarioPresetRegistry([
   ['binary-merger', () => import('./presets/binary-merger')],
   ['tidal-disruption', () => import('./presets/tidal-disruption')],
   ['stellar-collapse', () => import('./presets/stellar-collapse')],
+  ['orbit-change', () => import('./presets/orbit-change')],
+  ['impact', () => import('./presets/impact')],
+  ['flyby', () => import('./presets/flyby')],
+  ['galaxy-merger', () => import('./presets/galaxy-merger')],
 ]);
