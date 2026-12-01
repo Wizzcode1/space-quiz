@@ -44,7 +44,7 @@ export function pickQuestions(
   const random = mulberry32(seed);
   const eligible = uniqueEligibleQuestions(questions, excludedIds);
   const pools = groupQuestions(eligible);
-  const patterns = shuffled(generateKindPatterns(), random);
+  const patterns = shuffled(KIND_PATTERNS, random);
 
   for (const pattern of patterns) {
     if (!isPatternAvailable(pattern, pools)) {
@@ -194,6 +194,8 @@ function generateKindPatterns(): KindSlot[][] {
 
   return patterns;
 }
+
+const KIND_PATTERNS: readonly (readonly KindSlot[])[] = generateKindPatterns();
 
 function isPatternAvailable(
   pattern: readonly KindSlot[],
