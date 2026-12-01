@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  type ElementRef,
+  afterRenderEffect,
+  computed,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { formatSpeed } from '../../core/math/speed-converter';
 import { convertKmToUnit, formatDistance, formatNumber } from '../../core/math/unit-converter';
 import type { ScoringResult } from '../../core/math/scoring';
@@ -130,7 +138,7 @@ type RevealView =
           Źródło
         </a>
 
-        <button type="button" class="next" (click)="advance()">{{ nextLabel() }}</button>
+        <button #nextButton type="button" class="next" (click)="advance()">{{ nextLabel() }}</button>
       </section>
     }
   `,
@@ -274,6 +282,14 @@ type RevealView =
 })
 export class RevealPanelComponent {
   private readonly store = inject(QuizSessionStore);
+  private readonly nextButton = viewChild<ElementRef<HTMLButtonElement>>('nextButton');
+
+  constructor() {
+    // Move focus into the dialog so keyboard and screen-reader users land on the reveal.
+    afterRenderEffect(() => {
+      this.nextButton()?.nativeElement.focus({ preventScroll: true });
+    });
+  }
 
   protected readonly nextLabel = computed(() =>
     this.store.currentIndex() === this.store.questions().length - 1 ? 'Wynik' : 'Dalej',

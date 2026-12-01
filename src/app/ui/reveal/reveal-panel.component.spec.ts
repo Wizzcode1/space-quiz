@@ -116,6 +116,18 @@ describe('RevealPanelComponent', () => {
     expect(element.querySelector('.theory')?.textContent).toContain(whatIfQuestion.theory);
   });
 
+  it('moves focus to the next action when the reveal opens', async () => {
+    const store = TestBed.inject(QuizSessionStore);
+    store.startSession([choiceQuestion]);
+    const fixture = TestBed.createComponent(RevealPanelComponent);
+
+    store.answer({ kind: 'choice', index: 0 });
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(document.activeElement).toBe(element.querySelector('.next'));
+  });
+
   it('advances normally and finishes after the final question', async () => {
     const store = TestBed.inject(QuizSessionStore);
     store.startSession([choiceQuestion, { ...choiceQuestion, id: 'C02' }]);
