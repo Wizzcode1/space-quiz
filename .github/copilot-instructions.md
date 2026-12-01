@@ -29,5 +29,5 @@
 ## Workflow Rules
 - Execute ONLY the single task requested from `ROADMAP.md`. Do not add unrequested features or refactor unrelated files.
 - After implementing a task, immediately mark its item `[x]` in `ROADMAP.md` with a 1-line note of touched files.
-- After completing each task, create a commit and push it to the current branch before starting another task.
+- After completing each task, create a local commit on the current branch before starting another task. Never push; the user pushes manually.
 - Use a commit message with only a concise description of the completed work, matching the existing commit style (for example, `feat(ui): add welcome screen`). Do not add a message body, trailers, co-author lines, or other metadata.

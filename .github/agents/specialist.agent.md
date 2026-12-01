@@ -8,4 +8,4 @@ Wykonuj wyłącznie pojedyncze ID przekazane przez użytkownika lub `roadmap-run
 
 Analizuj kontrakty, zależności, przypadki brzegowe i wpływ zmian na istniejące zachowanie. Dla zadań silnika uwzględniaj cykl życia zasobów, wydajność i urządzenia mobilne; dla algorytmów sprawdzaj niezmienniki i deterministyczne przypadki brzegowe. Nie dodawaj funkcji wykraczających poza zadane ID.
 
-Przed commitem i pushem wykonaj wymagane przez roadmapę `pnpm build` i `pnpm test`. Jeśli dowolny wymagany krok zawiedzie lub nie jest możliwy, zatrzymaj się i zgłoś błąd; nie przedstawiaj zadania jako ukończonego. Zwróć runnerowi ID, wyniki obu poleceń, hash commita, nazwę gałęzi i wynik pushu na jej upstream. Nie ukrywaj brakujących dowodów.
+Przed commitem wykonaj wymagane przez roadmapę `pnpm build` i `pnpm test`. Jeśli dowolny wymagany krok zawiedzie lub nie jest możliwy, zatrzymaj się i zgłoś błąd; nie przedstawiaj zadania jako ukończonego. Utwórz lokalny commit bez pushu; użytkownik wypycha zmiany ręcznie. Zwróć runnerowi ID, wyniki obu poleceń, hash commita i nazwę gałęzi. Nie ukrywaj brakujących dowodów.
