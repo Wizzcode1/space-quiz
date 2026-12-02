@@ -68,8 +68,6 @@ describe('App', () => {
     expect(store.phase()).toBe('QUESTION');
     expect(store.questions()).toHaveLength(QUIZ_SESSION_LENGTH);
     expect(compiled.querySelector('app-quiz-shell')).toBeTruthy();
-    const live = compiled.querySelector('[aria-live="polite"]')!;
-
     for (let round = 0; round < QUIZ_SESSION_LENGTH; round += 1) {
       expect(store.currentIndex()).toBe(round);
       expect(compiled.textContent).toContain(`${round + 1} / ${QUIZ_SESSION_LENGTH}`);
@@ -82,6 +80,7 @@ describe('App', () => {
       }
 
       const title = compiled.querySelector('.question-stage h1')!;
+      const live = compiled.querySelector('[aria-live="polite"]')!;
       expect(document.activeElement).toBe(title);
       expect(live.textContent?.trim()).toBe('');
       const form = compiled.querySelector('form');
