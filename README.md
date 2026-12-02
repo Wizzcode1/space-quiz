@@ -90,13 +90,17 @@ Dedicated Copilot agents and prompts in `.github/agents/` and `.github/prompts/`
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+Install Chromium for Playwright once, then run the mobile quiz session test:
 
 ```bash
-ng e2e
+pnpm exec playwright install chromium
+pnpm test:e2e
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Playwright starts the development server on port 4201 and emulates a touch-enabled
+Android phone. The test uses a fixed seed to play five questions across all four
+types, then checks that the new record is still shown after returning to the menu
+and reloading the page.
 
 ## Additional Resources
 
