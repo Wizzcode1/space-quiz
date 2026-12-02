@@ -35,7 +35,7 @@
     calc(env(safe-area-inset-bottom) + 1.25rem) calc(env(safe-area-inset-left) + 1.25rem);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: safe flex-end;
   gap: 1.25rem;
   overflow-y: auto;
   text-align: center;
@@ -65,7 +65,7 @@ h1 span {
 .lead {
   max-width: 28rem;
   margin: 1rem auto 0;
-  color: rgba(243, 246, 255, 0.72);
+  color: #f3f6ff;
   line-height: 1.5;
 }
 
@@ -120,7 +120,7 @@ li strong {
 
 li small {
   margin-top: 0.15rem;
-  color: rgba(243, 246, 255, 0.58);
+  color: #c8d5f5;
   font-size: 0.78rem;
 }
 
@@ -138,7 +138,7 @@ li small {
 
 .record span {
   display: block;
-  color: rgba(243, 246, 255, 0.55);
+  color: #dce5fc;
   font-size: 0.72rem;
   text-transform: uppercase;
 }
@@ -170,14 +170,29 @@ button:active {
   transform: translateY(1px);
 }
 
-button:focus-visible {
-  outline: 3px solid #79a6ff;
-  outline-offset: 3px;
+.sound {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 0.65rem;
+  background: #10162c;
+  cursor: pointer;
+}
+
+.sound input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #ffb648;
 }
 
 @media (min-width: 48rem) {
   .welcome {
-    justify-content: center;
+    justify-content: safe center;
     gap: 1.75rem;
   }
 }

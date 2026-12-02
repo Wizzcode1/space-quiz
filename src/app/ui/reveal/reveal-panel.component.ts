@@ -1,17 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  type ElementRef,
-  afterRenderEffect,
   computed,
   inject,
-  viewChild,
 } from '@angular/core';
 import { formatSpeed } from '../../core/math/speed-converter';
 import { convertKmToUnit, formatDistance, formatNumber } from '../../core/math/unit-converter';
 import type { ScoringResult } from '../../core/math/scoring';
 import type { Question, SpeedQuestion } from '../../core/questions/question.model';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
+import { FocusOnEnterDirective } from '../focus-on-enter.directive';
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
 
@@ -44,10 +42,12 @@ type RevealView =
 
 @Component({
   selector: 'app-reveal-panel',
+  imports: [FocusOnEnterDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (view(); as reveal) {
-      <section class="panel" role="dialog" aria-modal="true" aria-label="Podsumowanie rundy">
+      <section class="panel" aria-labelledby="round-result-title">
+        <h1 id="round-result-title" tabindex="-1" appFocusOnEnter>Podsumowanie rundy</h1>
         <p class="score">
           <span class="score-value">{{ reveal.score }}</span>
           <span class="score-max">/ 1000</span>
@@ -138,7 +138,8 @@ type RevealView =
           Źródło
         </a>
 
-        <button #nextButton type="button" class="next" (click)="advance()">{{ nextLabel() }}</button>
+        <ng-content select="[reveal-action]" />
+        <button type="button" class="next" (click)="advance()">{{ nextLabel() }}</button>
       </section>
     }
   `,
@@ -152,7 +153,7 @@ type RevealView =
       pointer-events: none;
       color: #f2f5ff;
       font-family: system-ui, sans-serif;
-      padding-top: env(safe-area-inset-top);
+      padding-top: calc(env(safe-area-inset-top) + 3.75rem);
       padding-right: env(safe-area-inset-right);
       padding-bottom: env(safe-area-inset-bottom);
       padding-left: env(safe-area-inset-left);
@@ -169,9 +170,12 @@ type RevealView =
       gap: 0.75rem;
       padding: 1rem 1.25rem;
       border-radius: 1rem 1rem 0 0;
-      background: rgba(8, 12, 28, 0.94);
-      backdrop-filter: blur(10px);
+      background: #10162c;
       text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
     }
     .score {
       margin: 0;
@@ -267,29 +271,16 @@ type RevealView =
       min-height: 44px;
       border: 0;
       border-radius: 0.6rem;
-      background: #3d6bff;
+      background: #274cbe;
       color: #fff;
       font: inherit;
       font-weight: 700;
       cursor: pointer;
     }
-    .next:focus-visible,
-    .source:focus-visible {
-      outline: 3px solid #79a6ff;
-      outline-offset: 2px;
-    }
   `,
 })
 export class RevealPanelComponent {
   private readonly store = inject(QuizSessionStore);
-  private readonly nextButton = viewChild<ElementRef<HTMLButtonElement>>('nextButton');
-
-  constructor() {
-    // Move focus into the dialog so keyboard and screen-reader users land on the reveal.
-    afterRenderEffect(() => {
-      this.nextButton()?.nativeElement.focus({ preventScroll: true });
-    });
-  }
 
   protected readonly nextLabel = computed(() =>
     this.store.currentIndex() === this.store.questions().length - 1 ? 'Wynik' : 'Dalej',

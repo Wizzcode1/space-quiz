@@ -6,6 +6,8 @@ import {
   type SpeedUnit,
 } from '../../core/math/speed-converter';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
+import { AnswerFeedback } from '../answer-feedback.service';
+import { FocusOnEnterDirective } from '../focus-on-enter.directive';
 
 type HudSpeedUnit = Extract<SpeedUnit, 'km_h' | 'km_s' | 'percent_c'>;
 
@@ -23,33 +25,29 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
 
 @Component({
   selector: 'app-speed-hud',
+  imports: [FocusOnEnterDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="top-bar">
-      <p class="question">{{ questionPrompt() }}</p>
+      <h1 class="question" tabindex="-1" appFocusOnEnter>{{ questionPrompt() }}</h1>
     </header>
 
     <section class="bottom-panel">
       <output class="readout" aria-live="off">{{ readout() }}</output>
       <p class="compression">Kompresja czasu: {{ timeCompressionLabel() }}</p>
 
-      <div class="units" role="radiogroup" aria-label="Jednostka prędkości">
+      <fieldset class="units" [disabled]="locked()">
+        <legend class="visually-hidden">Jednostka prędkości</legend>
         @for (option of unitOptions; track option.unit) {
-          <button
-            type="button"
-            role="radio"
-            class="unit"
-            [class.active]="option.unit === unit()"
-            [attr.aria-checked]="option.unit === unit()"
-            [disabled]="locked()"
-            (click)="selectUnit(option.unit)"
-          >
-            {{ option.label }}
-          </button>
+          <label class="unit" [class.active]="option.unit === unit()">
+            <input type="radio" name="speed-unit" [checked]="option.unit === unit()"
+              (change)="selectUnit(option.unit)" />
+            <span>{{ option.label }}</span>
+          </label>
         }
-      </div>
+      </fieldset>
 
-      <div class="row">
+      <form class="row" (submit)="$event.preventDefault(); submit()">
         <input
           class="value-input"
           type="text"
@@ -58,15 +56,15 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
           aria-label="Prędkość"
           [value]="inputValue()"
           [disabled]="locked()"
+          [attr.aria-invalid]="invalidDraft() || null"
           (focus)="startEditing()"
           (input)="onInput($event)"
           (blur)="stopEditing()"
-          (keydown.enter)="blurTarget($event)"
         />
-        <button type="button" class="submit" [disabled]="locked()" (click)="submit()">
+        <button type="submit" class="submit" [disabled]="locked()">
           Sprawdź
         </button>
-      </div>
+      </form>
     </section>
   `,
   styles: `
@@ -76,6 +74,7 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow-y: auto;
       pointer-events: none;
       color: #f2f5ff;
       font-family: system-ui, sans-serif;
@@ -87,8 +86,7 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
     .top-bar,
     .bottom-panel {
       pointer-events: auto;
-      background: rgba(8, 12, 28, 0.72);
-      backdrop-filter: blur(8px);
+      background: #10162c;
       padding: 0.75rem 1rem;
     }
     .top-bar {
@@ -114,34 +112,50 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
     }
     .compression {
       margin: -0.25rem 0 0;
-      color: rgba(242, 245, 255, 0.72);
+      color: #c8d5f5;
       font-size: 0.82rem;
       text-align: center;
     }
     .units,
     .row {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
     }
+    .units {
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
     .unit {
-      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 auto;
+      gap: 0.35rem;
       min-height: 44px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0 0.45rem;
+      border: 1px solid #8e9dc5;
       border-radius: 0.6rem;
-      background: transparent;
-      color: inherit;
       font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .unit input {
+      flex: none;
+      margin: 0;
+      accent-color: #ffdc84;
     }
     .unit.active {
-      background: #3d6bff;
-      border-color: #3d6bff;
+      background: #274cbe;
     }
     .value-input {
-      flex: 1;
-      min-width: 0;
+      flex: 1 1 7rem;
+      min-width: min(100%, 7rem);
+      box-sizing: border-box;
       min-height: 44px;
       padding: 0 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid #8e9dc5;
       border-radius: 0.6rem;
       background: rgba(255, 255, 255, 0.08);
       color: inherit;
@@ -165,8 +179,10 @@ const UNIT_OPTIONS: readonly UnitOption[] = [
 })
 export class SpeedHudComponent {
   private readonly store = inject(QuizSessionStore);
+  private readonly feedback = inject(AnswerFeedback);
   private readonly editing = signal(false);
   private readonly draft = signal('');
+  protected readonly invalidDraft = signal(false);
 
   protected readonly unitOptions = UNIT_OPTIONS;
   readonly timeCompressionLabel = input.required<string>();
@@ -185,7 +201,7 @@ export class SpeedHudComponent {
   );
 
   protected readonly inputValue = computed(() => {
-    if (this.editing()) {
+    if (this.editing() || this.invalidDraft()) {
       return this.draft();
     }
 
@@ -208,22 +224,27 @@ export class SpeedHudComponent {
   }
 
   protected onInput(event: Event): void {
-    const raw = (event.target as HTMLInputElement).value;
+    const input = event.target as HTMLInputElement;
+    const raw = input.value;
     this.draft.set(raw);
 
     const parsed = Number(raw.trim().replace(/\s/g, '').replace(',', '.'));
-    if (raw.trim() === '' || !Number.isFinite(parsed) || parsed < 0) {
+    const kmS = Number.isFinite(parsed) && parsed >= 0 ? convertUnitToKmS(parsed, this.unit()) : NaN;
+    const invalid = raw.trim() === '' || !Number.isFinite(kmS);
+    this.invalidDraft.set(invalid);
+    input.setCustomValidity(invalid ? 'Podaj poprawną, nieujemną prędkość.' : '');
+    if (invalid) {
       return;
     }
-    this.store.setSpeedKmS(convertUnitToKmS(parsed, this.unit()));
-  }
-
-  protected blurTarget(event: Event): void {
-    (event.target as HTMLInputElement).blur();
+    this.store.setSpeedKmS(kmS);
   }
 
   protected submit(): void {
-    this.store.answer({
+    if (this.invalidDraft()) {
+      return;
+    }
+
+    this.feedback.submit({
       kind: 'speed',
       kmS: this.store.currentSpeedKmS(),
     });

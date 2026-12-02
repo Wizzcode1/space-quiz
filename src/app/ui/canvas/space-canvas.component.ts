@@ -34,7 +34,7 @@ const SYNC_EPSILON = 1e-6;
 @Component({
   selector: 'app-space-canvas',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: '<canvas #canvas></canvas>',
+  template: '<canvas #canvas aria-hidden="true"></canvas>',
   styles: `
     :host {
       display: block;

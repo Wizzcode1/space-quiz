@@ -8,11 +8,14 @@ import {
 } from '@angular/core';
 import type { CorrectIndex } from '../../core/questions/question.model';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
+import { AnswerFeedback } from '../answer-feedback.service';
+import { FocusOnEnterDirective } from '../focus-on-enter.directive';
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
 
 @Component({
   selector: 'app-choice-panel',
+  imports: [FocusOnEnterDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (question(); as activeQuestion) {
@@ -20,7 +23,7 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
         @if (eyebrow()) {
           <p class="eyebrow">{{ eyebrow() }}</p>
         }
-        <p class="question">{{ activeQuestion.prompt }}</p>
+        <h1 class="question" tabindex="-1" appFocusOnEnter>{{ activeQuestion.prompt }}</h1>
       </header>
 
       <section class="answers" aria-label="Wybierz odpowiedź">
@@ -34,14 +37,12 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
             [attr.aria-keyshortcuts]="OPTION_LABELS[$index] + ' ' + ($index + 1)"
             (click)="select($index)"
           >
-            <span class="letter" aria-hidden="true">{{ OPTION_LABELS[$index] }}</span>
+            <span class="letter">{{ OPTION_LABELS[$index] }}</span>
             <span>{{ option }}</span>
           </button>
         }
       </section>
     }
-
-    <p class="result" aria-live="assertive" aria-atomic="true">{{ resultText() }}</p>
   `,
   styles: `
     :host {
@@ -51,6 +52,8 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 1rem;
+      overflow-y: auto;
       padding-top: calc(env(safe-area-inset-top) + 4.25rem);
       padding-right: calc(env(safe-area-inset-right) + 1rem);
       padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
@@ -64,8 +67,7 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
       padding: 1rem;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 1rem;
-      background: rgba(8, 12, 28, 0.78);
-      backdrop-filter: blur(8px);
+      background: #10162c;
     }
     .question {
       margin: 0;
@@ -95,14 +97,15 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
       gap: 0.75rem;
       min-height: 4.25rem;
       padding: 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid #8e9dc5;
       border-radius: 0.8rem;
-      background: rgba(8, 12, 28, 0.86);
+      background: #10162c;
       color: inherit;
       font: inherit;
       font-weight: 650;
       text-align: left;
       cursor: pointer;
+      overflow-wrap: anywhere;
     }
     .letter {
       display: grid;
@@ -112,32 +115,19 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
       place-items: center;
       border-radius: 50%;
       background: rgba(121, 166, 255, 0.2);
-      color: #a9c2ff;
+      color: #f2f5ff;
       font-weight: 800;
     }
     .answer.correct {
       border-color: #53d68b;
-      background: rgba(29, 115, 70, 0.9);
+      background: #1b583a;
     }
     .answer.incorrect {
       border-color: #ff7585;
-      background: rgba(135, 35, 53, 0.9);
+      background: #782436;
     }
     .answer:disabled {
       cursor: default;
-      opacity: 0.88;
-    }
-    .result {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    button:focus-visible {
-      outline: 3px solid #79a6ff;
-      outline-offset: 2px;
     }
     @media (min-width: 42rem) {
       .answers {
@@ -153,6 +143,7 @@ const OPTION_LABELS = ['A', 'B', 'C', 'D'] as const;
 })
 export class ChoicePanelComponent {
   private readonly store = inject(QuizSessionStore);
+  private readonly feedback = inject(AnswerFeedback);
 
   readonly eyebrow = input('');
 
@@ -168,21 +159,6 @@ export class ChoicePanelComponent {
   protected readonly selectedIndex = computed<CorrectIndex | null>(() => {
     const answer = this.store.currentResult()?.answer;
     return answer?.kind === 'choice' || answer?.kind === 'what-if' ? answer.index : null;
-  });
-
-  protected readonly resultText = computed(() => {
-    const question = this.question();
-    const selected = this.selectedIndex();
-    if (question === null || selected === null) {
-      return '';
-    }
-
-    if (selected === question.correctIndex) {
-      return `Poprawna odpowiedź: ${OPTION_LABELS[selected]}. ${question.options[selected]}.`;
-    }
-
-    const correct = question.correctIndex;
-    return `Niepoprawna odpowiedź. Poprawna to ${OPTION_LABELS[correct]}: ${question.options[correct]}.`;
   });
 
   protected isCorrect(index: number): boolean {
@@ -204,15 +180,18 @@ export class ChoicePanelComponent {
       return;
     }
 
-    this.store.answer({
+    this.feedback.submit({
       kind: question.kind,
       index: index as CorrectIndex,
     });
   }
 
-  @HostListener('window:keydown', ['$event'])
+  @HostListener('keydown', ['$event'])
   protected onKeydown(event: KeyboardEvent): void {
-    if (event.altKey || event.ctrlKey || event.metaKey || this.locked()) {
+    if (
+      event.defaultPrevented || event.isComposing || event.repeat ||
+      event.altKey || event.ctrlKey || event.metaKey || this.locked()
+    ) {
       return;
     }
 

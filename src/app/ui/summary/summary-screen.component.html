@@ -1,13 +1,18 @@
 <main class="summary" aria-labelledby="summary-title">
   <section class="hero">
     <p class="eyebrow">Sesja zakończona</p>
-    <h1 id="summary-title">Twój wynik</h1>
-    <p class="total">
-      <output aria-label="Wynik końcowy">{{ displayedScore() }}</output>
+    <h1 id="summary-title" tabindex="-1" aria-describedby="summary-score" appFocusOnEnter>
+      Twój wynik
+    </h1>
+    <p id="summary-score" class="visually-hidden">
+      {{ totalScore() }} na {{ rows().length * 1000 }} punktów.{{ isNewRecord() ? ' Nowy rekord!' : '' }}
+    </p>
+    <p class="total" aria-hidden="true">
+      <strong>{{ displayedScore() }}</strong>
       <span>/ {{ rows().length * 1000 }}</span>
     </p>
     @if (isNewRecord()) {
-      <p class="new-record" aria-live="polite">Nowy rekord!</p>
+      <p class="new-record" aria-hidden="true">Nowy rekord!</p>
     } @else {
       <p class="record">Rekord: {{ bestScore() }} pkt</p>
     }
@@ -23,12 +28,10 @@
             <p class="prompt">{{ row.prompt }}</p>
             <p class="detail">{{ row.detail }}</p>
           </div>
-          <span
-            class="marker"
-            [attr.aria-label]="row.marker === '✓' ? 'Poprawna odpowiedź' : row.marker === '✗' ? 'Błędna odpowiedź' : 'Odpowiedź punktowa'"
-          >
-            {{ row.marker }}
-          </span>
+          <span class="marker" aria-hidden="true">{{ row.marker }}</span>
+          @if (row.marker !== '·') {
+            <span class="visually-hidden">{{ row.marker === '✓' ? 'Poprawna odpowiedź' : 'Błędna odpowiedź' }}</span>
+          }
         </li>
       }
     </ol>

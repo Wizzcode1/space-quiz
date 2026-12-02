@@ -116,7 +116,7 @@ describe('RevealPanelComponent', () => {
     expect(element.querySelector('.theory')?.textContent).toContain(whatIfQuestion.theory);
   });
 
-  it('moves focus to the next action when the reveal opens', async () => {
+  it('moves focus to the start of the result, without claiming to be modal', async () => {
     const store = TestBed.inject(QuizSessionStore);
     store.startSession([choiceQuestion]);
     const fixture = TestBed.createComponent(RevealPanelComponent);
@@ -125,7 +125,8 @@ describe('RevealPanelComponent', () => {
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(document.activeElement).toBe(element.querySelector('.next'));
+    expect(document.activeElement).toBe(element.querySelector('#round-result-title'));
+    expect(element.querySelector('.panel')?.hasAttribute('aria-modal')).toBe(false);
   });
 
   it('advances normally and finishes after the final question', async () => {

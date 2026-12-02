@@ -1,6 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { CHOICE_QUESTIONS } from './core/data/questions/choice.data';
+import { DISTANCE_QUESTIONS } from './core/data/questions/distance.data';
+import { QuestionBankLoader } from './core/data/questions/question-bank.loader';
+import { SPEED_QUESTIONS } from './core/data/questions/speed.data';
+import { WHAT_IF_QUESTIONS } from './core/data/questions/what-if.data';
 import { QuizSessionStore, QUIZ_SESSION_LENGTH } from './core/state/quiz-session.store';
 import type { RoundMode } from './engine/modes/round-mode.interface';
 import { SpaceCanvasComponent } from './ui/canvas/space-canvas.component';
@@ -40,6 +45,11 @@ describe('App', () => {
   });
 
   it('runs a full 5-round session from welcome through summary and replay', async () => {
+    const questions = [
+      DISTANCE_QUESTIONS[0], SPEED_QUESTIONS[0], CHOICE_QUESTIONS[0],
+      WHAT_IF_QUESTIONS[0], DISTANCE_QUESTIONS[1],
+    ];
+    vi.spyOn(TestBed.inject(QuestionBankLoader), 'pickSession').mockReturnValue(questions);
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -47,12 +57,18 @@ describe('App', () => {
 
     expect(compiled.querySelector('app-welcome-screen')).toBeTruthy();
     expect(store.phase()).toBe('WELCOME');
+    expect(document.activeElement).toBe(compiled.querySelector('#welcome-title'));
+    const sound = compiled.querySelector<HTMLInputElement>('.sound input')!;
+    expect(sound.checked).toBe(false);
+    sound.click();
+    expect(sound.checked).toBe(true);
     compiled.querySelector<HTMLButtonElement>('app-welcome-screen button')!.click();
     await fixture.whenStable();
 
     expect(store.phase()).toBe('QUESTION');
     expect(store.questions()).toHaveLength(QUIZ_SESSION_LENGTH);
     expect(compiled.querySelector('app-quiz-shell')).toBeTruthy();
+    const live = compiled.querySelector('[aria-live="polite"]')!;
 
     for (let round = 0; round < QUIZ_SESSION_LENGTH; round += 1) {
       expect(store.currentIndex()).toBe(round);
@@ -60,17 +76,28 @@ describe('App', () => {
 
       const skipButton = compiled.querySelector<HTMLButtonElement>('.skip');
       if (skipButton !== null) {
+        expect(document.activeElement).toBe(skipButton);
         skipButton.click();
         await fixture.whenStable();
       }
 
-      const submitButton = compiled.querySelector<HTMLButtonElement>('.submit');
-      const answerButton = compiled.querySelector<HTMLButtonElement>('.answer');
-      (submitButton ?? answerButton)!.click();
+      const title = compiled.querySelector('.question-stage h1')!;
+      expect(document.activeElement).toBe(title);
+      expect(live.textContent?.trim()).toBe('');
+      const form = compiled.querySelector('form');
+      if (form) {
+        form.requestSubmit();
+      } else {
+        title.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true }));
+      }
       await fixture.whenStable();
 
       expect(store.phase()).toBe('REVEAL');
-      expect(compiled.querySelector('[role="dialog"]')).toBeTruthy();
+      expect(document.activeElement).toBe(compiled.querySelector('#round-result-title'));
+      expect(live.textContent).toContain(`${store.currentResult()?.score} na 1000 punktów`);
+      if (!skipButton) {
+        expect(title.closest('[inert]')).not.toBeNull();
+      }
 
       const nextButton = compiled.querySelector<HTMLButtonElement>('.next')!;
       expect(nextButton.textContent?.trim()).toBe(
@@ -81,7 +108,8 @@ describe('App', () => {
     }
 
     expect(store.phase()).toBe('SUMMARY');
-    expect(compiled.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(compiled.querySelector('#summary-title'));
+    expect(compiled.querySelector('#round-result-title')).toBeNull();
     expect(compiled.querySelector('app-summary-screen')).toBeTruthy();
     expect(compiled.querySelector('app-summary-screen')?.textContent).toContain('5000');
     expect(compiled.querySelectorAll('app-summary-screen .results li')).toHaveLength(
@@ -98,5 +126,7 @@ describe('App', () => {
     compiled.querySelector<HTMLButtonElement>('.exit')!.click();
     await fixture.whenStable();
     expect(store.phase()).toBe('WELCOME');
+    expect(document.activeElement).toBe(compiled.querySelector('#welcome-title'));
+    expect(compiled.querySelector<HTMLInputElement>('.sound input')?.checked).toBe(true);
   });
 });

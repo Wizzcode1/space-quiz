@@ -4,7 +4,6 @@ html, body {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
-  touch-action: none;
   overscroll-behavior: none;
   background: #05070e;
   color: #f3f6ff;
@@ -16,6 +15,23 @@ app-root {
   display: block;
   width: 100%;
   height: 100dvh;
-  touch-action: none;
   background: #05070e;
+}
+
+/* Preserve the native scroll/focus behaviour of HUDs; the canvas owns touch gestures. */
+:is(button, input, a[href], [appFocusOnEnter]):focus-visible {
+  outline: 3px solid #ffdc84;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #10162c;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

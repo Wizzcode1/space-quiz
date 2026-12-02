@@ -12,6 +12,7 @@ import { formatNumber } from '../../core/math/unit-converter';
 import type { QuizResult } from '../../core/state/quiz-session.store';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import { ScoreStorage } from '../../core/storage/score-storage';
+import { FocusOnEnterDirective } from '../focus-on-enter.directive';
 
 interface SummaryRow {
   readonly index: number;
@@ -23,6 +24,7 @@ interface SummaryRow {
 
 @Component({
   selector: 'app-summary-screen',
+  imports: [FocusOnEnterDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './summary-screen.component.html',
   styleUrl: './summary-screen.component.scss',

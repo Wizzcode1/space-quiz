@@ -20,7 +20,7 @@
 
     <p class="score">
       <span>Wynik</span>
-      <output>{{ totalScore() }} pkt</output>
+      <strong>{{ totalScore() }} pkt</strong>
     </p>
   </header>
 
@@ -31,19 +31,20 @@
           @if (roundMode(); as activeMode) {
             <app-space-canvas [mode]="activeMode" />
           }
-          <app-distance-hud />
+          <app-distance-hud [attr.inert]="revealing() ? '' : null" />
         }
         @case ('speed') {
           @if (roundMode(); as activeMode) {
             <app-space-canvas [mode]="activeMode" />
           }
-          <app-speed-hud [timeCompressionLabel]="speedTimeCompressionLabel()" />
+          <app-speed-hud [timeCompressionLabel]="speedTimeCompressionLabel()"
+            [attr.inert]="revealing() ? '' : null" />
         }
         @case ('choice') {
           @if (roundMode(); as activeMode) {
             <app-space-canvas [mode]="activeMode" />
           }
-          <app-choice-panel />
+          <app-choice-panel [attr.inert]="revealing() ? '' : null" />
         }
         @case ('what-if') {
           <app-what-if-hud />
@@ -56,6 +57,7 @@
       @if (question.kind !== 'what-if') {
         <app-reveal-panel />
       }
+      <p class="visually-hidden" aria-live="polite" aria-atomic="true">{{ answerAnnouncement() }}</p>
     </section>
   }
 </section>

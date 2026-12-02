@@ -48,8 +48,9 @@ describe('SpeedHudComponent', () => {
 
   it('switches units and converts numeric input to km/s', async () => {
     const element = fixture.nativeElement as HTMLElement;
-    const unitButtons = element.querySelectorAll<HTMLButtonElement>('.unit');
-    unitButtons[0].click();
+    const unitRadios = element.querySelectorAll<HTMLInputElement>('.unit input');
+    expect(unitRadios[1].checked).toBe(true);
+    unitRadios[0].click();
     await fixture.whenStable();
 
     expect(store.selectedSpeedUnit()).toBe('km_h');

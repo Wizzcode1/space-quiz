@@ -26,7 +26,8 @@ describe('SummaryScreenComponent', () => {
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(element.querySelector('output')?.textContent?.trim()).toBe('5000');
+    expect(element.querySelector('.total strong')?.textContent?.trim()).toBe('5000');
+    expect(element.querySelector('#summary-score')?.textContent).toContain('5000 na 5000 punktów');
     expect(element.textContent).toContain('Nowy rekord!');
     expect(element.textContent).toContain(D01.prompt);
     expect(element.querySelectorAll('.results li')).toHaveLength(5);

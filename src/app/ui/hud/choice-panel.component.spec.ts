@@ -53,7 +53,6 @@ describe('ChoicePanelComponent', () => {
     expect(Array.from(buttons).every((button) => button.disabled)).toBe(true);
     expect(buttons[0].classList.contains('incorrect')).toBe(true);
     expect(buttons[1].classList.contains('correct')).toBe(true);
-    expect(element.querySelector('[aria-live]')?.textContent).toContain('Poprawna to B: Jowisz.');
   });
 
   it.each([
@@ -67,7 +66,7 @@ describe('ChoicePanelComponent', () => {
     const fixture = TestBed.createComponent(ChoicePanelComponent);
     await fixture.whenStable();
 
-    window.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
     await fixture.whenStable();
 
     expect(store.currentResult()?.answer).toEqual({ kind: 'choice', index });
@@ -79,12 +78,17 @@ describe('ChoicePanelComponent', () => {
     const fixture = TestBed.createComponent(ChoicePanelComponent);
     await fixture.whenStable();
 
+    const title = (fixture.nativeElement as HTMLElement).querySelector('h1')!;
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'd' }));
-    window.dispatchEvent(new KeyboardEvent('keydown', { key: '1' }));
+    title.dispatchEvent(new KeyboardEvent('keydown', { key: 'd', ctrlKey: true, bubbles: true }));
+    title.dispatchEvent(new KeyboardEvent('keydown', { key: 'd', repeat: true, bubbles: true }));
+    expect(store.currentResult()).toBeNull();
+
+    title.dispatchEvent(new KeyboardEvent('keydown', { key: 'd', bubbles: true }));
+    title.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
     await fixture.whenStable();
 
     expect(store.currentResult()?.answer).toEqual({ kind: 'what-if', index: 3 });
     expect(store.results()).toHaveLength(1);
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Poprawna odpowiedź');
   });
 });

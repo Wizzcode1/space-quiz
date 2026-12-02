@@ -42,6 +42,27 @@ export class QuizShellComponent {
   );
 
   protected readonly totalScore = this.store.totalScore;
+  protected readonly revealing = computed(() => this.store.phase() === 'REVEAL');
+  protected readonly answerAnnouncement = computed(() => {
+    const result = this.store.currentResult();
+    const question = this.store.currentQuestion();
+    if (!result || !question || !this.revealing()) {
+      return '';
+    }
+
+    const score = `Wynik odpowiedzi: ${result.score} na 1000 punktów.`;
+    const answer = result.answer;
+    if (
+      (question.kind === 'choice' || question.kind === 'what-if') &&
+      (answer.kind === 'choice' || answer.kind === 'what-if')
+    ) {
+      const correct = question.options[question.correctIndex];
+      return answer.index === question.correctIndex
+        ? `Poprawna odpowiedź. ${score}`
+        : `Niepoprawna odpowiedź. Poprawna to: ${correct}. ${score}`;
+    }
+    return score;
+  });
 
   protected readonly roundMode = computed<RoundMode | null>(() => {
     const question = this.store.currentQuestion();

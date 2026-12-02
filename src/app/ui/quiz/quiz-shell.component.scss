@@ -26,14 +26,16 @@
   gap: 0.8rem;
   max-width: 40rem;
   margin: 0 auto;
+  border-radius: 0.65rem;
+  background: #10162c;
 }
 
 .exit {
   min-height: 2.75rem;
   padding: 0 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid #8e9dc5;
   border-radius: 0.65rem;
-  background: rgba(8, 12, 28, 0.8);
+  background: #10162c;
   color: inherit;
   font: inherit;
   font-size: 0.8rem;
@@ -55,7 +57,7 @@
   height: 0.35rem;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  background: #66779e;
 }
 
 .progress-track span {
@@ -68,22 +70,23 @@
 
 .score {
   margin: 0;
+  padding-right: 0.4rem;
   min-width: 4.4rem;
   text-align: right;
 }
 
 .score span,
-.score output {
+.score strong {
   display: block;
 }
 
 .score span {
-  color: rgba(243, 246, 255, 0.58);
+  color: #c8d5f5;
   font-size: 0.68rem;
   text-transform: uppercase;
 }
 
-.score output {
+.score strong {
   font-size: 0.92rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -111,11 +114,6 @@
   border-radius: 0.8rem;
   background: rgba(8, 12, 28, 0.8);
   text-align: center;
-}
-
-button:focus-visible {
-  outline: 3px solid #79a6ff;
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -55,6 +55,7 @@ describe('WhatIfHudComponent', () => {
     await fixture.whenStable();
     expect(playSetup).toHaveBeenCalledOnce();
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Co się stanie?');
+    expect(document.activeElement).toBe(element(fixture).querySelector('app-choice-panel h1'));
 
     element(fixture).querySelector<HTMLButtonElement>('.answer')!.click();
     await fixture.whenStable();
@@ -95,6 +96,7 @@ describe('WhatIfHudComponent', () => {
 
     element(fixture).querySelector<HTMLButtonElement>('.replay')!.click();
     await fixture.whenStable();
+    expect(document.activeElement).toBe(element(fixture).querySelector('.skip'));
     const secondMode = initializeCanvas(fixture);
     await fixture.whenStable();
 
@@ -102,6 +104,7 @@ describe('WhatIfHudComponent', () => {
     expect(ScenarioMode.prototype.playSetup).toHaveBeenCalledTimes(2);
     expect(ScenarioMode.prototype.playOutcome).toHaveBeenCalledTimes(2);
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('Teoria');
+    expect(document.activeElement).toBe(element(fixture).querySelector('#round-result-title'));
   });
 
   function createFixture() {
