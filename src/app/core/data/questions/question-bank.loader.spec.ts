@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_DIFFICULTY_LEVEL } from '../../questions/question.model';
+import { DEFAULT_DIFFICULTY_LEVEL, DIFFICULTY_LEVELS } from '../../questions/question.model';
 import { ALL_QUESTIONS, pickSessionQuestions } from './question-bank';
 import { QuestionBankLoader } from './question-bank.loader';
 
@@ -21,13 +21,17 @@ describe('QuestionBankLoader & pickSessionQuestions', () => {
     expect(defaultSession).toHaveLength(5);
     expect(defaultSession.every((q) => q.difficulty === DEFAULT_DIFFICULTY_LEVEL)).toBe(true);
 
-    const kadetSession = loader.pickSession(42, [], 1);
-    if (!Array.isArray(kadetSession)) {
-      throw new TypeError('Expected synchronous session after preload');
+    for (const difficulty of DIFFICULTY_LEVELS) {
+      const session = loader.pickSession(42, [], difficulty);
+      if (!Array.isArray(session)) {
+        throw new TypeError(`Expected synchronous session after preload for difficulty ${difficulty}`);
+      }
+      expect(session).toHaveLength(5);
+      expect(session.every((q) => q.difficulty === difficulty)).toBe(true);
+      if (difficulty === 1) {
+        expect(session.every((q) => q.kind === 'choice' || q.kind === 'what-if')).toBe(true);
+      }
     }
-    expect(kadetSession).toHaveLength(5);
-    expect(kadetSession.every((q) => q.difficulty === 1)).toBe(true);
-    expect(kadetSession.every((q) => q.kind === 'choice' || q.kind === 'what-if')).toBe(true);
   });
 
   it('progressively relaxes oldest history instead of dropping newest session IDs', () => {

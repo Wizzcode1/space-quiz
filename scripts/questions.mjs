@@ -60,7 +60,7 @@ const { ALL_QUESTIONS, pickSessionQuestions } = bankMod;
 const { QUESTION_BATCHES, BATCH_QUESTIONS } = batchesMod;
 const { auditQuestionBank, parseCatalogQuestionIds, searchQuestions, summarizeQuestionBank } =
   auditMod;
-const { DEFAULT_DIFFICULTY_LEVEL, DIFFICULTY_LEVELS, DIFFICULTY_NAMES } = modelMod;
+const { DIFFICULTY_LEVELS, DIFFICULTY_NAMES } = modelMod;
 
 const rawArgs = process.argv.slice(2);
 const flags = new Set(rawArgs.filter((arg) => arg.startsWith('--')));
@@ -202,17 +202,25 @@ if (command === 'check') {
     errors.push(`${dupId}: duplicated row in docs/QUESTION-CATALOG.md`);
   }
 
-  try {
-    for (let seed = 1; seed <= 25; seed += 1) {
-      const session = pickSessionQuestions(seed, [], DEFAULT_DIFFICULTY_LEVEL);
-      if (session.length !== 5) {
-        errors.push(
-          `pickSessionQuestions(${seed}, [], ${DEFAULT_DIFFICULTY_LEVEL}) returned ${session.length} questions instead of 5`,
-        );
+  for (const difficulty of DIFFICULTY_LEVELS) {
+    try {
+      for (let seed = 1; seed <= 25; seed += 1) {
+        const session = pickSessionQuestions(seed, [], difficulty);
+        if (
+          session.length !== 5 ||
+          session.some((question) => question.difficulty !== difficulty)
+        ) {
+          errors.push(
+            `pickSessionQuestions(${seed}, [], ${difficulty}) returned invalid session for ${DIFFICULTY_NAMES[difficulty]}`,
+          );
+          break;
+        }
       }
+    } catch (err) {
+      errors.push(
+        `pickSessionQuestions(difficulty=${difficulty} ${DIFFICULTY_NAMES[difficulty]}) failed: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
-  } catch (err) {
-    errors.push(`pickSessionQuestions failed: ${err instanceof Error ? err.message : String(err)}`);
   }
 
   const valid = errors.length === 0;

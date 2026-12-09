@@ -1,8 +1,8 @@
-import { pickQuestions } from '../quiz/question-picker';
+import { MAX_NUMERIC_QUESTIONS_BY_DIFFICULTY, pickQuestions } from '../quiz/question-picker';
 import {
   CATEGORIES,
-  DEFAULT_DIFFICULTY_LEVEL,
   DIFFICULTY_LEVELS,
+  DIFFICULTY_NAMES,
   QUESTION_KINDS,
   type Category,
   type DifficultyLevel,
@@ -108,6 +108,7 @@ const MIN_KIND_COUNTS: Readonly<Record<QuestionKind, number>> = {
 
 const MIN_CATEGORY_COUNT = 10;
 const MIN_DIFFICULTY_COUNT = 20;
+const MIN_LEVEL_4_COUNT = 15;
 
 export function normalizeSearchText(value: string): string {
   return value
@@ -389,35 +390,6 @@ export function auditQuestionBank(
 
   const summary = summarizeQuestionBank(questions);
 
-  if (questions.length > 0) {
-    try {
-      for (let seed = 1; seed <= 25; seed += 1) {
-        pickQuestions(questions, { seed, difficulty: DEFAULT_DIFFICULTY_LEVEL });
-      }
-    } catch (error) {
-      const detail = error instanceof Error ? error.message : String(error);
-      errors.push(
-        `picker: question bank cannot build valid sessions for default difficulty ${DEFAULT_DIFFICULTY_LEVEL} (${detail})`,
-      );
-    }
-
-    for (const difficulty of DIFFICULTY_LEVELS) {
-      if (difficulty === DEFAULT_DIFFICULTY_LEVEL || summary.byDifficulty[difficulty] === 0) {
-        continue;
-      }
-      try {
-        for (let seed = 1; seed <= 25; seed += 1) {
-          pickQuestions(questions, { seed, difficulty });
-        }
-      } catch (error) {
-        const detail = error instanceof Error ? error.message : String(error);
-        warnings.push(
-          `picker: difficulty ${difficulty} cannot yet build valid sessions (${detail})`,
-        );
-      }
-    }
-  }
-
   if (options.catalogIds !== undefined) {
     const catalogSet = new Set(options.catalogIds);
     for (const id of seenIds) {
@@ -432,13 +404,86 @@ export function auditQuestionBank(
     }
   }
 
-  for (const category of CATEGORIES) {
-    if (summary.byCategory[category] < MIN_CATEGORY_COUNT) {
-      const msg = `category "${category}" has ${summary.byCategory[category]} questions (recommended >= ${MIN_CATEGORY_COUNT})`;
-      if (options.strictBalance) {
-        errors.push(msg);
-      } else {
-        warnings.push(msg);
+  if (questions.length > 0) {
+    for (const category of CATEGORIES) {
+      if (summary.byCategory[category] < MIN_CATEGORY_COUNT) {
+        errors.push(
+          `category "${category}" has ${summary.byCategory[category]} questions (expected >= ${MIN_CATEGORY_COUNT})`,
+        );
+      }
+    }
+
+    const totalChoiceWhatIf = summary.byKind.choice + summary.byKind['what-if'];
+    const totalNumeric = summary.byKind.distance + summary.byKind.speed;
+    if (totalChoiceWhatIf <= totalNumeric) {
+      errors.push(
+        `balance: choice + what-if (${totalChoiceWhatIf}) must exceed distance + speed (${totalNumeric}) across the question bank`,
+      );
+    }
+
+    for (const difficulty of DIFFICULTY_LEVELS) {
+      const poolByKind = new Map(
+        summary.pools
+          .filter((entry) => entry.difficulty === difficulty)
+          .map((entry) => [entry.kind, entry.count] as const),
+      );
+      const distanceCount = poolByKind.get('distance') ?? 0;
+      const speedCount = poolByKind.get('speed') ?? 0;
+      const choiceCount = poolByKind.get('choice') ?? 0;
+      const whatIfCount = poolByKind.get('what-if') ?? 0;
+
+      if (choiceCount + whatIfCount <= distanceCount + speedCount) {
+        errors.push(
+          `balance: difficulty ${difficulty} (${DIFFICULTY_NAMES[difficulty]}) must have more choice + what-if (${choiceCount + whatIfCount}) than distance + speed (${distanceCount + speedCount})`,
+        );
+      }
+
+      const minNumericPerKind = MAX_NUMERIC_QUESTIONS_BY_DIFFICULTY[difficulty];
+      if (minNumericPerKind > 0) {
+        if (distanceCount < minNumericPerKind) {
+          errors.push(
+            `balance: difficulty ${difficulty} (${DIFFICULTY_NAMES[difficulty]}) has ${distanceCount} "distance" questions (expected >= ${minNumericPerKind})`,
+          );
+        }
+        if (speedCount < minNumericPerKind) {
+          errors.push(
+            `balance: difficulty ${difficulty} (${DIFFICULTY_NAMES[difficulty]}) has ${speedCount} "speed" questions (expected >= ${minNumericPerKind})`,
+          );
+        }
+      }
+    }
+
+    if (summary.byDifficulty[4] < MIN_LEVEL_4_COUNT) {
+      errors.push(
+        `balance: difficulty 4 (${DIFFICULTY_NAMES[4]}) has ${summary.byDifficulty[4]} questions (expected >= ${MIN_LEVEL_4_COUNT})`,
+      );
+    }
+
+    if (
+      summary.byDifficulty[1] <= summary.byDifficulty[3] ||
+      summary.byDifficulty[2] <= summary.byDifficulty[3]
+    ) {
+      errors.push(
+        `balance: levels 1 (${summary.byDifficulty[1]}) and 2 (${summary.byDifficulty[2]}) must each have more questions than level 3 (${summary.byDifficulty[3]})`,
+      );
+    }
+
+    if (summary.byDifficulty[3] <= summary.byDifficulty[4]) {
+      errors.push(
+        `balance: level 3 (${summary.byDifficulty[3]}) must have more questions than level 4 (${summary.byDifficulty[4]})`,
+      );
+    }
+
+    for (const difficulty of DIFFICULTY_LEVELS) {
+      try {
+        for (let seed = 1; seed <= 25; seed += 1) {
+          pickQuestions(questions, { seed, difficulty });
+        }
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        errors.push(
+          `picker: difficulty ${difficulty} (${DIFFICULTY_NAMES[difficulty]}) cannot build valid sessions (${detail})`,
+        );
       }
     }
   }

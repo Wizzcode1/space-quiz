@@ -7,7 +7,14 @@ import {
   searchQuestions,
   summarizeQuestionBank,
 } from './question-bank.audit';
-import type { ChoiceQuestion, DistanceQuestion, Question, SpeedQuestion } from './question.model';
+import {
+  CATEGORIES,
+  DIFFICULTY_LEVELS,
+  type ChoiceQuestion,
+  type DistanceQuestion,
+  type Question,
+  type SpeedQuestion,
+} from './question.model';
 
 describe('question-bank.audit', () => {
   it('normalizes Polish diacritics and searches across question fields', () => {
@@ -49,8 +56,9 @@ describe('question-bank.audit', () => {
   });
 
   it('validates the live bank and catches duplicate prompts or catalog drift', () => {
-    const baseAudit = auditQuestionBank(ALL_QUESTIONS);
+    const baseAudit = auditQuestionBank(ALL_QUESTIONS, { strictBalance: true });
     expect(baseAudit.errors).toEqual([]);
+    expect(baseAudit.warnings).toEqual([]);
     expect(baseAudit.valid).toBe(true);
     expect(
       ALL_QUESTIONS.some(
@@ -60,8 +68,33 @@ describe('question-bank.audit', () => {
     ).toBe(false);
     expect(baseAudit.summary.byDifficulty[1]).toBeGreaterThanOrEqual(45);
     expect(baseAudit.summary.byDifficulty[2]).toBeGreaterThanOrEqual(50);
-    expect(baseAudit.summary.byDifficulty[3]).toBeGreaterThan(0);
-    expect(baseAudit.summary.byDifficulty[4]).toBeGreaterThan(0);
+    expect(baseAudit.summary.byDifficulty[1]).toBeGreaterThan(baseAudit.summary.byDifficulty[3]);
+    expect(baseAudit.summary.byDifficulty[2]).toBeGreaterThan(baseAudit.summary.byDifficulty[3]);
+    expect(baseAudit.summary.byDifficulty[3]).toBeGreaterThan(baseAudit.summary.byDifficulty[4]);
+    expect(baseAudit.summary.byDifficulty[4]).toBeGreaterThanOrEqual(15);
+    expect(baseAudit.summary.byDifficulty[4]).toBeLessThanOrEqual(22);
+
+    for (const category of CATEGORIES) {
+      expect(baseAudit.summary.byCategory[category]).toBeGreaterThanOrEqual(10);
+    }
+
+    for (const difficulty of DIFFICULTY_LEVELS) {
+      const pools = new Map(
+        baseAudit.summary.pools
+          .filter((entry) => entry.difficulty === difficulty)
+          .map((entry) => [entry.kind, entry.count] as const),
+      );
+      const distanceCount = pools.get('distance') ?? 0;
+      const speedCount = pools.get('speed') ?? 0;
+      const choiceCount = pools.get('choice') ?? 0;
+      const whatIfCount = pools.get('what-if') ?? 0;
+
+      expect(choiceCount + whatIfCount).toBeGreaterThan(distanceCount + speedCount);
+      if (difficulty >= 3) {
+        expect(distanceCount).toBeGreaterThanOrEqual(2);
+        expect(speedCount).toBeGreaterThanOrEqual(2);
+      }
+    }
 
     const duplicateChoice: ChoiceQuestion = {
       id: 'C999',
@@ -122,6 +155,73 @@ describe('question-bank.audit', () => {
     ).toBe(true);
     expect(
       report.errors.some((err) => err.includes('S999: kind "speed" cannot have difficulty 1')),
+    ).toBe(true);
+  });
+
+  it('enforces full 1–4 playability, choice+what-if majority, category floor, and difficulty hierarchy', () => {
+    const withoutLevel4WhatIf = ALL_QUESTIONS.filter(
+      (q) => !(q.difficulty === 4 && q.kind === 'what-if'),
+    );
+    const unplayableLevel4 = auditQuestionBank(withoutLevel4WhatIf);
+    expect(unplayableLevel4.valid).toBe(false);
+    expect(
+      unplayableLevel4.errors.some((err) =>
+        err.includes('picker: difficulty 4 (Astrofizyk) cannot build valid sessions'),
+      ),
+    ).toBe(true);
+
+    const onlyOneLevel4Distance = ALL_QUESTIONS.filter(
+      (q) => !(q.difficulty === 4 && q.kind === 'distance' && q.id !== 'D20'),
+    );
+    const missingNumericReport = auditQuestionBank(onlyOneLevel4Distance);
+    expect(missingNumericReport.valid).toBe(false);
+    expect(
+      missingNumericReport.errors.some((err) =>
+        err.includes('difficulty 4 (Astrofizyk) has 1 "distance" questions (expected >= 2)'),
+      ),
+    ).toBe(true);
+
+    const numericHeavyLevel3 = ALL_QUESTIONS.filter(
+      (q) =>
+        !(
+          q.difficulty === 3 &&
+          (q.kind === 'choice' || q.kind === 'what-if') &&
+          Number(q.id.slice(1)) >= 70
+        ) &&
+        !(
+          q.difficulty === 3 &&
+          q.kind === 'what-if' &&
+          Number(q.id.slice(1)) >= 39
+        ),
+    );
+    const lostMajorityReport = auditQuestionBank(numericHeavyLevel3);
+    expect(lostMajorityReport.valid).toBe(false);
+    expect(
+      lostMajorityReport.errors.some((err) =>
+        err.includes(
+          'difficulty 3 (Ekspert) must have more choice + what-if (14) than distance + speed (19)',
+        ),
+      ),
+    ).toBe(true);
+
+    const shrunkKadet = ALL_QUESTIONS.filter(
+      (q) => !(q.difficulty === 1 && q.kind === 'choice' && Number(q.id.slice(1)) >= 48),
+    );
+    const brokenHierarchyReport = auditQuestionBank(shrunkKadet);
+    expect(brokenHierarchyReport.valid).toBe(false);
+    expect(
+      brokenHierarchyReport.errors.some((err) =>
+        err.includes('must each have more questions than level 3'),
+      ),
+    ).toBe(true);
+
+    const starvedBlackHoles = ALL_QUESTIONS.filter((q) => q.category !== 'black-holes');
+    const starvedCategoryReport = auditQuestionBank(starvedBlackHoles);
+    expect(starvedCategoryReport.valid).toBe(false);
+    expect(
+      starvedCategoryReport.errors.some((err) =>
+        err.includes('category "black-holes" has 0 questions (expected >= 10)'),
+      ),
     ).toBe(true);
   });
 });

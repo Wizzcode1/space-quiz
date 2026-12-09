@@ -91,6 +91,8 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | D19 | Droga Mleczna – Andromeda | 🌌 | 3 |
 | D20 | Ziemia – M87* (pierwsze zdjęcie czarnej dziury) | 🕳️ | 4 |
 | D21 | Słońce – Saturn (średnio) | 🪐 | 2 |
+| D22 | Ziemia – GW150914 (pierwsza wykryta fala grawitacyjna) | 🕳️ | 4 |
+| D23 | Ziemia – Gromada w Warkoczu Bereniki (Coma / Abell 1656) | 🌌 | 4 |
 
 ### `speed`
 | ID | Temat | Preset | Kat. | Poz. |
@@ -111,6 +113,8 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | S14 | Światło (impuls Ziemia → Księżyc) | `linear-flyby` | ⭐ | 2 |
 | S15 | Andromeda zbliżająca się do Drogi Mlecznej | `linear-flyby` | 🌌 | 4 |
 | S16 | Merkury wokół Słońca (najszybsza planeta) | `orbiting-body` | 🪐 | 2 |
+| S17 | Gwiazda S2 w perycentrum wokół Sagittariusa A* | `orbiting-body` | 🕳️ | 4 |
+| S18 | Prędkość ucieczki z poziomu fotosfery Słońca | `linear-flyby` | ⭐ | 4 |
 
 ### `choice` A/B/C/D
 | ID | Pytanie | Kat. | Poz. |
@@ -184,6 +188,16 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | C67 | Co w ruchu gwiazd na obrzeżach galaktyk spiralnych zdradziło istnienie ciemnej materii? | 🌌 | 2 |
 | C68 | Skąd pochodzi blask i promieniowanie rentgenowskie z otoczenia czarnych dziur (dysk akrecyjny)? | 🕳️ | 2 |
 | C69 | Dzięki czemu odkryto większość znanych czarnych dziur gwiazdowych w Drodze Mlecznej (układy podwójne)? | 🕳️ | 2 |
+| C70 | Ile mas Słońca liczy supermasywna czarna dziura Sagittarius A* (~4 mln M☉)? | 🕳️ | 3 |
+| C71 | Czym w rzeczywistości są kwazary (aktywne jądra galaktyk z czarną dziurą)? | 🕳️ | 3 |
+| C72 | Jaka właściwość cefeid czyni je „świecami standardowymi” kosmologii? | ⭐ | 3 |
+| C73 | Jakie źródło energii utrzymuje setki czynnych wulkanów na Io (tarcie pływowe)? | 🪐 | 3 |
+| C74 | Czym różnią się stabilne punkty Lagrange’a L4/L5 od niestabilnych L1–L3? | 🚀 | 3 |
+| C75 | Jaki mechanizm powstrzymuje kolaps białego karła do granicy Chandrasekhara (~1,4 M☉)? | ⭐ | 4 |
+| C76 | Ile wynosi promień Schwarzschilda czarnej dziury o masie Słońca (~3 km)? | 🕳️ | 4 |
+| C77 | Dlaczego powstanie jądra żelaznego kończy syntezę w masywnej gwieździe i wywołuje kolaps? | ⭐ | 4 |
+| C78 | W jakiej postaci ucieka ~99% energii kolapsu jądra do gwiazdy neutronowej (neutrina)? | ⭐ | 4 |
+| C79 | Ile czasu po Wielkim Wybuchu nastąpiła epoka rekombinacji i uwolnienie CMB (~380 tys. lat)? | 🌌 | 4 |
 
 ### `what-if` „Co się stanie?”
 | ID | Sytuacja (cz. 1 animacji) | Poprawny wynik (cz. 2) | Preset | Kat. | Poz. |
@@ -226,3 +240,11 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | W36 | Samotna czarna dziura przelatuje na tle odległej gwiazdy | Mikrosoczewkowanie grawitacyjne przejściowo wzmacnia blask gwiazdy tła | `lensing` | 🕳️ | 2 |
 | W37 | Dwie bogate w gaz galaktyki spiralne zaczynają się przenikać | Obłoki gazu sprężają się, wywołując falę narodzin milionów gwiazd i ogony pływowe | `galaxy-merger` | 🌌 | 2 |
 | W38 | Międzygwiazdowy obiekt (jak 1I/‘Oumuamua) wpada z nadmierną prędkością w pobliże Słońca | Mija Słońce po otwartej orbicie hiperbolicznej i wraca między gwiazdy | `flyby` (wariant `gravity-assist`) | ⭐ | 2 |
+| W39 | Dwa zwarte obiekty (czarne dziury / gwiazdy neutronowe) krążą w próżni przez miliony lat | Orbita zacieśnia się po spirali wskutek emisji fal grawitacyjnych | `orbit-change` (wariant `spiral-infall`) | 🕳️ | 3 |
+| W40 | Skorupa magnetara pęka pod naporem ekstremalnego pola magnetycznego | Przebudowa pola wyzwala gigantyczny rozbłysk promieniowania gamma i X | `particle-burst` (wariant `pulsar`) | ⭐ | 3 |
+| W41 | Szybki CME z południowym zwrotem pola magnetycznego uderza w magnetosferę Ziemi | Rekonekcja magnetyczna wywołuje ekstremalną burzę geomagnetyczną i zorze daleko od biegunów | `particle-burst` (wariant `cme-aurora`) | 🌍 | 3 |
+| W42 | Aktywna kometa blisko peryhelium uwalnia lekki gaz i cięższe ziarna pyłu | Rozdział na prosty warkocz jonowy i zakrzywiony warkocz pyłowy | `flyby` (wariant `comet`) | 🚀 | 3 |
+| W43 | Sonda opada na horyzont zdarzeń czarnej dziury o masie miliardów mas Słońca | Siły pływowe na horyzoncie są znikome — przekracza go nienaruszona | `tidal-disruption` | 🕳️ | 4 |
+| W44 | Namagnesowana plazma wnika do ergosfery wirującej czarnej dziury Kerra | Proces Blandforda–Znajeka wystrzeliwuje relatywistyczne dżety kosztem energii obrotu | `particle-burst` (wariant `pulsar`) | 🕳️ | 4 |
+| W45 | Dziś z galaktyki zza kosmologicznego horyzontu zdarzeń zostaje wysłany błysk światła | Przyspieszająca ekspansja sprawia, że foton nie dotrze do Drogi Mlecznej nigdy | `expansion` | 🌌 | 4 |
+| W46 | Sonda na wydłużonej orbicie odpala silnik o stałym Δv (efekt Obertha) | Maksymalny przyrost energii mechanicznej uzyskuje w perycentrum | `flyby` (wariant `gravity-assist`) | 🚀 | 4 |
