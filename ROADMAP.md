@@ -3,8 +3,8 @@
 > Zasada pracy: realizujemy po 1 zadaniu na turę. Każde zadanie kończy się działającym buildem (`pnpm build`), przechodzącymi testami (`pnpm test`) i odhaczeniem `[x]`.
 
 ## Założenia gry (docelowo)
-- **Ekran powitalny** → **sesja 5 pytań** → **podsumowanie** (max `5 × 1000 = 5000` pkt, rekord w `localStorage`).
-- **Rozwijalna baza pytań (min. 100 na start, docelowo rozszerzana przez agentów AI)** w 4 typach — żywy rejestr tematów w `docs/QUESTION-CATALOG.md`:
+- **Ekran powitalny (z wyborem 1 z 4 nazwanych poziomów trudności: `Kadet` / `Odkrywca` / `Ekspert` / `Astrofizyk`, domyślnie `Odkrywca` — bez opisów w menu)** → **sesja 5 pytań** → **podsumowanie** (max `5 × 1000 = 5000` pkt, rekord w `localStorage`).
+- **Rozwijalna baza pytań (min. 100 na start, docelowo rozszerzana przez agentów AI, z przewagą `choice` i `what-if`)** w 4 typach — żywy rejestr tematów w `docs/QUESTION-CATALOG.md`:
 
 | Typ (`kind`) | Min. na start | Interakcja | Wizualizacja | Punktacja |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@
 | `what-if` | ≥ 25 | „Co się stanie?” — animacja cz. 1 → pauza → **A/B/C/D** → animacja cz. 2 | presety scenariuszy (`ScenarioMode`) | `1000 / 0` |
 
 - Każde pytanie ma `explanation` (2–3 zdania ciekawostki) i `source` (NASA/ESA/ESO/JPL/NIST). Pytania `what-if` dodatkowo `theory` (3–5 zdań teorii).
-- Losowanie 5 pytań: max 2 tego samego typu, min. 1 `what-if`, rampa trudności (`1,1,2,2,3`), unikanie powtórek z ostatnich sesji (ze stopniowym luzowaniem najstarszej historii).
+- Losowanie 5 pytań (docelowo po Fazie 11): wszystkie pytania z wybranego poziomu `1–4`, większość stanowią `choice` lub `what-if` (`≥ 3` z 5, w tym min. 1 `what-if`), łączny limit `speed` + `distance`: `0` (poziom `1`), `max 1` (poziom `2`), `max 2` (poziomy `3` i `4`), unikanie powtórek z ostatnich sesji (ze stopniowym luzowaniem najstarszej historii). *(W Fazach 5–10 obowiązywała przejściowa rampa `1,1,2,2,3` i max 2 tego samego typu).*
 
 ### Model pytania (kontrakt dla Fazy 5–9)
 ```ts
@@ -108,3 +108,19 @@ type Question = DistanceQuestion | SpeedQuestion | ChoiceQuestion | WhatIfQuesti
 - [x] **10.2** Haptyka (`navigator.vibrate` przy odpowiedzi), opcjonalne dźwięki (wycisz domyślnie), dostępność: focus, kontrast, `aria-live`, obsługa klawiatury w całej sesji. (src/app/ui/answer-feedback.service.ts, src/app/ui/answer-feedback.service.spec.ts, src/app/ui/focus-on-enter.directive.ts; HUD i ekrany sesji, src/styles.scss)
 - [x] **10.3** E2E Playwright (viewport mobilny): pełna sesja 5 pytań każdego typu z seedem, zapis rekordu, powrót do menu. (e2e/quiz-session.e2e.ts, playwright.config.ts, package.json, pnpm-lock.yaml, .gitignore, README.md)
 - [ ] **10.4** Aktualizacja `ngsw-config.json` (nowe chunki presetów), ponowny deploy, test offline całej sesji, QR bez zmian. (ngsw-config.json)
+
+## Faza 11: Poziomy trudności (4 poziomy, wybór w menu i rozbudowa bazy)
+> 4 poziomy trudności wzorowane na aplikacjach quizowych i kosmicznych (w menu wyświetlamy **wyłącznie nazwę poziomu i wybór** — bez żadnych opisów odbiorców; poniższe charakterystyki służą wyłącznie autorom pytań przy kategoryzacji):
+> - **`1` — `Kadet`**: łatwe pytania (dla dzieci) · `speed` + `distance` w sesji: **`0`** (wyłącznie `choice` i `what-if`).
+> - **`2` — `Odkrywca`** *(domyślny)*: średnie — łatwe dla dorosłych · `speed` + `distance` w sesji: **`max 1`**.
+> - **`3` — `Ekspert`**: trudne — przystępne dla osób interesujących się fizyką i astronomią · `speed` + `distance` w sesji: **`max 2`**.
+> - **`4` — `Astrofizyk`**: hardcore — trudne pytania naukowe (dla naukowców) · `speed` + `distance` w sesji: **`max 2`**.
+>
+> Większość pytań (w każdej sesji `≥ 3` z 5, w tym min. `1` `what-if`, oraz w całej bazie) stanowią `choice` i `what-if`. Docelowy rozkład bazy na tym etapie: **najwięcej pytań łatwych (`1`) i średnich (`2`), mniej trudnych (`3`), najmniej hardcore (`4`)**.
+
+- [ ] **11.1** Model 4 poziomów i reguły losowania sesji (`core/questions/question.model.ts`, `core/quiz/question-picker.ts`, `core/data/questions/question-bank*.ts`, `core/questions/question-bank.audit.ts`, `scripts/questions.mjs`) — rozszerzenie `difficulty` do `DifficultyLevel = 1 | 2 | 3 | 4` ze słownikiem nazw (`1: 'Kadet'`, `2: 'Odkrywca'`, `3: 'Ekspert'`, `4: 'Astrofizyk'`, `DEFAULT_DIFFICULTY_LEVEL = 2`); zastąpienie rampy `[1,1,2,2,3]` losowaniem 5 pytań z wybranego poziomu przy zachowaniu min. `1` `what-if`, przewagi `choice` + `what-if` (`≥ 3` z 5) oraz limitu pytań `speed` + `distance` (`0` dla poziomu `1`, `max 1` dla poziomu `2`, `max 2` dla poziomów `3` i `4`); aktualizacja statystyk i `priorityPools` w CLI (`pominięcie 1:distance i 1:speed`) + deterministyczne testy Vitest (1000 losowań dla każdego poziomu `1–4`).
+- [ ] **11.2** Wybór poziomu trudności w menu i spięcie sesji (`core/state/quiz-session.store.ts`, `ui/welcome/welcome-screen.component.*`, `app.ts`, `e2e/quiz-session.e2e.ts`) — stan `selectedDifficulty` w `QuizSessionStore` (domyślnie `2` — `Odkrywca`, zachowywany przy „Zagraj ponownie” i powrocie do menu); mobilny selektor na ekranie powitalnym prezentujący **tylko nazwy 4 poziomów** (`Kadet`, `Odkrywca`, `Ekspert`, `Astrofizyk` — bez opisów i podtytułów), dostępny dotykiem (`min-height: 44px`) i klawiaturą (`radiogroup`); przekazanie wybranego poziomu do `QuestionBankLoader.pickSession(...)` + aktualizacja testów jednostkowych i E2E Playwright.
+- [ ] **11.3** Rekategoryzacja istniejących 100 pytań (`D01–D20`, `S01–S15`, `C01–C40`, `W01–W25`) do skali `1–4` (`core/data/questions/*.data.ts`, `core/questions/question.validator.ts`, `docs/QUESTION-CATALOG.md`) — przegląd wszystkich obecnych pytań i przypisanie poziomów `1–4` według grupy docelowej: na poziomie `1` (`Kadet`) pozostają wyłącznie przystępne dla dzieci pytania `choice` i `what-if` (wszystkie istniejące `distance` i `speed` trafiają na poziomy `2–4`, by żadne pytanie nie było martwe); dodanie w walidatorze i audycie reguły zabraniającej `distance` i `speed` z `difficulty: 1` oraz opisanie skali `1–4` w `docs/QUESTION-CATALOG.md` + aktualizacja testów.
+- [ ] **11.4** Rozbudowa bazy pytań — poziom `1` (`Kadet`, łatwe dla dzieci): dodanie paczki ok. 25 zweryfikowanych pytań w `src/app/core/data/questions/batches/batch-001-kadet.data.ts` (wyłącznie `choice` i `what-if`, `0` `distance` i `speed`, przystępny język bez żargonu, źródła instytucjonalne `https://`) + rejestracja w `batches/index.ts` i synchronizacja z `docs/QUESTION-CATALOG.md`, tak by poziom `1` liczył łącznie min. 45 pytań.
+- [ ] **11.5** Rozbudowa bazy pytań — poziom `2` (`Odkrywca`, średnie dla dorosłych): dodanie paczki ok. 15–20 zweryfikowanych pytań w `src/app/core/data/questions/batches/batch-002-odkrywca.data.ts` (przewaga `choice` i `what-if`, opcjonalnie pojedyncze intuicyjne `distance`/`speed`, źródła `https://`) + rejestracja w `batches/index.ts` i synchronizacja z `docs/QUESTION-CATALOG.md`, tak by domyślny poziom `2` liczył łącznie min. 45–50 pytań.
+- [ ] **11.6** Rozbudowa bazy pytań — poziom `3` (`Ekspert`) i poziom `4` (`Astrofizyk`, hardcore dla naukowców) + docelowy audyt bilansu (`batches/batch-003-ekspert.data.ts`, `batches/batch-004-astrofizyk.data.ts`, `core/questions/question-bank.audit.ts`, `docs/QUESTION-CATALOG.md`) — dodanie ok. 8–10 pytań `choice`/`what-if` dla poziomu `3` (w tym domknięcie kategorii `< 10`, m.in. `black-holes`) oraz ok. 12–16 trudnych pytań naukowych dla poziomu `4` (większość `choice` i `what-if` + uzupełnienie `distance` i `speed` do min. 2 każdego, łącznie najmniejsza pula 15–22 pytań na poziomie `4`); wymuszenie w `auditQuestionBank` / `pnpm questions:check` pełnej grywalności wszystkich 4 poziomów (`1–4`), przewagi `choice` + `what-if` oraz hierarchii liczebności (najwięcej pytań na poziomach `1` i `2`, mniej na `3`, najmniej na `4`).
