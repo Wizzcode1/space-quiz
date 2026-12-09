@@ -58,7 +58,7 @@ describe('question-bank.audit', () => {
           question.difficulty === 1 && (question.kind === 'distance' || question.kind === 'speed'),
       ),
     ).toBe(false);
-    expect(baseAudit.summary.byDifficulty[1]).toBeGreaterThan(0);
+    expect(baseAudit.summary.byDifficulty[1]).toBeGreaterThanOrEqual(45);
     expect(baseAudit.summary.byDifficulty[2]).toBeGreaterThan(0);
     expect(baseAudit.summary.byDifficulty[3]).toBeGreaterThan(0);
     expect(baseAudit.summary.byDifficulty[4]).toBeGreaterThan(0);

@@ -153,6 +153,24 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | C38 | Ile sekund człowiek zachowa przytomność w próżni bez skafandra? | 🚀 | 3 |
 | C39 | Dlaczego widzimy zawsze tę samą stronę Księżyca? | 🌍 | 2 |
 | C40 | Co powoduje pory roku na Ziemi? | 🌍 | 1 |
+| C41 | Skąd bierze się rdzawoczerwony kolor powierzchni Marsa? | 🪐 | 1 |
+| C42 | Czym jest Wielka Czerwona Plama na Jowiszu? | 🪐 | 1 |
+| C43 | Która planeta jest średnio lżejsza od wody (Saturn)? | 🪐 | 1 |
+| C44 | Która planeta krąży najdalej od Słońca (Neptun)? | 🪐 | 1 |
+| C45 | Między którymi planetami leży główny pas planetoid? | 🪐 | 1 |
+| C46 | Dlaczego odciski butów na Księżycu przetrwają miliony lat? | 🌍 | 1 |
+| C47 | Co dzieje się w kosmosie podczas zaćmienia Słońca? | 🌍 | 1 |
+| C48 | Czym naprawdę jest „spadająca gwiazda” (meteor)? | 🌍 | 1 |
+| C49 | Jaką część powierzchni Ziemi pokrywają oceany (~71%)? | 🌍 | 1 |
+| C50 | Kto jako pierwszy człowiek postawił stopę na Księżycu? | 🚀 | 1 |
+| C51 | Dlaczego astronauci w próżni rozmawiają przez radio (brak dźwięku)? | 🚀 | 1 |
+| C52 | Po której planecie poza Ziemią jeździły łaziki (Mars)? | 🚀 | 1 |
+| C53 | Która gwiazda wskazuje północ na nocnym niebie (Gwiazda Polarna)? | ⭐ | 1 |
+| C54 | Czym są ciemne plamy słoneczne na tarczy Słońca? | ⭐ | 1 |
+| C55 | Jak nazywa się nasza galaktyka (Droga Mleczna)? | 🌌 | 1 |
+| C56 | Czym w kosmosie jest galaktyka? | 🌌 | 1 |
+| C57 | Dlaczego sama czarna dziura jest ciemna i nie świeci? | 🕳️ | 1 |
+| C58 | Co stałoby się z orbitą Ziemi, gdyby Słońce zastąpić czarną dziurą tej samej masy? | 🕳️ | 1 |
 
 ### `what-if` „Co się stanie?”
 | ID | Sytuacja (cz. 1 animacji) | Poprawny wynik (cz. 2) | Preset | Kat. | Poz. |
@@ -182,3 +200,10 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | W23 | Astronauta na Księżycu upuszcza młotek i piórko | Spadają jednocześnie (Apollo 15) | `drop-test` | 🌍 | 1 |
 | W24 | Ziemia nagle przestaje się obracać | Wszystko nieprzytwierdzone pędzi na wschód z prędkością do ~1670 km/h | `rotation-stop` | 🌍 | 2 |
 | W25 | Gwiazda neutronowa szybko wiruje z silnym polem magnetycznym | Pulsar — wiązki promieniowania omiatają przestrzeń jak latarnia | `particle-burst` (wariant `pulsar`) | ⭐ | 3 |
+| W26 | Mroźny obłok gazu i pyłu zapada się pod własnym przyciąganiem | Środek rozgrzewa się do milionów stopni i zapala się nowa gwiazda | `stellar-collapse` (wariant `ignition`) | ⭐ | 1 |
+| W27 | Skalny okruch leci prosto na pozbawiony powietrza Księżyc | Nie spala się po drodze i uderza w grunt, wybijając krater | `impact` | 🌍 | 1 |
+| W28 | Księżyc przyciąga oceany obracającej się Ziemi | Woda wybrzusza się po obu stronach Ziemi naraz — dwa przypływy na dobę | `orbit-change` (wariant `tidal-shift`) | 🌍 | 1 |
+| W29 | Księżyc Marsa Fobos powoli zacieśnia orbitę (~1,8 m na stulecie) | Za ok. 50 mln lat uderzy w Marsa albo rozpadnie się w pierścień | `orbit-change` (wariant `spiral-infall`) | 🪐 | 1 |
+| W30 | Przenosimy się do innej odległej galaktyki w rozszerzającym się kosmosie | Tam również dalekie galaktyki uciekają od nas we wszystkie strony | `expansion` | 🌌 | 1 |
+| W31 | Szybka sonda dociera do Neptuna bez zapasu paliwa do wyhamowania | Mija planetę w szybkim przelocie (jak Voyager 2), robi zdjęcia i leci dalej | `flyby` (wariant `gravity-assist`) | 🚀 | 1 |
+| W32 | Mała sonda celowo uderza w niewielką planetoidę (test obrony Ziemi) | Wybita chmura odłamków i odrzut lekko zmieniają orbitę planetoidy (DART) | `impact` | 🚀 | 1 |
