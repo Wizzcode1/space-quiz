@@ -90,6 +90,7 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | D18 | Średnica dysku Drogi Mlecznej | 🌌 | 3 |
 | D19 | Droga Mleczna – Andromeda | 🌌 | 3 |
 | D20 | Ziemia – M87* (pierwsze zdjęcie czarnej dziury) | 🕳️ | 4 |
+| D21 | Słońce – Saturn (średnio) | 🪐 | 2 |
 
 ### `speed`
 | ID | Temat | Preset | Kat. | Poz. |
@@ -109,6 +110,7 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | S13 | Parker Solar Probe w peryhelium | `linear-flyby` | 🚀 | 3 |
 | S14 | Światło (impuls Ziemia → Księżyc) | `linear-flyby` | ⭐ | 2 |
 | S15 | Andromeda zbliżająca się do Drogi Mlecznej | `linear-flyby` | 🌌 | 4 |
+| S16 | Merkury wokół Słońca (najszybsza planeta) | `orbiting-body` | 🪐 | 2 |
 
 ### `choice` A/B/C/D
 | ID | Pytanie | Kat. | Poz. |
@@ -171,6 +173,17 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | C56 | Czym w kosmosie jest galaktyka? | 🌌 | 1 |
 | C57 | Dlaczego sama czarna dziura jest ciemna i nie świeci? | 🕳️ | 1 |
 | C58 | Co stałoby się z orbitą Ziemi, gdyby Słońce zastąpić czarną dziurą tej samej masy? | 🕳️ | 1 |
+| C59 | Pod lodem którego księżyca Jowisza kryje się globalny słony ocean (Europa)? | 🪐 | 2 |
+| C60 | Jak powstał ziemski Księżyc ~4,5 mld lat temu (wielkie zderzenie)? | 🌍 | 2 |
+| C61 | Skąd miedzianoczerwona barwa podczas całkowitego zaćmienia Księżyca? | 🌍 | 2 |
+| C62 | W jakim zakresie obserwuje głównie Kosmiczny Teleskop Jamesa Webba (podczerwień)? | 🚀 | 2 |
+| C63 | Jak nazywał się pierwszy wiropłat latający na Marsie (Ingenuity)? | 🚀 | 2 |
+| C64 | Dlaczego na pokładzie ISS panuje stan nieważkości mimo ~90% grawitacji Ziemi? | 🚀 | 2 |
+| C65 | Jaka jest temperatura widocznej powierzchni (fotosfery) Słońca (~5 500°C)? | ⭐ | 2 |
+| C66 | Czym dokładnie jest rok świetlny (~9,46 bln km)? | ⭐ | 2 |
+| C67 | Co w ruchu gwiazd na obrzeżach galaktyk spiralnych zdradziło istnienie ciemnej materii? | 🌌 | 2 |
+| C68 | Skąd pochodzi blask i promieniowanie rentgenowskie z otoczenia czarnych dziur (dysk akrecyjny)? | 🕳️ | 2 |
+| C69 | Dzięki czemu odkryto większość znanych czarnych dziur gwiazdowych w Drodze Mlecznej (układy podwójne)? | 🕳️ | 2 |
 
 ### `what-if` „Co się stanie?”
 | ID | Sytuacja (cz. 1 animacji) | Poprawny wynik (cz. 2) | Preset | Kat. | Poz. |
@@ -207,3 +220,9 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | W30 | Przenosimy się do innej odległej galaktyki w rozszerzającym się kosmosie | Tam również dalekie galaktyki uciekają od nas we wszystkie strony | `expansion` | 🌌 | 1 |
 | W31 | Szybka sonda dociera do Neptuna bez zapasu paliwa do wyhamowania | Mija planetę w szybkim przelocie (jak Voyager 2), robi zdjęcia i leci dalej | `flyby` (wariant `gravity-assist`) | 🚀 | 1 |
 | W32 | Mała sonda celowo uderza w niewielką planetoidę (test obrony Ziemi) | Wybita chmura odłamków i odrzut lekko zmieniają orbitę planetoidy (DART) | `impact` | 🚀 | 1 |
+| W33 | Lodowy Enceladus jest rozgrzewany pływowo i ma szczeliny na biegunie południowym | Gejzery pary wodnej i lodu tryskają w kosmos, zasilając pierścień E Saturna | `particle-burst` (wariant `water-vacuum`) | 🪐 | 2 |
+| W34 | Sonda lecąca do Merkurego przelatuje wielokrotnie blisko Wenus i Merkurego | Hamujące asysty grawitacyjne odbierają jej energię orbitalną i oszczędzają paliwo | `flyby` (wariant `gravity-assist`) | 🚀 | 2 |
+| W35 | Pływowe wybrzuszenie oceanów Ziemi nieznacznie wyprzedza Księżyc | Księżyc oddala się o ~3,8 cm rocznie, a ziemska doba stopniowo się wydłuża | `orbit-change` (wariant `tidal-shift`) | 🌍 | 2 |
+| W36 | Samotna czarna dziura przelatuje na tle odległej gwiazdy | Mikrosoczewkowanie grawitacyjne przejściowo wzmacnia blask gwiazdy tła | `lensing` | 🕳️ | 2 |
+| W37 | Dwie bogate w gaz galaktyki spiralne zaczynają się przenikać | Obłoki gazu sprężają się, wywołując falę narodzin milionów gwiazd i ogony pływowe | `galaxy-merger` | 🌌 | 2 |
+| W38 | Międzygwiazdowy obiekt (jak 1I/‘Oumuamua) wpada z nadmierną prędkością w pobliże Słońca | Mija Słońce po otwartej orbicie hiperbolicznej i wraca między gwiazdy | `flyby` (wariant `gravity-assist`) | ⭐ | 2 |
