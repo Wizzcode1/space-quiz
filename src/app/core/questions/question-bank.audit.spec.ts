@@ -7,7 +7,7 @@ import {
   searchQuestions,
   summarizeQuestionBank,
 } from './question-bank.audit';
-import type { ChoiceQuestion, Question } from './question.model';
+import type { ChoiceQuestion, DistanceQuestion, Question, SpeedQuestion } from './question.model';
 
 describe('question-bank.audit', () => {
   it('normalizes Polish diacritics and searches across question fields', () => {
@@ -52,6 +52,16 @@ describe('question-bank.audit', () => {
     const baseAudit = auditQuestionBank(ALL_QUESTIONS);
     expect(baseAudit.errors).toEqual([]);
     expect(baseAudit.valid).toBe(true);
+    expect(
+      ALL_QUESTIONS.some(
+        (question) =>
+          question.difficulty === 1 && (question.kind === 'distance' || question.kind === 'speed'),
+      ),
+    ).toBe(false);
+    expect(baseAudit.summary.byDifficulty[1]).toBeGreaterThan(0);
+    expect(baseAudit.summary.byDifficulty[2]).toBeGreaterThan(0);
+    expect(baseAudit.summary.byDifficulty[3]).toBeGreaterThan(0);
+    expect(baseAudit.summary.byDifficulty[4]).toBeGreaterThan(0);
 
     const duplicateChoice: ChoiceQuestion = {
       id: 'C999',
@@ -76,6 +86,42 @@ describe('question-bank.audit', () => {
       failedAudit.errors.some((err) =>
         err.includes('C999: present in code but missing from docs/QUESTION-CATALOG.md'),
       ),
+    ).toBe(true);
+  });
+
+  it('rejects distance and speed questions assigned to difficulty 1', () => {
+    const baseDistance = ALL_QUESTIONS.find(
+      (question): question is DistanceQuestion => question.kind === 'distance',
+    );
+    const baseSpeed = ALL_QUESTIONS.find(
+      (question): question is SpeedQuestion => question.kind === 'speed',
+    );
+    if (!baseDistance || !baseSpeed) {
+      throw new Error('Expected distance and speed questions in ALL_QUESTIONS');
+    }
+
+    const invalidDistance: DistanceQuestion = {
+      ...baseDistance,
+      id: 'D999',
+      difficulty: 1,
+      prompt: 'Testowy dystans niedozwolony na poziomie Kadet?',
+    };
+    const invalidSpeed: SpeedQuestion = {
+      ...baseSpeed,
+      id: 'S999',
+      difficulty: 1,
+      prompt: 'Testowa prędkość niedozwolona na poziomie Kadet?',
+    };
+
+    const report = auditQuestionBank([...ALL_QUESTIONS, invalidDistance, invalidSpeed]);
+    expect(report.valid).toBe(false);
+    expect(
+      report.errors.some((err) =>
+        err.includes('D999: kind "distance" cannot have difficulty 1'),
+      ),
+    ).toBe(true);
+    expect(
+      report.errors.some((err) => err.includes('S999: kind "speed" cannot have difficulty 1')),
     ).toBe(true);
   });
 });

@@ -20,7 +20,7 @@ export const D01: Readonly<DistanceQuestion> = {
   id: 'D01',
   kind: 'distance',
   category: 'earth-moon',
-  difficulty: 1,
+  difficulty: 2,
   prompt: 'Jak daleko jest Księżyc od Ziemi?',
   explanation:
     'Średnia odległość Ziemi od Księżyca wynosi około 384 400 km. Światło pokonuje tę drogę w około 1,3 sekundy.',
@@ -46,7 +46,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D02',
     kind: 'distance',
     category: 'solar-system',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Jaka jest średnia odległość Ziemi od Słońca?',
     explanation:
       'Jedna jednostka astronomiczna ma 149 597 870,7 km i odpowiada średniej odległości Ziemia–Słońce. Światło ze Słońca dociera do nas po około 8 minutach 20 sekundach.',
@@ -60,7 +60,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D03',
     kind: 'distance',
     category: 'solar-system',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Ile kilometrów dzieli Ziemię od Marsa podczas przeciętnego rozdzielenia obu planet?',
     explanation:
       'Średnia odległość między Ziemią i Marsem wynosi w przybliżeniu 225 milionów km. Pozycje obu planet ciągle się zmieniają, więc odległość jest znacznie mniejsza podczas opozycji.',
@@ -83,7 +83,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D04',
     kind: 'distance',
     category: 'solar-system',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Jak blisko Ziemi może przejść Wenus przy największym zbliżeniu?',
     explanation:
       'Minimalna możliwa odległość między środkami Ziemi i Wenus to około 38 milionów km. Spośród planet Wenus potrafi zbliżyć się do Ziemi najbardziej.',
@@ -129,7 +129,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D06',
     kind: 'distance',
     category: 'solar-system',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jak daleko od Słońca krąży Neptun?',
     explanation:
       'Neptun znajduje się średnio około 4,5 miliarda km od Słońca, czyli 30,1 jednostki astronomicznej. Pełne okrążenie Słońca zajmuje mu około 165 ziemskich lat.',
@@ -152,7 +152,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D07',
     kind: 'distance',
     category: 'solar-system',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Ile wynosi średnia odległość Plutona od Słońca?',
     explanation:
       'Pluton krąży średnio 5,9 miliarda km od Słońca. Jego silnie wydłużona orbita miejscami prowadzi go bliżej Słońca niż Neptuna.',
@@ -175,7 +175,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D08',
     kind: 'distance',
     category: 'solar-system',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jak daleko od Słońca zaczyna się wewnętrzna część Pasa Kuipera?',
     explanation:
       'Wewnętrzną krawędź Pasa Kuipera przyjmuje się przy około 30 jednostkach astronomicznych, czyli 4,5 miliarda km. Strefa ta zaczyna się w pobliżu orbity Neptuna.',
@@ -198,7 +198,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D09',
     kind: 'distance',
     category: 'exploration',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Na jakiej typowej wysokości nad Ziemią krąży ISS?',
     explanation:
       'Międzynarodowa Stacja Kosmiczna krąży średnio około 420 km nad powierzchnią Ziemi. Jej orbita stopniowo opada, dlatego stacja okresowo wykonuje manewry podnoszenia wysokości.',
@@ -226,7 +226,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D10',
     kind: 'distance',
     category: 'exploration',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Jak wysoko nad powierzchnią Ziemi biegnie orbita geostacjonarna?',
     explanation:
       'Orbita geostacjonarna leży około 35 786 km nad równikiem. Satelita na tej orbicie okrąża Ziemię dokładnie raz na dobę, więc pozostaje nad tym samym miejscem.',
@@ -254,7 +254,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D11',
     kind: 'distance',
     category: 'exploration',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jak daleko od Ziemi pracuje Teleskop Jamesa Webba przy punkcie L2?',
     explanation:
       'Teleskop Jamesa Webba krąży wokół punktu L2 około 1,5 miliona km od Ziemi, po nocnej stronie naszej planety. Jest to około cztery razy dalej niż Księżyc.',
@@ -345,7 +345,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D15',
     kind: 'distance',
     category: 'stars',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jak daleko od Słońca znajduje się Syriusz?',
     explanation:
       'Syriusz leży około 8,6 roku świetlnego od Słońca. Jest to najjaśniejsza gwiazda nocnego nieba, choć prawdziwy układ tworzą dwie gwiazdy.',
@@ -468,7 +468,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     id: 'D20',
     kind: 'distance',
     category: 'black-holes',
-    difficulty: 3,
+    difficulty: 4,
     prompt: 'Jak daleko od Ziemi znajduje się M87*, pierwsza sfotografowana czarna dziura?',
     explanation:
       'M87* leży w galaktyce Messier 87 około 55 milionów lat świetlnych od Ziemi. W 2019 roku teleskop Event Horizon Telescope opublikował pierwszy obraz cienia supermasywnej czarnej dziury.',

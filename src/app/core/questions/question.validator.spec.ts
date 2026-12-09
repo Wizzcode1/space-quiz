@@ -24,6 +24,7 @@ const base = {
 
 const distance: DistanceQuestion = {
   ...base,
+  difficulty: 2,
   id: 'D01',
   kind: 'distance',
   bodies: [body, { ...body, id: 'moon', name: 'Księżyc', kind: 'moon' }],
@@ -34,6 +35,7 @@ const distance: DistanceQuestion = {
 
 const speed: SpeedQuestion = {
   ...base,
+  difficulty: 2,
   id: 'S01',
   kind: 'speed',
   preset: 'linear-flyby',
@@ -67,6 +69,21 @@ describe('validateQuestion', () => {
     expect(validateQuestion(speed)).toBe(true);
     expect(validateQuestion(choice)).toBe(true);
     expect(validateQuestion(whatIf)).toBe(true);
+  });
+
+  it('forbids difficulty 1 for distance and speed while allowing levels 2–4 and level 1 choice/what-if', () => {
+    expect(validateQuestion({ ...distance, difficulty: 1 })).toBe(false);
+    expect(validateQuestion({ ...speed, difficulty: 1 })).toBe(false);
+    expect(validateQuestion({ ...distance, difficulty: 2 })).toBe(true);
+    expect(validateQuestion({ ...distance, difficulty: 3 })).toBe(true);
+    expect(validateQuestion({ ...distance, difficulty: 4 })).toBe(true);
+    expect(validateQuestion({ ...speed, difficulty: 2 })).toBe(true);
+    expect(validateQuestion({ ...speed, difficulty: 3 })).toBe(true);
+    expect(validateQuestion({ ...speed, difficulty: 4 })).toBe(true);
+    expect(validateQuestion({ ...choice, difficulty: 1 })).toBe(true);
+    expect(validateQuestion({ ...choice, difficulty: 4 })).toBe(true);
+    expect(validateQuestion({ ...whatIf, difficulty: 1 })).toBe(true);
+    expect(validateQuestion({ ...whatIf, difficulty: 4 })).toBe(true);
   });
 
   it('requires an ID prefix that matches the question kind', () => {

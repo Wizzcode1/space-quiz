@@ -303,7 +303,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C17',
     kind: 'choice',
     category: 'stars',
-    difficulty: 3,
+    difficulty: 4,
     prompt: 'Ile ważyłaby łyżeczka materii z gwiazdy neutronowej na Ziemi?',
     explanation:
       'Materię gwiazdy neutronowej cechuje niezwykła gęstość — rzędu 10¹⁷ kg/m³. Łyżeczka takiej materii miałaby masę około miliarda ton, porównywalną z masą dużej góry.',
@@ -322,7 +322,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C18',
     kind: 'choice',
     category: 'stars',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jaki typ gwiazd jest najczęstszy w Drodze Mlecznej?',
     explanation:
       'Drobnymi, chłodnymi czerwonymi karłami jest większość gwiazd w Galaktyce. Świecą słabo, więc mimo ich liczebności większość nie jest widoczna gołym okiem.',
@@ -334,7 +334,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C19',
     kind: 'choice',
     category: 'stars',
-    difficulty: 3,
+    difficulty: 4,
     prompt: 'Ile trwa typowa wędrówka fotonu z jądra Słońca na powierzchnię?',
     explanation:
       'Energia powstała w jądrze jest wielokrotnie pochłaniana i emitowana, więc przez gęste wnętrze przemieszcza się bardzo powoli. Oszacowania tej drogi wynoszą od dziesiątek do setek tysięcy lat; z powierzchni do Ziemi światło leci już tylko około 8 minut.',
@@ -382,7 +382,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C22',
     kind: 'choice',
     category: 'galaxies-cosmology',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Jakim typem galaktyki jest Droga Mleczna?',
     explanation:
       'Droga Mleczna jest dużą spiralną galaktyką z poprzeczką. Jej ramiona wyrastają z wydłużonego centralnego układu gwiazd, a nie bezpośrednio z okrągłego jądra.',
@@ -394,7 +394,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C23',
     kind: 'choice',
     category: 'galaxies-cosmology',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jaki procent całkowitej zawartości Wszechświata stanowi zwykła materia?',
     explanation:
       'Zwykła, czyli barionowa materia budująca atomy, odpowiada za około 5% całkowitej zawartości masy i energii Wszechświata. Ciemna materia stanowi około 27%, a ciemna energia około 68%.',
@@ -406,7 +406,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C24',
     kind: 'choice',
     category: 'galaxies-cosmology',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Czym jest mikrofalowe promieniowanie tła?',
     explanation:
       'To najstarsze światło, które możemy obserwować we Wszechświecie. Zostało uwolnione około 380 tysięcy lat po Wielkim Wybuchu, gdy materia ochłodziła się na tyle, by powstały neutralne atomy.',
@@ -423,7 +423,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C25',
     kind: 'choice',
     category: 'galaxies-cosmology',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jaki skutek przypisujemy ciemnej energii?',
     explanation:
       'Obserwacje odległych supernowych pokazują, że ekspansja Wszechświata przyspiesza. Przyczynę tego przyspieszania nazywamy ciemną energią, choć jej natura pozostaje nieznana.',
@@ -440,7 +440,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C26',
     kind: 'choice',
     category: 'galaxies-cosmology',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Ile trwa jeden obieg Słońca wokół centrum Drogi Mlecznej?',
     explanation:
       'Słońce porusza się po orbicie wokół centrum Galaktyki z prędkością około 828 tysięcy km/h. Jeden pełny obieg, zwany rokiem galaktycznym, trwa około 230 milionów lat.',
@@ -498,7 +498,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C29',
     kind: 'choice',
     category: 'black-holes',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'W którym roku opublikowano pierwsze zdjęcie cienia czarnej dziury?',
     explanation:
       'W kwietniu 2019 roku zespół Event Horizon Telescope pokazał obraz supermasywnej czarnej dziury M87*. Sieć radioteleskopów stworzyła wirtualny instrument wielkości Ziemi.',
@@ -510,7 +510,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C30',
     kind: 'choice',
     category: 'black-holes',
-    difficulty: 1,
+    difficulty: 3,
     prompt: 'Jak nazywa się czarna dziura w centrum Drogi Mlecznej?',
     explanation:
       'W centrum Galaktyki znajduje się Sagittarius A* — wymawiany „Sagittarius A ze gwiazdką”. To supermasywna czarna dziura o masie około 4 milionów mas Słońca.',
@@ -529,7 +529,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C31',
     kind: 'choice',
     category: 'black-holes',
-    difficulty: 3,
+    difficulty: 4,
     prompt: 'Czy czarne dziury mogą tracić masę przez „wyparowanie”?',
     explanation:
       'Tak. Mechanizm przewidziany przez Stephena Hawkinga powoduje bardzo powolną emisję promieniowania. Dla czarnych dziur gwiazdowych i supermasywnych tempo jest dziś mniejsze niż ilość energii pochłaniana z tła.',
@@ -558,7 +558,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     id: 'C33',
     kind: 'choice',
     category: 'exploration',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Ilu ludzi chodziło po powierzchni Księżyca?',
     explanation:
       'Po Księżycu chodziło 12 astronautów biorących udział w sześciu misjach Apollo między 1969 a 1972 rokiem. Misja Apollo 17 była ostatnią załogową wyprawą na powierzchnię Księżyca.',

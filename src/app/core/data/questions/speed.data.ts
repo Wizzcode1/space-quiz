@@ -37,7 +37,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S01',
     kind: 'speed',
     category: 'earth-moon',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Z jaką prędkością punkt na równiku porusza się wskutek obrotu Ziemi?',
     explanation:
       'Na równiku Ziemia obraca się z prędkością około 0,465 km/s, czyli 1 674 km/h. To prawie dwa razy więcej niż typowa prędkość rejsowego samolotu.',
@@ -52,7 +52,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S02',
     kind: 'speed',
     category: 'earth-moon',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Z jaką prędkością obraca się Ziemia na szerokości geograficznej Polski (52°N)?',
     explanation:
       'Na szerokości 52°N punkt na powierzchni Ziemi pokonuje około 0,286 km na sekundę, czyli 1 030 km/h. Równik przemieszcza się szybciej, a bieguny nie poruszają się poziomo wskutek obrotu.',
@@ -67,7 +67,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S03',
     kind: 'speed',
     category: 'solar-system',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jak szybko punkt na równiku Jowisza porusza się wskutek obrotu planety?',
     explanation:
       'Jowisz obraca się raz w niecałe 10 godzin, więc na równiku punkt przemieszcza się z prędkością około 12,6 km/s. To ponad 25 razy szybciej niż punkt na równiku Ziemi.',
@@ -88,7 +88,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S04',
     kind: 'speed',
     category: 'solar-system',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Jak szybko obraca się powierzchnia Wenus na równiku?',
     explanation:
       'Wenus potrzebuje 243 ziemskich dni na jeden obrót, dlatego jej równik porusza się zaledwie z prędkością około 0,0018 km/s, czyli 6,5 km/h. To wolniej niż przeciętne marszowe tempo człowieka.',
@@ -109,7 +109,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S05',
     kind: 'speed',
     category: 'solar-system',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Z jaką prędkością Ziemia krąży wokół Słońca?',
     explanation:
       'Ziemia porusza się po orbicie wokół Słońca z prędkością średnio 29,8 km/s. W ciągu jednej sekundy pokonuje niemal 30 km, czyli około 35 razy więcej niż dźwięk w powietrzu.',
@@ -124,7 +124,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S06',
     kind: 'speed',
     category: 'earth-moon',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Z jaką prędkością Księżyc krąży wokół Ziemi?',
     explanation:
       'Księżyc porusza się wokół Ziemi ze średnią prędkością około 1,02 km/s. Jest to około cztery razy szybciej niż typowy samolot pasażerski.',
@@ -139,7 +139,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S07',
     kind: 'speed',
     category: 'exploration',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Z jaką prędkością ISS okrąża Ziemię?',
     explanation:
       'Międzynarodowa Stacja Kosmiczna porusza się z prędkością około 7,7 km/s. Przy tej prędkości wykonuje pełny obieg Ziemi w mniej więcej 90 minut.',
@@ -190,7 +190,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S10',
     kind: 'speed',
     category: 'earth-moon',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Z jaką prędkością meteor z roju Perseidów wchodzi w atmosferę Ziemi?',
     explanation:
       'Meteoroidy z roju Perseidów uderzają w atmosferę z prędkością około 59 km/s. Każdą sekundę mogą pokonać więc drogę równą niemal 60 kilometrom, pozostawiając jasny, krótki ślad.',
@@ -232,7 +232,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S12',
     kind: 'speed',
     category: 'exploration',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Z jaką prędkością Voyager 1 oddala się od Słońca?',
     explanation:
       'Voyager 1 przemieszcza się względem Słońca z prędkością około 17 km/s. W każdej sekundzie pokonuje tyle kilometrów, ile rejsowy samolot przelatuje w niecałą minutę.',
@@ -274,7 +274,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S14',
     kind: 'speed',
     category: 'stars',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Z jaką prędkością światło przemieszcza się z Ziemi do Księżyca?',
     explanation:
       'Światło w próżni porusza się z prędkością dokładnie 299 792,458 km/s. Pokonuje średnią odległość Ziemia–Księżyc w około 1,3 sekundy, podczas gdy światłu ze Słońca potrzeba około 8 minut 20 sekund.',
@@ -294,7 +294,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     id: 'S15',
     kind: 'speed',
     category: 'galaxies-cosmology',
-    difficulty: 3,
+    difficulty: 4,
     prompt: 'Z jaką prędkością Galaktyka Andromedy zbliża się do Drogi Mlecznej?',
     explanation:
       'Andromeda zbliża się do Drogi Mlecznej z prędkością radialną około 110 km/s. Równocześnie obie galaktyki są oddalone o 2,5 miliona lat świetlnych, więc ich spotkanie zajmie jeszcze kilka miliardów lat.',

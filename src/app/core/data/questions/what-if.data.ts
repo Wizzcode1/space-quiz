@@ -5,7 +5,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W01',
     kind: 'what-if',
     category: 'black-holes',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Dwie czarne dziury krążą wokół siebie po coraz ciaśniejszej orbicie. Co wydarzy się w momencie zderzenia?',
     explanation:
       'Czarne dziury łączą się w jeden większy obiekt, którego masa jest jednak mniejsza od sumy mas początkowych. Brakująca część masy zostaje zamieniona w czystą energię i ucieka jako fale grawitacyjne.',
@@ -26,7 +26,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W02',
     kind: 'what-if',
     category: 'stars',
-    difficulty: 3,
+    difficulty: 4,
     prompt: 'Dwie niezwykle gęste gwiazdy neutronowe zbliżają się po spirali i zderzają ze sobą. Co powstaje w wyniku tej kolizji?',
     explanation:
       'Zderzenie gwiazd neutronowych wywołuje wybuch zwany kilonową, któremu towarzyszą fale grawitacyjne i wyrzut gęstej materii. W tych ekstremalnych warunkach powstają ciężkie pierwiastki, takie jak złoto i platyna.',
@@ -67,7 +67,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W04',
     kind: 'what-if',
     category: 'earth-moon',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Księżyc stopniowo zacieśnia orbitę i przekracza granicę Roche’a swojej planety. Jaki będzie skutek?',
     explanation:
       'Poniżej granicy Roche’a siły pływowe planety stają się silniejsze niż własna grawitacja księżyca. Księżyc rozpada się na niezliczone odłamki, które z czasem rozkładają się w pierścień wokół planety.',
@@ -107,7 +107,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W06',
     kind: 'what-if',
     category: 'stars',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Bardzo masywnej gwieździe kończy się paliwo termojądrowe w jej jądrze. Co dzieje się w kolejnych chwilach?',
     explanation:
       'Bez ciśnienia promieniowania z wnętrza jądro zapada się w ułamku sekundy, co wywołuje potężną eksplozję supernowej. Zewnętrzne warstwy zostają odrzucone, a w środku zostaje gwiazda neutronowa lub czarna dziura.',
@@ -128,7 +128,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W07',
     kind: 'what-if',
     category: 'stars',
-    difficulty: 3,
+    difficulty: 4,
     prompt: 'Biały karzeł w układzie podwójnym ściąga materię z pobliskiej gwiazdy i przekracza swoją masę krytyczną. Co się wtedy dzieje?',
     explanation:
       'Po przekroczeniu granicy około 1,4 masy Słońca w białym karle zapala się niekontrolowana fuzja węgla i tlenu. Dochodzi do wybuchu supernowej typu Ia, który całkowicie niszczy gwiazdę bez pozostawienia zwartego jądra.',
@@ -170,7 +170,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W09',
     kind: 'what-if',
     category: 'solar-system',
-    difficulty: 2,
+    difficulty: 3,
     prompt: 'Wyobraź sobie, że Jowisz zyskuje około 80 razy więcej masy w postaci wodoru. Czym wtedy się stanie?',
     explanation:
       'Przy masie około 80 mas Jowisza ciśnienie i temperatura w jego wnętrzu wystarczą do trwałego zapłonu fuzji wodoru. Planeta przekształciłaby się w małą gwiazdę zwaną czerwonym karłem.',
@@ -274,7 +274,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W14',
     kind: 'what-if',
     category: 'exploration',
-    difficulty: 1,
+    difficulty: 2,
     prompt: 'Sonda kosmiczna przelatuje po odpowiednio dobranej trajektorii blisko Jowisza, który krąży wokół Słońca. Co zyskuje dzięki temu manewrowi?',
     explanation:
       'Sonda wykorzystuje asystę grawitacyjną: zakrzywia swój tor i przejmuje drobną część energii orbitalnej planety. Dzięki temu wyraźnie przyspiesza względem Słońca i zmienia kierunek lotu bez zużycia paliwa.',
@@ -397,7 +397,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W20',
     kind: 'what-if',
     category: 'exploration',
-    difficulty: 2,
+    difficulty: 1,
     prompt: 'Astronauta podczas spaceru kosmicznego wylewa ciekłą wodę w otwartą próżnię kosmiczną. Co dzieje się z wodą?',
     explanation:
       'W próżni brak ciśnienia sprawia, że woda gwałtownie wrze i paruje nawet w niskiej temperaturze. Parowanie błyskawicznie odbiera jej ciepło, więc reszta niemal od razu zamarza w chmurę drobnych kryształków lodu.',
@@ -439,7 +439,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W22',
     kind: 'what-if',
     category: 'black-holes',
-    difficulty: 3,
+    difficulty: 4,
     prompt: 'Z bezpiecznej, dalekiej odległości obserwujesz sondę spadającą prosto w czarną dziurę. Co widzisz, gdy zbliża się do horyzontu zdarzeń?',
     explanation:
       'Dla odległego obserwatora silna grawitacja spowalnia upływ czasu przy sondzie i rozciąga fale wysyłanego przez nią światła. Sonda wydaje się zwalniać, coraz mocniej czerwienieć, aż w końcu blaknie i zamiera tuż przy horyzoncie.',
@@ -479,7 +479,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     id: 'W24',
     kind: 'what-if',
     category: 'earth-moon',
-    difficulty: 3,
+    difficulty: 2,
     prompt: 'Wyobraź sobie nierealny eksperyment: Ziemia nagle przestaje się obracać, ale powietrze i wszystko na powierzchni zachowuje dotychczasowy ruch. Co dzieje się w pierwszej sekundzie?',
     explanation:
       'Z powodu bezwładności atmosfera, oceany i wszystko, co nie jest na stałe przytwierdzone do gruntu, pędzi dalej na wschód. Na równiku oznacza to niszczycielski podmuch i ruch z prędkością około 1670 kilometrów na godzinę.',

@@ -3,6 +3,7 @@ import {
   isQuestion,
   isSpeedQuestion,
   isWhatIfQuestion,
+  type DifficultyLevel,
   type Question,
   type QuestionKind,
   type ScenarioPresetId,
@@ -133,12 +134,23 @@ export function hasValidScenarioParams(
   return true;
 }
 
+export function hasValidDifficultyForKind(
+  kind: QuestionKind,
+  difficulty: DifficultyLevel,
+): boolean {
+  return !(difficulty === 1 && (kind === 'distance' || kind === 'speed'));
+}
+
 export function validateQuestion(value: unknown): value is Question {
   if (!isQuestion(value)) {
     return false;
   }
 
-  if (!hasValidId(value) || !hasValidLength(value.explanation, 2, 3)) {
+  if (
+    !hasValidId(value) ||
+    !hasValidDifficultyForKind(value.kind, value.difficulty) ||
+    !hasValidLength(value.explanation, 2, 3)
+  ) {
     return false;
   }
 

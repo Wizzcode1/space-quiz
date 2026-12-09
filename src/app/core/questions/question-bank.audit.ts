@@ -11,6 +11,7 @@ import {
 } from './question.model';
 import {
   countSentences,
+  hasValidDifficultyForKind,
   hasValidScenarioParams,
   ID_PREFIXES,
   validateQuestion,
@@ -307,7 +308,7 @@ export function summarizeQuestionBank(questions: readonly Question[]): QuestionB
 }
 
 function isExcludedPriorityPool(difficulty: DifficultyLevel, kind: QuestionKind): boolean {
-  return difficulty === 1 && (kind === 'distance' || kind === 'speed');
+  return !hasValidDifficultyForKind(kind, difficulty);
 }
 
 function formatNextId(kind: QuestionKind, nextNumber: number): string {
@@ -471,6 +472,10 @@ function describeValidationFailure(question: Question): string {
   const prefix = ID_PREFIXES[question.kind];
   if (!new RegExp(`^${prefix}\\d+$`).test(question.id)) {
     return `ID must start with "${prefix}" followed by digits`;
+  }
+
+  if (!hasValidDifficultyForKind(question.kind, question.difficulty)) {
+    return `kind "${question.kind}" cannot have difficulty 1 (Kadet allows only choice and what-if)`;
   }
 
   const explanationSentences = countSentences(question.explanation);
