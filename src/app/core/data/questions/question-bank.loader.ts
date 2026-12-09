@@ -1,5 +1,9 @@
 import { Injectable, PendingTasks, inject, signal } from '@angular/core';
-import type { Question } from '../../questions/question.model';
+import {
+  DEFAULT_DIFFICULTY_LEVEL,
+  type DifficultyLevel,
+  type Question,
+} from '../../questions/question.model';
 
 type QuestionBankModule = typeof import('./question-bank');
 
@@ -41,11 +45,14 @@ export class QuestionBankLoader {
   pickSession(
     seed: number,
     historyIds: Iterable<string> = [],
+    difficulty: DifficultyLevel = DEFAULT_DIFFICULTY_LEVEL,
   ): readonly Question[] | Promise<readonly Question[]> {
     if (this.loadedModule !== null) {
-      return this.loadedModule.pickSessionQuestions(seed, historyIds);
+      return this.loadedModule.pickSessionQuestions(seed, historyIds, difficulty);
     }
 
-    return this.preload().then((module) => module.pickSessionQuestions(seed, historyIds));
+    return this.preload().then((module) =>
+      module.pickSessionQuestions(seed, historyIds, difficulty),
+    );
   }
 }

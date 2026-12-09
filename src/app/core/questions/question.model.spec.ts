@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  DEFAULT_DIFFICULTY_LEVEL,
+  DIFFICULTY_LEVELS,
+  DIFFICULTY_NAMES,
   isBodyRef,
   isChoiceQuestion,
+  isDifficultyLevel,
   isDistanceQuestion,
   isQuestion,
   isSpeedQuestion,
@@ -84,6 +88,27 @@ describe('question type guards', () => {
     expect(isChoiceQuestion(choiceQuestion)).toBe(true);
     expect(isWhatIfQuestion(whatIfQuestion)).toBe(true);
     expect(isQuestion(whatIfQuestion)).toBe(true);
+    expect(isChoiceQuestion({ ...choiceQuestion, difficulty: 4 })).toBe(true);
+  });
+
+  it('defines the 4 difficulty levels, names, and default level', () => {
+    expect(DIFFICULTY_LEVELS).toEqual([1, 2, 3, 4]);
+    expect(DEFAULT_DIFFICULTY_LEVEL).toBe(2);
+    expect(DIFFICULTY_NAMES).toEqual({
+      1: 'Kadet',
+      2: 'Odkrywca',
+      3: 'Ekspert',
+      4: 'Astrofizyk',
+    });
+
+    for (const level of DIFFICULTY_LEVELS) {
+      expect(isDifficultyLevel(level)).toBe(true);
+    }
+    expect(isDifficultyLevel(0)).toBe(false);
+    expect(isDifficultyLevel(5)).toBe(false);
+    expect(isDifficultyLevel('2')).toBe(false);
+    expect(isQuestion({ ...choiceQuestion, difficulty: 0 })).toBe(false);
+    expect(isQuestion({ ...choiceQuestion, difficulty: 5 })).toBe(false);
   });
 
   it('rejects missing or malformed variant fields', () => {

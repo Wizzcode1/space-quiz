@@ -3,6 +3,19 @@ import { type SpeedUnit } from '../math/speed-converter';
 
 export type QuestionKind = 'distance' | 'speed' | 'choice' | 'what-if';
 
+export type DifficultyLevel = 1 | 2 | 3 | 4;
+
+export const DIFFICULTY_LEVELS: readonly DifficultyLevel[] = [1, 2, 3, 4];
+
+export const DEFAULT_DIFFICULTY_LEVEL: DifficultyLevel = 2;
+
+export const DIFFICULTY_NAMES = {
+  1: 'Kadet',
+  2: 'Odkrywca',
+  3: 'Ekspert',
+  4: 'Astrofizyk',
+} as const satisfies Readonly<Record<DifficultyLevel, string>>;
+
 export type Category =
   'solar-system' | 'stars' | 'galaxies-cosmology' | 'black-holes' | 'exploration' | 'earth-moon';
 
@@ -40,7 +53,7 @@ export interface QuestionBase {
   id: string;
   kind: QuestionKind;
   category: Category;
-  difficulty: 1 | 2 | 3;
+  difficulty: DifficultyLevel;
   prompt: string;
   explanation: string;
   source: string;
@@ -87,12 +100,7 @@ export interface WhatIfQuestion extends QuestionBase {
 
 export type Question = DistanceQuestion | SpeedQuestion | ChoiceQuestion | WhatIfQuestion;
 
-export const QUESTION_KINDS: readonly QuestionKind[] = [
-  'distance',
-  'speed',
-  'choice',
-  'what-if',
-];
+export const QUESTION_KINDS: readonly QuestionKind[] = ['distance', 'speed', 'choice', 'what-if'];
 
 export const CATEGORIES: readonly Category[] = [
   'solar-system',
@@ -171,11 +179,15 @@ function isCorrectIndex(value: unknown): value is CorrectIndex {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 3;
 }
 
+export function isDifficultyLevel(value: unknown): value is DifficultyLevel {
+  return value === 1 || value === 2 || value === 3 || value === 4;
+}
+
 function hasQuestionBase(value: Record<string, unknown>): boolean {
   return (
     isNonEmptyString(value['id']) &&
     isOneOf(value['category'], CATEGORIES) &&
-    (value['difficulty'] === 1 || value['difficulty'] === 2 || value['difficulty'] === 3) &&
+    isDifficultyLevel(value['difficulty']) &&
     isNonEmptyString(value['prompt']) &&
     isNonEmptyString(value['explanation']) &&
     isNonEmptyString(value['source'])

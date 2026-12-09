@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_DIFFICULTY_LEVEL } from '../../questions/question.model';
 import { ALL_QUESTIONS, pickSessionQuestions } from './question-bank';
 import { QuestionBankLoader } from './question-bank.loader';
 
 describe('QuestionBankLoader & pickSessionQuestions', () => {
-  it('preloads the question bank lazily and exposes total question count', async () => {
+  it('preloads the question bank lazily and picks sessions for the selected difficulty', async () => {
     TestBed.configureTestingModule({});
     const loader = TestBed.inject(QuestionBankLoader);
 
@@ -12,15 +13,29 @@ describe('QuestionBankLoader & pickSessionQuestions', () => {
     await loader.preload();
 
     expect(loader.questionCount()).toBe(ALL_QUESTIONS.length);
-    const session = loader.pickSession(42, ['D01']);
-    expect(Array.isArray(session)).toBe(true);
-    expect(session).toHaveLength(5);
+    const defaultSession = loader.pickSession(42, ['C02']);
+    expect(Array.isArray(defaultSession)).toBe(true);
+    if (!Array.isArray(defaultSession)) {
+      throw new TypeError('Expected synchronous session after preload');
+    }
+    expect(defaultSession).toHaveLength(5);
+    expect(defaultSession.every((q) => q.difficulty === DEFAULT_DIFFICULTY_LEVEL)).toBe(true);
+
+    const kadetSession = loader.pickSession(42, [], 1);
+    if (!Array.isArray(kadetSession)) {
+      throw new TypeError('Expected synchronous session after preload');
+    }
+    expect(kadetSession).toHaveLength(5);
+    expect(kadetSession.every((q) => q.difficulty === 1)).toBe(true);
+    expect(kadetSession.every((q) => q.kind === 'choice' || q.kind === 'what-if')).toBe(true);
   });
 
   it('progressively relaxes oldest history instead of dropping newest session IDs', () => {
     const recentSessionIds = pickSessionQuestions(7).map((q) => q.id);
-    const exhaustedSpeedIds = ALL_QUESTIONS.filter((q) => q.kind === 'speed').map((q) => q.id);
-    const history = [...recentSessionIds, ...exhaustedSpeedIds];
+    const exhaustedWhatIfIds = ALL_QUESTIONS.filter(
+      (q) => q.difficulty === DEFAULT_DIFFICULTY_LEVEL && q.kind === 'what-if',
+    ).map((q) => q.id);
+    const history = [...recentSessionIds, ...exhaustedWhatIfIds];
 
     const nextSession = pickSessionQuestions(8, history);
     const nextIds = new Set(nextSession.map((q) => q.id));

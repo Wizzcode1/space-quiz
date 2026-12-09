@@ -17,7 +17,7 @@ describe('question-bank.audit', () => {
     expect(matches.some((question) => question.id === 'W04')).toBe(true);
   });
 
-  it('computes next sequential IDs and pool/category summaries', () => {
+  it('computes next sequential IDs, 4-level difficulty counts, and priority pools without 1:distance or 1:speed', () => {
     const summary = summarizeQuestionBank(ALL_QUESTIONS);
 
     expect(summary.total).toBeGreaterThanOrEqual(100);
@@ -25,7 +25,14 @@ describe('question-bank.audit', () => {
     expect(summary.nextIds.speed).toMatch(/^S\d+$/);
     expect(summary.nextIds.choice).toMatch(/^C\d+$/);
     expect(summary.nextIds['what-if']).toMatch(/^W\d+$/);
-    expect(summary.pools).toHaveLength(12);
+    expect(Object.keys(summary.byDifficulty).map(Number)).toEqual([1, 2, 3, 4]);
+    expect(summary.pools).toHaveLength(16);
+    expect(summary.priorityPools).toHaveLength(14);
+    expect(
+      summary.priorityPools.some(
+        (pool) => pool.difficulty === 1 && (pool.kind === 'distance' || pool.kind === 'speed'),
+      ),
+    ).toBe(false);
   });
 
   it('parses catalog table IDs and flags duplicates', () => {

@@ -3,7 +3,11 @@ import { CHOICE_QUESTIONS } from './choice.data';
 import { DISTANCE_QUESTIONS } from './distance.data';
 import { SPEED_QUESTIONS } from './speed.data';
 import { WHAT_IF_QUESTIONS } from './what-if.data';
-import type { Question } from '../../questions/question.model';
+import {
+  DEFAULT_DIFFICULTY_LEVEL,
+  type DifficultyLevel,
+  type Question,
+} from '../../questions/question.model';
 import { pickQuestions } from '../../quiz/question-picker';
 
 export const ALL_QUESTIONS: readonly Question[] = [
@@ -17,6 +21,7 @@ export const ALL_QUESTIONS: readonly Question[] = [
 export function pickSessionQuestions(
   seed: number,
   historyIds: Iterable<string> = [],
+  difficulty: DifficultyLevel = DEFAULT_DIFFICULTY_LEVEL,
   questions: readonly Question[] = ALL_QUESTIONS,
 ): readonly Question[] {
   const orderedHistory = Array.from(new Set(historyIds));
@@ -26,6 +31,7 @@ export function pickSessionQuestions(
     try {
       return pickQuestions(questions, {
         seed,
+        difficulty,
         historyIds: orderedHistory.slice(0, keep),
       });
     } catch (error) {
@@ -35,5 +41,5 @@ export function pickSessionQuestions(
     }
   }
 
-  return pickQuestions(questions, { seed });
+  return pickQuestions(questions, { seed, difficulty });
 }

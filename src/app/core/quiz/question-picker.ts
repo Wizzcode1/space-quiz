@@ -1,24 +1,32 @@
 import {
+  DEFAULT_DIFFICULTY_LEVEL,
+  DIFFICULTY_LEVELS,
+  QUESTION_KINDS,
+  isDifficultyLevel,
   type CorrectIndex,
+  type DifficultyLevel,
   type Question,
   type QuestionKind,
   type QuestionOptions,
 } from '../questions/question.model';
 import { mulberry32, type RandomGenerator } from './rng';
 
-export const DIFFICULTY_RAMP = [1, 1, 2, 2, 3] as const;
+export const SESSION_QUESTION_COUNT = 5;
 
-const QUESTION_KINDS: readonly QuestionKind[] = ['distance', 'speed', 'choice', 'what-if'];
+export const MIN_CHOICE_OR_WHAT_IF_COUNT = 3;
+
+export const MAX_NUMERIC_QUESTIONS_BY_DIFFICULTY: Readonly<Record<DifficultyLevel, 0 | 1 | 2>> = {
+  1: 0,
+  2: 1,
+  3: 2,
+  4: 2,
+};
 
 export interface QuestionPickerOptions {
   readonly seed: number;
+  readonly difficulty?: DifficultyLevel;
   readonly excludedIds?: Iterable<string>;
   readonly historyIds?: Iterable<string>;
-}
-
-interface KindSlot {
-  readonly difficulty: (typeof DIFFICULTY_RAMP)[number];
-  readonly kind: QuestionKind;
 }
 
 export function pickQuestions(
@@ -29,41 +37,51 @@ export function pickQuestions(
   questions: readonly Question[],
   seed: number,
   excludedIds?: Iterable<string>,
+  difficulty?: DifficultyLevel,
 ): readonly Question[];
 export function pickQuestions(
   questions: readonly Question[],
   excludedIds: Iterable<string>,
   seed: number,
+  difficulty?: DifficultyLevel,
 ): readonly Question[];
 export function pickQuestions(
   questions: readonly Question[],
   seedOrOptionsOrExcluded: number | QuestionPickerOptions | Iterable<string>,
   seedOrExcluded?: number | Iterable<string>,
+  explicitDifficulty?: DifficultyLevel,
 ): readonly Question[] {
-  const { seed, excludedIds } = normalizeArguments(seedOrOptionsOrExcluded, seedOrExcluded);
+  const { seed, difficulty, excludedIds } = normalizeArguments(
+    seedOrOptionsOrExcluded,
+    seedOrExcluded,
+    explicitDifficulty,
+  );
+  if (!isDifficultyLevel(difficulty)) {
+    throw new RangeError(`Unsupported difficulty level: ${String(difficulty)}`);
+  }
+
   const random = mulberry32(seed);
-  const eligible = uniqueEligibleQuestions(questions, excludedIds);
-  const pools = groupQuestions(eligible);
-  const patterns = shuffled(KIND_PATTERNS, random);
+  const eligible = uniqueEligibleQuestions(questions, excludedIds, difficulty);
+  const pools = groupQuestionsByKind(eligible);
+  const patterns = shuffled(KIND_PATTERNS_BY_DIFFICULTY[difficulty], random);
 
   for (const pattern of patterns) {
     if (!isPatternAvailable(pattern, pools)) {
       continue;
     }
 
-    const selectedPools = new Map<string, readonly Question[]>();
-    const offsets = new Map<string, number>();
+    const selectedPools = new Map<QuestionKind, readonly Question[]>();
+    const offsets = new Map<QuestionKind, number>();
 
-    return pattern.map((slot) => {
-      const key = poolKey(slot.difficulty, slot.kind);
-      let pool = selectedPools.get(key);
+    return pattern.map((kind) => {
+      let pool = selectedPools.get(kind);
       if (pool === undefined) {
-        pool = shuffled(pools.get(key) ?? [], random);
-        selectedPools.set(key, pool);
+        pool = shuffled(pools.get(kind) ?? [], random);
+        selectedPools.set(kind, pool);
       }
 
-      const offset = offsets.get(key) ?? 0;
-      offsets.set(key, offset + 1);
+      const offset = offsets.get(kind) ?? 0;
+      offsets.set(kind, offset + 1);
       return shuffleQuestionOptions(pool[offset], random);
     });
   }
@@ -94,10 +112,12 @@ export function shuffleQuestionOptions<T extends Question>(
 function normalizeArguments(
   seedOrOptionsOrExcluded: number | QuestionPickerOptions | Iterable<string>,
   seedOrExcluded?: number | Iterable<string>,
-): { seed: number; excludedIds: Iterable<string> } {
+  explicitDifficulty?: DifficultyLevel,
+): { seed: number; difficulty: DifficultyLevel; excludedIds: Iterable<string> } {
   if (typeof seedOrOptionsOrExcluded === 'number') {
     return {
       seed: seedOrOptionsOrExcluded,
+      difficulty: explicitDifficulty ?? DEFAULT_DIFFICULTY_LEVEL,
       excludedIds: isIterable(seedOrExcluded) ? seedOrExcluded : [],
     };
   }
@@ -105,6 +125,7 @@ function normalizeArguments(
   if (isQuestionPickerOptions(seedOrOptionsOrExcluded)) {
     return {
       seed: seedOrOptionsOrExcluded.seed,
+      difficulty: seedOrOptionsOrExcluded.difficulty ?? DEFAULT_DIFFICULTY_LEVEL,
       excludedIds: seedOrOptionsOrExcluded.excludedIds ?? seedOrOptionsOrExcluded.historyIds ?? [],
     };
   }
@@ -113,7 +134,11 @@ function normalizeArguments(
     throw new TypeError('seed must be provided');
   }
 
-  return { seed: seedOrExcluded, excludedIds: seedOrOptionsOrExcluded };
+  return {
+    seed: seedOrExcluded,
+    difficulty: explicitDifficulty ?? DEFAULT_DIFFICULTY_LEVEL,
+    excludedIds: seedOrOptionsOrExcluded,
+  };
 }
 
 function isQuestionPickerOptions(
@@ -129,12 +154,17 @@ function isIterable(value: number | Iterable<string> | undefined): value is Iter
 function uniqueEligibleQuestions(
   questions: readonly Question[],
   excludedIds: Iterable<string>,
+  difficulty: DifficultyLevel,
 ): Question[] {
   const excluded = new Set(excludedIds);
   const seenIds = new Set<string>();
 
   return questions.filter((question) => {
-    if (excluded.has(question.id) || seenIds.has(question.id)) {
+    if (
+      question.difficulty !== difficulty ||
+      excluded.has(question.id) ||
+      seenIds.has(question.id)
+    ) {
       return false;
     }
     seenIds.add(question.id);
@@ -142,14 +172,15 @@ function uniqueEligibleQuestions(
   });
 }
 
-function groupQuestions(questions: readonly Question[]): ReadonlyMap<string, readonly Question[]> {
-  const groups = new Map<string, Question[]>();
+function groupQuestionsByKind(
+  questions: readonly Question[],
+): ReadonlyMap<QuestionKind, readonly Question[]> {
+  const groups = new Map<QuestionKind, Question[]>();
 
   for (const question of questions) {
-    const key = poolKey(question.difficulty, question.kind);
-    const group = groups.get(key);
+    const group = groups.get(question.kind);
     if (group === undefined) {
-      groups.set(key, [question]);
+      groups.set(question.kind, [question]);
     } else {
       group.push(question);
     }
@@ -158,28 +189,37 @@ function groupQuestions(questions: readonly Question[]): ReadonlyMap<string, rea
   return groups;
 }
 
-function generateKindPatterns(): KindSlot[][] {
-  const patterns: KindSlot[][] = [];
+function generateKindPatternsForDifficulty(
+  difficulty: DifficultyLevel,
+): readonly (readonly QuestionKind[])[] {
+  const maxNumeric = MAX_NUMERIC_QUESTIONS_BY_DIFFICULTY[difficulty];
+  const patterns: QuestionKind[][] = [];
 
   function visit(
     slotIndex: number,
-    current: KindSlot[],
+    current: QuestionKind[],
     kindCounts: Readonly<Record<QuestionKind, number>>,
   ): void {
-    if (slotIndex === DIFFICULTY_RAMP.length) {
-      if (kindCounts['what-if'] > 0) {
+    if (slotIndex === SESSION_QUESTION_COUNT) {
+      const choiceAndWhatIf = kindCounts.choice + kindCounts['what-if'];
+      const numericCount = kindCounts.distance + kindCounts.speed;
+      if (
+        kindCounts['what-if'] >= 1 &&
+        choiceAndWhatIf >= MIN_CHOICE_OR_WHAT_IF_COUNT &&
+        numericCount <= maxNumeric
+      ) {
         patterns.push([...current]);
       }
       return;
     }
 
     for (const kind of QUESTION_KINDS) {
-      if (kindCounts[kind] === 2) {
+      const updatedCounts = { ...kindCounts, [kind]: kindCounts[kind] + 1 };
+      if (updatedCounts.distance + updatedCounts.speed > maxNumeric) {
         continue;
       }
 
-      const updatedCounts = { ...kindCounts, [kind]: kindCounts[kind] + 1 };
-      current.push({ difficulty: DIFFICULTY_RAMP[slotIndex], kind });
+      current.push(kind);
       visit(slotIndex + 1, current, updatedCounts);
       current.pop();
     }
@@ -195,23 +235,28 @@ function generateKindPatterns(): KindSlot[][] {
   return patterns;
 }
 
-const KIND_PATTERNS: readonly (readonly KindSlot[])[] = generateKindPatterns();
+const KIND_PATTERNS_BY_DIFFICULTY: Readonly<
+  Record<DifficultyLevel, readonly (readonly QuestionKind[])[]>
+> = {
+  1: generateKindPatternsForDifficulty(1),
+  2: generateKindPatternsForDifficulty(2),
+  3: generateKindPatternsForDifficulty(3),
+  4: generateKindPatternsForDifficulty(4),
+};
 
 function isPatternAvailable(
-  pattern: readonly KindSlot[],
-  pools: ReadonlyMap<string, readonly Question[]>,
+  pattern: readonly QuestionKind[],
+  pools: ReadonlyMap<QuestionKind, readonly Question[]>,
 ): boolean {
-  const required = new Map<string, number>();
-  for (const slot of pattern) {
-    const key = poolKey(slot.difficulty, slot.kind);
-    required.set(key, (required.get(key) ?? 0) + 1);
+  const required = new Map<QuestionKind, number>();
+  for (const kind of pattern) {
+    required.set(kind, (required.get(kind) ?? 0) + 1);
   }
 
-  return [...required].every(([key, count]) => (pools.get(key)?.length ?? 0) >= count);
-}
-
-function poolKey(difficulty: number, kind: QuestionKind): string {
-  return `${difficulty}:${kind}`;
+  return (
+    DIFFICULTY_LEVELS.length > 0 &&
+    [...required].every(([kind, count]) => (pools.get(kind)?.length ?? 0) >= count)
+  );
 }
 
 function shuffled<T>(items: readonly T[], random: RandomGenerator): T[] {

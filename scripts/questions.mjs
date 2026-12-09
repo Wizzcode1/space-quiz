@@ -49,16 +49,18 @@ registerHooks({
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const catalogPath = path.join(repoRoot, 'docs', 'QUESTION-CATALOG.md');
 
-const [bankMod, batchesMod, auditMod] = await Promise.all([
+const [bankMod, batchesMod, auditMod, modelMod] = await Promise.all([
   import(pathToFileURL(path.join(repoRoot, 'src/app/core/data/questions/question-bank.ts')).href),
   import(pathToFileURL(path.join(repoRoot, 'src/app/core/data/questions/batches/index.ts')).href),
   import(pathToFileURL(path.join(repoRoot, 'src/app/core/questions/question-bank.audit.ts')).href),
+  import(pathToFileURL(path.join(repoRoot, 'src/app/core/questions/question.model.ts')).href),
 ]);
 
 const { ALL_QUESTIONS, pickSessionQuestions } = bankMod;
 const { QUESTION_BATCHES, BATCH_QUESTIONS } = batchesMod;
 const { auditQuestionBank, parseCatalogQuestionIds, searchQuestions, summarizeQuestionBank } =
   auditMod;
+const { DEFAULT_DIFFICULTY_LEVEL, DIFFICULTY_LEVELS, DIFFICULTY_NAMES } = modelMod;
 
 const rawArgs = process.argv.slice(2);
 const flags = new Set(rawArgs.filter((arg) => arg.startsWith('--')));
@@ -136,12 +138,19 @@ if (command === 'status') {
     const marker = count < 10 ? '  <-- DO UZUPEŁNIENIA (<10)' : '';
     console.log(`  - ${cat.padEnd(16)} ${String(count).padStart(4)}${marker}`);
   }
+  console.log(`\nRozkład wg trudności:`);
+  for (const level of DIFFICULTY_LEVELS) {
+    console.log(
+      `  - d${level} (${DIFFICULTY_NAMES[level].padEnd(10)}): ${String(summary.byDifficulty[level]).padStart(4)}`,
+    );
+  }
   console.log(
-    `\nRozkład wg trudności: d1=${summary.byDifficulty[1]}, d2=${summary.byDifficulty[2]}, d3=${summary.byDifficulty[3]}`,
+    `\nNajmniejsze pule (kind + difficulty, bez 1:distance i 1:speed) — priorytet dla nowych pytań:`,
   );
-  console.log(`\nNajmniejsze pule (kind + difficulty) — priorytet dla nowych pytań:`);
-  for (const pool of summary.priorityPools.slice(0, 6)) {
-    console.log(`  - ${pool.kind.padEnd(9)} d${pool.difficulty}: ${pool.count} pytań`);
+  for (const pool of summary.priorityPools.slice(0, 8)) {
+    console.log(
+      `  - ${pool.kind.padEnd(9)} d${pool.difficulty} (${DIFFICULTY_NAMES[pool.difficulty]}): ${pool.count} pytań`,
+    );
   }
   process.exit(0);
 }
@@ -154,6 +163,10 @@ if (command === 'search') {
   }
   if (kvFlags.category) {
     results = results.filter((q) => q.category === kvFlags.category);
+  }
+  if (kvFlags.difficulty) {
+    const diff = Number.parseInt(kvFlags.difficulty, 10);
+    results = results.filter((q) => q.difficulty === diff);
   }
 
   if (asJson) {
@@ -191,9 +204,11 @@ if (command === 'check') {
 
   try {
     for (let seed = 1; seed <= 25; seed += 1) {
-      const session = pickSessionQuestions(seed);
+      const session = pickSessionQuestions(seed, [], DEFAULT_DIFFICULTY_LEVEL);
       if (session.length !== 5) {
-        errors.push(`pickSessionQuestions(${seed}) returned ${session.length} questions instead of 5`);
+        errors.push(
+          `pickSessionQuestions(${seed}, [], ${DEFAULT_DIFFICULTY_LEVEL}) returned ${session.length} questions instead of 5`,
+        );
       }
     }
   } catch (err) {
@@ -228,5 +243,7 @@ if (command === 'check') {
   process.exit(0);
 }
 
-console.error(`Nieznana komenda "${command}". Użyj: status | search <fraza> | check [--strict-balance]`);
+console.error(
+  `Nieznana komenda "${command}". Użyj: status | search <fraza> | check [--strict-balance]`,
+);
 process.exit(1);

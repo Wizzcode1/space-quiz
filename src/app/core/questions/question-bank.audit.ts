@@ -1,8 +1,11 @@
 import { pickQuestions } from '../quiz/question-picker';
 import {
   CATEGORIES,
+  DEFAULT_DIFFICULTY_LEVEL,
+  DIFFICULTY_LEVELS,
   QUESTION_KINDS,
   type Category,
+  type DifficultyLevel,
   type Question,
   type QuestionKind,
 } from './question.model';
@@ -27,7 +30,7 @@ export interface QuestionBankAuditReport {
 }
 
 export interface PoolSummary {
-  readonly difficulty: 1 | 2 | 3;
+  readonly difficulty: DifficultyLevel;
   readonly kind: QuestionKind;
   readonly count: number;
 }
@@ -36,7 +39,7 @@ export interface QuestionBankSummary {
   readonly total: number;
   readonly byKind: Readonly<Record<QuestionKind, number>>;
   readonly byCategory: Readonly<Record<Category, number>>;
-  readonly byDifficulty: Readonly<Record<1 | 2 | 3, number>>;
+  readonly byDifficulty: Readonly<Record<DifficultyLevel, number>>;
   readonly pools: readonly PoolSummary[];
   readonly nextIds: Readonly<Record<QuestionKind, string>>;
   readonly priorityCategories: readonly { readonly category: Category; readonly count: number }[];
@@ -231,7 +234,7 @@ export function summarizeQuestionBank(questions: readonly Question[]): QuestionB
     exploration: 0,
     'earth-moon': 0,
   };
-  const byDifficulty: Record<1 | 2 | 3, number> = { 1: 0, 2: 0, 3: 0 };
+  const byDifficulty: Record<DifficultyLevel, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
   const maxNumberByKind: Record<QuestionKind, number> = {
     distance: 0,
     speed: 0,
@@ -258,7 +261,7 @@ export function summarizeQuestionBank(questions: readonly Question[]): QuestionB
   }
 
   const pools: PoolSummary[] = [];
-  for (const difficulty of [1, 2, 3] as const) {
+  for (const difficulty of DIFFICULTY_LEVELS) {
     for (const kind of QUESTION_KINDS) {
       pools.push({
         difficulty,
@@ -278,14 +281,18 @@ export function summarizeQuestionBank(questions: readonly Question[]): QuestionB
   const priorityCategories = CATEGORIES.map((category) => ({
     category,
     count: byCategory[category],
-  })).sort((left, right) => left.count - right.count || left.category.localeCompare(right.category));
-
-  const priorityPools = [...pools].sort(
-    (left, right) =>
-      left.count - right.count ||
-      left.difficulty - right.difficulty ||
-      left.kind.localeCompare(right.kind),
+  })).sort(
+    (left, right) => left.count - right.count || left.category.localeCompare(right.category),
   );
+
+  const priorityPools = pools
+    .filter((pool) => !isExcludedPriorityPool(pool.difficulty, pool.kind))
+    .sort(
+      (left, right) =>
+        left.count - right.count ||
+        left.difficulty - right.difficulty ||
+        left.kind.localeCompare(right.kind),
+    );
 
   return {
     total: questions.length,
@@ -297,6 +304,10 @@ export function summarizeQuestionBank(questions: readonly Question[]): QuestionB
     priorityCategories,
     priorityPools,
   };
+}
+
+function isExcludedPriorityPool(difficulty: DifficultyLevel, kind: QuestionKind): boolean {
+  return difficulty === 1 && (kind === 'distance' || kind === 'speed');
 }
 
 function formatNextId(kind: QuestionKind, nextNumber: number): string {
@@ -332,10 +343,7 @@ export function auditQuestionBank(
     }
 
     if (question.kind === 'distance') {
-      if (
-        question.targetKm <= question.scale.minKm ||
-        question.targetKm >= question.scale.maxKm
-      ) {
+      if (question.targetKm <= question.scale.minKm || question.targetKm >= question.scale.maxKm) {
         warnings.push(`${question.id}: targetKm lies directly on scale boundary`);
       }
     }
@@ -378,14 +386,34 @@ export function auditQuestionBank(
     }
   }
 
+  const summary = summarizeQuestionBank(questions);
+
   if (questions.length > 0) {
     try {
       for (let seed = 1; seed <= 25; seed += 1) {
-        pickQuestions(questions, seed);
+        pickQuestions(questions, { seed, difficulty: DEFAULT_DIFFICULTY_LEVEL });
       }
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
-      errors.push(`picker: question bank cannot build valid sessions (${detail})`);
+      errors.push(
+        `picker: question bank cannot build valid sessions for default difficulty ${DEFAULT_DIFFICULTY_LEVEL} (${detail})`,
+      );
+    }
+
+    for (const difficulty of DIFFICULTY_LEVELS) {
+      if (difficulty === DEFAULT_DIFFICULTY_LEVEL || summary.byDifficulty[difficulty] === 0) {
+        continue;
+      }
+      try {
+        for (let seed = 1; seed <= 25; seed += 1) {
+          pickQuestions(questions, { seed, difficulty });
+        }
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        warnings.push(
+          `picker: difficulty ${difficulty} cannot yet build valid sessions (${detail})`,
+        );
+      }
     }
   }
 
@@ -403,7 +431,6 @@ export function auditQuestionBank(
     }
   }
 
-  const summary = summarizeQuestionBank(questions);
   for (const category of CATEGORIES) {
     if (summary.byCategory[category] < MIN_CATEGORY_COUNT) {
       const msg = `category "${category}" has ${summary.byCategory[category]} questions (recommended >= ${MIN_CATEGORY_COUNT})`;
@@ -423,7 +450,7 @@ export function auditQuestionBank(
         );
       }
     }
-    for (const difficulty of [1, 2, 3] as const) {
+    for (const difficulty of DIFFICULTY_LEVELS) {
       if (summary.byDifficulty[difficulty] < MIN_DIFFICULTY_COUNT) {
         errors.push(
           `difficulty ${difficulty} has ${summary.byDifficulty[difficulty]} questions (expected >= ${MIN_DIFFICULTY_COUNT})`,
@@ -453,7 +480,12 @@ function describeValidationFailure(question: Question): string {
 
   if (question.kind === 'distance') {
     const { minKm, maxKm } = question.scale;
-    if (!(minKm > 0 && maxKm >= minKm && question.targetKm >= minKm && question.targetKm <= maxKm)) {
+    if (!(
+      minKm > 0 &&
+      maxKm >= minKm &&
+      question.targetKm >= minKm &&
+      question.targetKm <= maxKm
+    )) {
       return `targetKm (${question.targetKm}) is outside scale [${minKm}, ${maxKm}]`;
     }
   }
@@ -466,9 +498,12 @@ function describeValidationFailure(question: Question): string {
       return 'rotating-body preset requires subject.radiusKm > 0';
     }
     const { minKmS, maxKmS } = question.scale;
-    if (
-      !(minKmS > 0 && maxKmS >= minKmS && question.targetKmS >= minKmS && question.targetKmS <= maxKmS)
-    ) {
+    if (!(
+      minKmS > 0 &&
+      maxKmS >= minKmS &&
+      question.targetKmS >= minKmS &&
+      question.targetKmS <= maxKmS
+    )) {
       return `targetKmS (${question.targetKmS}) is outside scale [${minKmS}, ${maxKmS}]`;
     }
   }
