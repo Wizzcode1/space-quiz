@@ -30,6 +30,24 @@
     </ol>
   </section>
 
+  <fieldset class="difficulty" role="radiogroup" aria-labelledby="difficulty-title">
+    <legend id="difficulty-title">Poziom trudności</legend>
+    <div class="difficulty-options">
+      @for (option of difficultyOptions; track option.level) {
+        <label class="difficulty-option" [class.active]="option.level === selectedDifficulty()">
+          <input
+            type="radio"
+            name="difficulty"
+            [value]="option.level"
+            [checked]="option.level === selectedDifficulty()"
+            (change)="selectDifficulty(option.level)"
+          />
+          <span>{{ option.name }}</span>
+        </label>
+      }
+    </div>
+  </fieldset>
+
   <section class="actions">
     <p class="record">
       <span>Twój rekord</span>
@@ -40,8 +58,12 @@
       <span aria-hidden="true">→</span>
     </button>
     <label class="sound">
-      <input #sound type="checkbox" [checked]="feedback.soundEnabled()"
-        (change)="feedback.setSoundEnabled(sound.checked)" />
+      <input
+        #sound
+        type="checkbox"
+        [checked]="feedback.soundEnabled()"
+        (change)="feedback.setSoundEnabled(sound.checked)"
+      />
       Dźwięki odpowiedzi
     </label>
   </section>

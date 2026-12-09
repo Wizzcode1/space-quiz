@@ -1,11 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { D01 } from '../data/questions/distance.data';
-import type {
-  ChoiceQuestion,
-  Question,
-  SpeedQuestion,
-  WhatIfQuestion,
+import {
+  DEFAULT_DIFFICULTY_LEVEL,
+  type ChoiceQuestion,
+  type DifficultyLevel,
+  type Question,
+  type SpeedQuestion,
+  type WhatIfQuestion,
 } from '../questions/question.model';
 import { QuizSessionStore } from './quiz-session.store';
 
@@ -156,9 +158,13 @@ describe('QuizSessionStore', () => {
     expect(() => store.next()).toThrow();
   });
 
-  it('returns to the menu and clears all session state', () => {
+  it('returns to the menu and clears all session state while keeping selected difficulty', () => {
     const store = createStore();
+    expect(store.selectedDifficulty()).toBe(DEFAULT_DIFFICULTY_LEVEL);
+
+    store.setSelectedDifficulty(4);
     store.startSession(session);
+    expect(store.selectedDifficulty()).toBe(4);
     store.answer({ kind: 'distance', km: D01.targetKm });
 
     store.backToMenu();
@@ -170,5 +176,20 @@ describe('QuizSessionStore', () => {
     expect(store.totalScore()).toBe(0);
     expect(store.currentSpeedKmS()).toBe(0);
     expect(store.selectedSpeedUnit()).toBe('km_s');
+    expect(store.selectedDifficulty()).toBe(4);
+  });
+
+  it('preserves selected difficulty across replay sessions and rejects invalid levels', () => {
+    const store = createStore();
+    store.setSelectedDifficulty(3);
+    store.startSession([choiceQuestion]);
+    store.answer({ kind: 'choice', index: 1 });
+    store.finish();
+
+    store.startSession([whatIfQuestion]);
+    expect(store.selectedDifficulty()).toBe(3);
+
+    expect(() => store.setSelectedDifficulty(0 as DifficultyLevel)).toThrow(RangeError);
+    expect(() => store.setSelectedDifficulty(5 as DifficultyLevel)).toThrow(RangeError);
   });
 });

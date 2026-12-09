@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import { SCORE_STORAGE_KEY } from '../../core/storage/score-storage';
 import { SpaceCanvasComponent } from '../canvas/space-canvas.component';
 import { WelcomeScreenComponent } from './welcome-screen.component';
@@ -75,5 +76,34 @@ describe('WelcomeScreenComponent', () => {
     await fixture.whenStable();
 
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('142 pytań w bazie');
+  });
+
+  it('renders a difficulty radiogroup with only the 4 level names and updates store selection', async () => {
+    const store = TestBed.inject(QuizSessionStore);
+    const fixture = TestBed.createComponent(WelcomeScreenComponent);
+    await fixture.whenStable();
+
+    const element = fixture.nativeElement as HTMLElement;
+    const radiogroup = element.querySelector<HTMLElement>('[role="radiogroup"]')!;
+    expect(radiogroup).toBeTruthy();
+
+    const options = Array.from(radiogroup.querySelectorAll<HTMLLabelElement>('.difficulty-option'));
+    expect(options.map((option) => option.textContent?.trim())).toEqual([
+      'Kadet',
+      'Odkrywca',
+      'Ekspert',
+      'Astrofizyk',
+    ]);
+
+    const radios = options.map((option) => option.querySelector<HTMLInputElement>('input')!);
+    expect(radios.map((radio) => radio.checked)).toEqual([false, true, false, false]);
+    expect(options[1].classList.contains('active')).toBe(true);
+
+    radios[3].click();
+    await fixture.whenStable();
+
+    expect(store.selectedDifficulty()).toBe(4);
+    expect(radios.map((radio) => radio.checked)).toEqual([false, false, false, true]);
+    expect(options[3].classList.contains('active')).toBe(true);
   });
 });

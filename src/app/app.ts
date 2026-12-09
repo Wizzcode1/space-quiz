@@ -24,7 +24,11 @@ export class App {
   protected startGame(): void {
     const historyIds = new ScoreStorage().getRecentQuestionIds();
     const seed = (Date.now() ^ Math.floor(Math.random() * 0x1_0000_0000)) >>> 0;
-    const picked = this.questionBank.pickSession(seed, historyIds);
+    const picked = this.questionBank.pickSession(
+      seed,
+      historyIds,
+      this.session.selectedDifficulty(),
+    );
     if (picked instanceof Promise) {
       void picked.then((questions) => this.session.startSession(questions));
       return;

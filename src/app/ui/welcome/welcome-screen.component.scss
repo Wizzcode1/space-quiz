@@ -69,7 +69,8 @@ h1 span {
   line-height: 1.5;
 }
 
-.rules {
+.rules,
+.difficulty {
   padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 1rem;
@@ -78,11 +79,59 @@ h1 span {
   text-align: left;
 }
 
-h2 {
+.difficulty {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+h2,
+.difficulty legend {
   margin: 0 0 0.65rem;
+  padding: 0;
   font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.difficulty legend {
+  float: left;
+  width: 100%;
+}
+
+.difficulty-options {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.difficulty-option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.75rem;
+  background: #10162c;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.difficulty-option.active {
+  border-color: #ffb648;
+  background: #1d2b53;
+}
+
+.difficulty-option input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #ffb648;
 }
 
 ol {
@@ -200,12 +249,17 @@ button:active {
 @media (prefers-reduced-motion: no-preference) {
   .intro,
   .rules,
+  .difficulty,
   .actions {
     animation: arrive 500ms both;
   }
 
   .rules {
     animation-delay: 80ms;
+  }
+
+  .difficulty {
+    animation-delay: 120ms;
   }
 
   .actions {

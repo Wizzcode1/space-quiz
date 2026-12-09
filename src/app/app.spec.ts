@@ -46,10 +46,15 @@ describe('App', () => {
 
   it('runs a full 5-round session from welcome through summary and replay', async () => {
     const questions = [
-      DISTANCE_QUESTIONS[0], SPEED_QUESTIONS[0], CHOICE_QUESTIONS[0],
-      WHAT_IF_QUESTIONS[0], DISTANCE_QUESTIONS[1],
+      DISTANCE_QUESTIONS[0],
+      SPEED_QUESTIONS[0],
+      CHOICE_QUESTIONS[0],
+      WHAT_IF_QUESTIONS[0],
+      DISTANCE_QUESTIONS[1],
     ];
-    vi.spyOn(TestBed.inject(QuestionBankLoader), 'pickSession').mockReturnValue(questions);
+    const pickSessionSpy = vi
+      .spyOn(TestBed.inject(QuestionBankLoader), 'pickSession')
+      .mockReturnValue(questions);
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -57,13 +62,24 @@ describe('App', () => {
 
     expect(compiled.querySelector('app-welcome-screen')).toBeTruthy();
     expect(store.phase()).toBe('WELCOME');
+    expect(store.selectedDifficulty()).toBe(2);
     expect(document.activeElement).toBe(compiled.querySelector('#welcome-title'));
+    const difficultyRadios = compiled.querySelectorAll<HTMLInputElement>(
+      '.difficulty-option input[type="radio"]',
+    );
+    expect(difficultyRadios).toHaveLength(4);
+    expect(difficultyRadios[1].checked).toBe(true);
+    difficultyRadios[2].click();
+    await fixture.whenStable();
+    expect(store.selectedDifficulty()).toBe(3);
+
     const sound = compiled.querySelector<HTMLInputElement>('.sound input')!;
     expect(sound.checked).toBe(false);
     sound.click();
     expect(sound.checked).toBe(true);
     compiled.querySelector<HTMLButtonElement>('app-welcome-screen button')!.click();
     await fixture.whenStable();
+    expect(pickSessionSpy).toHaveBeenLastCalledWith(expect.any(Number), [], 3);
 
     expect(store.phase()).toBe('QUESTION');
     expect(store.questions()).toHaveLength(QUIZ_SESSION_LENGTH);
@@ -117,6 +133,11 @@ describe('App', () => {
 
     compiled.querySelector<HTMLButtonElement>('.replay')!.click();
     await fixture.whenStable();
+    expect(pickSessionSpy).toHaveBeenLastCalledWith(
+      expect.any(Number),
+      questions.map(({ id }) => id),
+      3,
+    );
     expect(store.phase()).toBe('QUESTION');
     expect(store.questions()).toHaveLength(QUIZ_SESSION_LENGTH);
     expect(store.currentIndex()).toBe(0);
@@ -125,7 +146,12 @@ describe('App', () => {
     compiled.querySelector<HTMLButtonElement>('.exit')!.click();
     await fixture.whenStable();
     expect(store.phase()).toBe('WELCOME');
+    expect(store.selectedDifficulty()).toBe(3);
     expect(document.activeElement).toBe(compiled.querySelector('#welcome-title'));
     expect(compiled.querySelector<HTMLInputElement>('.sound input')?.checked).toBe(true);
+    expect(
+      compiled.querySelectorAll<HTMLInputElement>('.difficulty-option input[type="radio"]')[2]
+        ?.checked,
+    ).toBe(true);
   });
 });

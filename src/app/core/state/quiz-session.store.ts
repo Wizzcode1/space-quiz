@@ -2,12 +2,15 @@ import { computed, Injectable, signal } from '@angular/core';
 import { type SpeedUnit } from '../math/speed-converter';
 import { type DistanceUnit } from '../math/unit-converter';
 import { scoreChoice, scoreGuess, scoreSpeed, type ScoringResult } from '../math/scoring';
-import type {
-  CorrectIndex,
-  DistanceQuestion,
-  Question,
-  QuestionKind,
-  SpeedQuestion,
+import {
+  DEFAULT_DIFFICULTY_LEVEL,
+  isDifficultyLevel,
+  type CorrectIndex,
+  type DifficultyLevel,
+  type DistanceQuestion,
+  type Question,
+  type QuestionKind,
+  type SpeedQuestion,
 } from '../questions/question.model';
 
 export type QuizSessionPhase = 'WELCOME' | 'QUESTION' | 'REVEAL' | 'SUMMARY';
@@ -38,6 +41,7 @@ export class QuizSessionStore {
   private readonly currentSpeedKmSSignal = signal(0);
   private readonly selectedUnitSignal = signal<DistanceUnit>('km');
   private readonly selectedSpeedUnitSignal = signal<SpeedUnit>('km_s');
+  private readonly selectedDifficultySignal = signal<DifficultyLevel>(DEFAULT_DIFFICULTY_LEVEL);
 
   readonly phase = this.phaseSignal.asReadonly();
   readonly questions = this.questionsSignal.asReadonly();
@@ -47,6 +51,7 @@ export class QuizSessionStore {
   readonly currentSpeedKmS = this.currentSpeedKmSSignal.asReadonly();
   readonly selectedUnit = this.selectedUnitSignal.asReadonly();
   readonly selectedSpeedUnit = this.selectedSpeedUnitSignal.asReadonly();
+  readonly selectedDifficulty = this.selectedDifficultySignal.asReadonly();
 
   readonly currentQuestion = computed<Question | null>(
     () => this.questionsSignal()[this.currentIndexSignal()] ?? null,
@@ -102,6 +107,13 @@ export class QuizSessionStore {
 
   setSelectedSpeedUnit(unit: SpeedUnit): void {
     this.selectedSpeedUnitSignal.set(unit);
+  }
+
+  setSelectedDifficulty(difficulty: DifficultyLevel): void {
+    if (!isDifficultyLevel(difficulty)) {
+      throw new RangeError(`Unsupported difficulty level: ${String(difficulty)}`);
+    }
+    this.selectedDifficultySignal.set(difficulty);
   }
 
   answer(answer: QuizAnswer): QuizResult {
