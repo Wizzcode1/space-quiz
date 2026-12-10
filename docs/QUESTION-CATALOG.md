@@ -18,7 +18,7 @@
 
 ## Skala trudności (`DifficultyLevel`: `1–4`)
 
-Czterostopniowa skala trudności służy autorom pytań do dopasowania słownictwa, złożoności zjawisk i trybów interakcji (w interfejsie gry prezentowane są **wyłącznie nazwy poziomów**, bez opisów grup docelowych):
+Czterostopniowa skala trudności służy autorom pytań do dopasowania słownictwa, złożoności zjawisk i trybów interakcji (w interfejsie gry prezentowane są nazwa poziomu, awatar, etykieta trudności i krótki opis zasad sesji, **bez** opisów grup docelowych):
 
 - **`1` — `Kadet`** *(łatwe — dla dzieci)*:
   - **Dozwolone tryby**: wyłącznie `choice` i `what-if`. Pytania `distance` oraz `speed` z `difficulty: 1` są **zabronione** w `validateQuestion()` i `auditQuestionBank()` (w sesji limit `speed` + `distance` wynosi `0`, dzięki czemu żadne pytanie nie jest martwe).

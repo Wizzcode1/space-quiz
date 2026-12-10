@@ -1,0 +1,154 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  background: rgba(8, 12, 28, 0.7);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.options {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.difficulty-option {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.1rem;
+  min-height: 44px;
+  padding: 0.6rem 0.5rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.75rem;
+  background: #10162c;
+  text-align: center;
+  cursor: pointer;
+}
+
+.difficulty-option.active {
+  border-color: #ffb648;
+  background: #1d2b53;
+}
+
+.difficulty-option.active::after {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: #ffb648;
+  color: #161005;
+  content: '✓';
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.difficulty-option:has(input:focus-visible) {
+  outline: 3px solid #ffdc84;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #10162c;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.25rem;
+  border-radius: 0.9rem;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.name {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.level {
+  color: #c8d5f5;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.meter {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+
+.meter i {
+  width: 1.1rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.meter i.on {
+  background: #79a6ff;
+}
+
+.active .meter i.on {
+  background: #ffb648;
+}
+
+.description {
+  clear: both;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 3.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid #ffb648;
+  border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
+  background: rgba(121, 166, 255, 0.1);
+  color: #e6edff;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+@media (min-width: 34rem) {
+  .options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

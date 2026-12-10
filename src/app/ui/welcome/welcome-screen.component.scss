@@ -31,12 +31,12 @@
   width: min(100%, 36rem);
   height: 100%;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 2rem) calc(env(safe-area-inset-right) + 1.25rem)
+  padding: calc(env(safe-area-inset-top) + 1.25rem) calc(env(safe-area-inset-right) + 1.25rem)
     calc(env(safe-area-inset-bottom) + 1.25rem) calc(env(safe-area-inset-left) + 1.25rem);
   display: flex;
   flex-direction: column;
   justify-content: safe flex-end;
-  gap: 1.25rem;
+  gap: 0.875rem;
   overflow-y: auto;
   text-align: center;
 }
@@ -44,10 +44,11 @@
 .eyebrow {
   margin: 0 0 0.45rem;
   color: #79a6ff;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 h1 {
@@ -64,120 +65,53 @@ h1 span {
 
 .lead {
   max-width: 28rem;
-  margin: 1rem auto 0;
+  margin: 0.6rem auto 0;
   color: #f3f6ff;
   line-height: 1.5;
 }
 
-.rules,
-.difficulty {
-  padding: 1rem;
+.rules li {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 1rem;
   background: rgba(8, 12, 28, 0.7);
   backdrop-filter: blur(12px);
-  text-align: left;
 }
 
-.difficulty {
-  min-inline-size: 0;
-  margin: 0;
-}
-
-h2,
-.difficulty legend {
-  margin: 0 0 0.65rem;
-  padding: 0;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.difficulty legend {
-  float: left;
-  width: 100%;
-}
-
-.difficulty-options {
-  clear: both;
+ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
-}
-
-.difficulty-option {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 44px;
-  padding: 0 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 0.75rem;
-  background: #10162c;
-  font-size: 0.92rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.difficulty-option.active {
-  border-color: #ffb648;
-  background: #1d2b53;
-}
-
-.difficulty-option input {
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  margin: 0;
-  accent-color: #ffb648;
-}
-
-ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 li {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.65rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.rule-number {
-  color: #79a6ff;
-  font-size: 0.7rem;
-  font-weight: 800;
-}
-
-li p {
-  margin: 0;
-}
-
-li strong,
-li small {
-  display: block;
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  text-wrap: balance;
 }
 
 li strong {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.2;
 }
 
 li small {
-  margin-top: 0.15rem;
   color: #c8d5f5;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
+  line-height: 1.3;
 }
 
 .actions {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem 1rem;
 }
 
 .record {
@@ -249,7 +183,7 @@ button:active {
 @media (prefers-reduced-motion: no-preference) {
   .intro,
   .rules,
-  .difficulty,
+  app-difficulty-selector,
   .actions {
     animation: arrive 500ms both;
   }
@@ -258,7 +192,7 @@ button:active {
     animation-delay: 80ms;
   }
 
-  .difficulty {
+  app-difficulty-selector {
     animation-delay: 120ms;
   }
 

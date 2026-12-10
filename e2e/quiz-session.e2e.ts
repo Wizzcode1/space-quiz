@@ -31,12 +31,24 @@ test('selects difficulty, completes a seeded mobile quiz, and keeps difficulty a
   const difficultyGroup = page.getByRole('radiogroup', { name: 'Poziom trudności' });
   const difficultyRadios = difficultyGroup.getByRole('radio');
   await expect(difficultyRadios).toHaveCount(4);
-  await expect(difficultyGroup.locator('.difficulty-option')).toHaveText([
+  await expect(difficultyGroup.locator('.difficulty-option .name')).toHaveText([
     'Kadet',
     'Odkrywca',
     'Ekspert',
     'Astrofizyk',
   ]);
+  await expect(difficultyGroup.locator('.difficulty-option .level')).toHaveText([
+    'Łatwy',
+    'Średni',
+    'Trudny',
+    'Ekstremalny',
+  ]);
+  for (const avatar of await difficultyGroup.locator('.difficulty-option img').all()) {
+    await expect(avatar).toBeVisible();
+    expect(await avatar.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(
+      0,
+    );
+  }
   for (const option of await difficultyGroup.locator('.difficulty-option').all()) {
     const box = await option.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);

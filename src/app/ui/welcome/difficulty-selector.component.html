@@ -1,0 +1,34 @@
+<fieldset role="radiogroup" aria-labelledby="difficulty-title">
+  <legend id="difficulty-title">Poziom trudności</legend>
+  <div class="options">
+    @for (option of options; track option.level) {
+      <label class="difficulty-option" [class.active]="option.level === selected()">
+        <input
+          type="radio"
+          name="difficulty"
+          [value]="option.level"
+          [checked]="option.level === selected()"
+          [attr.aria-labelledby]="'difficulty-name-' + option.level"
+          [attr.aria-describedby]="'difficulty-level-' + option.level"
+          (change)="selectedChange.emit(option.level)"
+        />
+        <img
+          class="avatar"
+          [src]="option.avatar"
+          alt=""
+          width="192"
+          height="192"
+          decoding="async"
+        />
+        <span class="name" [id]="'difficulty-name-' + option.level">{{ option.name }}</span>
+        <span class="level" [id]="'difficulty-level-' + option.level">{{ option.label }}</span>
+        <span class="meter" aria-hidden="true">
+          @for (pip of meter; track pip) {
+            <i [class.on]="pip <= option.level"></i>
+          }
+        </span>
+      </label>
+    }
+  </div>
+  <p class="description" aria-live="polite">{{ description() }}</p>
+</fieldset>

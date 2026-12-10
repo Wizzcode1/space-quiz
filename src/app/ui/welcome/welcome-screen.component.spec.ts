@@ -78,7 +78,7 @@ describe('WelcomeScreenComponent', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('142 pytań w bazie');
   });
 
-  it('renders a difficulty radiogroup with only the 4 level names and updates store selection', async () => {
+  it('renders a difficulty radiogroup with avatar, difficulty label and meter per level', async () => {
     const store = TestBed.inject(QuizSessionStore);
     const fixture = TestBed.createComponent(WelcomeScreenComponent);
     await fixture.whenStable();
@@ -88,11 +88,28 @@ describe('WelcomeScreenComponent', () => {
     expect(radiogroup).toBeTruthy();
 
     const options = Array.from(radiogroup.querySelectorAll<HTMLLabelElement>('.difficulty-option'));
-    expect(options.map((option) => option.textContent?.trim())).toEqual([
+    const text = (option: HTMLElement, selector: string) =>
+      option.querySelector(selector)?.textContent?.trim();
+    expect(options.map((option) => text(option, '.name'))).toEqual([
       'Kadet',
       'Odkrywca',
       'Ekspert',
       'Astrofizyk',
+    ]);
+    expect(options.map((option) => text(option, '.level'))).toEqual([
+      'Łatwy',
+      'Średni',
+      'Trudny',
+      'Ekstremalny',
+    ]);
+    expect(options.map((option) => option.querySelector('img')?.getAttribute('src'))).toEqual([
+      'images/avatars/kadet.png',
+      'images/avatars/odkrywca.png',
+      'images/avatars/ekspert.png',
+      'images/avatars/astrofizyk.png',
+    ]);
+    expect(options.map((option) => option.querySelectorAll('.meter i.on').length)).toEqual([
+      1, 2, 3, 4,
     ]);
 
     const radios = options.map((option) => option.querySelector<HTMLInputElement>('input')!);
@@ -105,5 +122,41 @@ describe('WelcomeScreenComponent', () => {
     expect(store.selectedDifficulty()).toBe(4);
     expect(radios.map((radio) => radio.checked)).toEqual([false, false, false, true]);
     expect(options[3].classList.contains('active')).toBe(true);
+  });
+
+  it('exposes the level name and difficulty label as accessible name and description', async () => {
+    const fixture = TestBed.createComponent(WelcomeScreenComponent);
+    await fixture.whenStable();
+
+    const radio = (fixture.nativeElement as HTMLElement).querySelector<HTMLInputElement>(
+      '.difficulty-option input',
+    )!;
+    const labelledBy = radio.getAttribute('aria-labelledby')!;
+    const describedBy = radio.getAttribute('aria-describedby')!;
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.querySelector(`#${labelledBy}`)?.textContent?.trim()).toBe('Kadet');
+    expect(root.querySelector(`#${describedBy}`)?.textContent?.trim()).toBe('Łatwy');
+  });
+
+  it('describes the selected difficulty in a live region', async () => {
+    const fixture = TestBed.createComponent(WelcomeScreenComponent);
+    await fixture.whenStable();
+
+    const element = fixture.nativeElement as HTMLElement;
+    const description = element.querySelector<HTMLElement>('.description')!;
+    const radios = Array.from(
+      element.querySelectorAll<HTMLInputElement>('.difficulty-option input'),
+    );
+    expect(description.getAttribute('aria-live')).toBe('polite');
+    expect(description.textContent).toContain('najwyżej jedno zadanie');
+
+    radios[0].click();
+    await fixture.whenStable();
+    expect(description.textContent).toContain('Wyłącznie pytania wyboru i scenariusze');
+
+    radios[3].click();
+    await fixture.whenStable();
+    expect(description.textContent).toContain('Relatywistyka');
   });
 });
