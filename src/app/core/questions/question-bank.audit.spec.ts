@@ -205,7 +205,9 @@ describe('question-bank.audit', () => {
     ).toBe(true);
 
     const shrunkKadet = ALL_QUESTIONS.filter(
-      (q) => !(q.difficulty === 1 && q.kind === 'choice' && Number(q.id.slice(1)) >= 48),
+      (q) =>
+        !(q.difficulty === 1 && q.kind === 'choice' && Number(q.id.slice(1)) >= 48) &&
+        !(q.difficulty === 1 && q.kind === 'what-if' && Number(q.id.slice(1)) >= 47),
     );
     const brokenHierarchyReport = auditQuestionBank(shrunkKadet);
     expect(brokenHierarchyReport.valid).toBe(false);

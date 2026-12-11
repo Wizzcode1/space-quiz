@@ -93,6 +93,9 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | D21 | Słońce – Saturn (średnio) | 🪐 | 2 |
 | D22 | Ziemia – GW150914 (pierwsza wykryta fala grawitacyjna) | 🕳️ | 4 |
 | D23 | Ziemia – Gromada w Warkoczu Bereniki (Coma / Abell 1656) | 🌌 | 4 |
+| D24 | Wysokość orbity satelitów GPS (~20 200 km) | 🚀 | 2 |
+| D25 | Wysokość linii Kármána — umowna granica kosmosu (100 km) | 🌍 | 2 |
+| D26 | Parker Solar Probe – powierzchnia Słońca w rekordowym zbliżeniu (24.12.2024, ~6,1 mln km) | 🚀 | 2 |
 
 ### `speed`
 | ID | Temat | Preset | Kat. | Poz. |
@@ -115,6 +118,9 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | S16 | Merkury wokół Słońca (najszybsza planeta) | `orbiting-body` | 🪐 | 2 |
 | S17 | Gwiazda S2 w perycentrum wokół Sagittariusa A* | `orbiting-body` | 🕳️ | 4 |
 | S18 | Prędkość ucieczki z poziomu fotosfery Słońca | `linear-flyby` | ⭐ | 4 |
+| S19 | Satelita geostacjonarny na orbicie (~3,07 km/s) | `orbiting-body` | 🚀 | 2 |
+| S20 | Obrót Księżyca na równiku (~16,7 km/h — tempo rowerzysty) | `rotating-body` | 🌍 | 2 |
+| S21 | Obrót Słońca na równiku (~2 km/s, rotacja różnicowa) | `rotating-body` | ⭐ | 2 |
 
 ### `choice` A/B/C/D
 | ID | Pytanie | Kat. | Poz. |
@@ -198,6 +204,33 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | C77 | Dlaczego powstanie jądra żelaznego kończy syntezę w masywnej gwieździe i wywołuje kolaps? | ⭐ | 4 |
 | C78 | W jakiej postaci ucieka ~99% energii kolapsu jądra do gwiazdy neutronowej (neutrina)? | ⭐ | 4 |
 | C79 | Ile czasu po Wielkim Wybuchu nastąpiła epoka rekombinacji i uwolnienie CMB (~380 tys. lat)? | 🌌 | 4 |
+| C80 | Jaki kształt ma wielka jasna lodowa kraina na Plutonie (serce)? | 🪐 | 1 |
+| C81 | Jaki kolor ma niebo wokół zachodzącego Słońca na Marsie (niebieskawy)? | 🪐 | 1 |
+| C82 | Na której planecie wieją najsilniejsze wiatry, ponad 2000 km/h (Neptun)? | 🪐 | 1 |
+| C83 | Co kryje się w wiecznie zacienionych kraterach przy biegunach Merkurego (lód wodny)? | 🪐 | 1 |
+| C84 | Jaką część masy Układu Słonecznego stanowi Słońce (~99,8%)? | ⭐ | 1 |
+| C85 | Dokąd sięgałaby Betelgeza postawiona w miejscu Słońca (poza orbitę Jowisza)? | ⭐ | 1 |
+| C86 | Kiedy wyruszyło światło Galaktyki Andromedy widziane gołym okiem (~2,5 mln lat temu)? | 🌌 | 1 |
+| C87 | Jak duży skrawek nieba obejmuje pierwsze głębokie pole Webba (ziarnko piasku na wyciągnięcie ręki)? | 🌌 | 1 |
+| C88 | Dlaczego Droga Mleczna wygląda na niebie jak pas światła (widok dysku od środka)? | 🌌 | 1 |
+| C89 | Jak duża byłaby czarna dziura o masie Ziemi (szklana kulka, promień ~9 mm)? | 🕳️ | 1 |
+| C90 | Czy Sagittarius A* może wciągnąć Ziemię (nie — ~27 000 lat świetlnych)? | 🕳️ | 1 |
+| C91 | Co dzieje się ze wzrostem astronautów w nieważkości (rosną o ~3%)? | 🚀 | 1 |
+| C92 | Skąd załoga ISS bierze wodę do picia (recykling oddechu, potu i moczu — 98%)? | 🚀 | 1 |
+| C93 | Co nagrano na złotej płycie sond Voyager (dźwięki Ziemi, muzyka, powitania w 55 językach)? | 🚀 | 1 |
+| C94 | Czy na „ciemnej stronie” Księżyca panuje wieczna ciemność (nie — ma dzień podczas nowiu)? | 🌍 | 1 |
+| C95 | Jak zmienia się temperatura przy równiku Księżyca (od ~120°C do ~-130°C)? | 🌍 | 1 |
+| C96 | Ile wynosi łączna masa wszystkich planetoid (mniej niż masa Księżyca)? | 🪐 | 2 |
+| C97 | Która planeta ma najwięcej potwierdzonych księżyców (Saturn — 293, stan VIII 2026)? | 🪐 | 2 |
+| C98 | W którym miesiącu Ziemia jest najbliżej Słońca (styczeń — peryhelium)? | 🌍 | 2 |
+| C99 | Który szczyt jest najdalej od środka Ziemi (Chimborazo)? | 🌍 | 2 |
+| C100 | Jak chodzą zegary atomowe na satelitach GPS (spieszą się ~38 µs/dobę — poprawka relatywistyczna)? | 🚀 | 2 |
+| C101 | Jaki kamień milowy osiągnął Voyager 1 18.11.2026 (jeden dzień świetlny od Ziemi)? | 🚀 | 2 |
+| C102 | Co wywołało „Wielkie Przygaśnięcie” Betelgezy 2019–2020 (obłok pyłu z wyrzuconej materii)? | ⭐ | 2 |
+| C103 | Jakiemu dźwiękowi odpowiadają fale wokół czarnej dziury w Perseuszu (b, 57 oktaw poniżej C)? | 🕳️ | 2 |
+| C104 | Jak duża jest na niebie Galaktyka Andromedy (~6 średnic tarczy Księżyca)? | 🌌 | 2 |
+| C105 | Jak długo trwały kosmiczne „wieki ciemne” przed pierwszymi gwiazdami (~200 mln lat)? | 🌌 | 2 |
+| C106 | Jak daleko jest najbliższa znana czarna dziura Gaia BH1 (~1 600 lat świetlnych)? | 🕳️ | 2 |
 
 ### `what-if` „Co się stanie?”
 | ID | Sytuacja (cz. 1 animacji) | Poprawny wynik (cz. 2) | Preset | Kat. | Poz. |
@@ -248,3 +281,25 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | W44 | Namagnesowana plazma wnika do ergosfery wirującej czarnej dziury Kerra | Proces Blandforda–Znajeka wystrzeliwuje relatywistyczne dżety kosztem energii obrotu | `particle-burst` (wariant `pulsar`) | 🕳️ | 4 |
 | W45 | Dziś z galaktyki zza kosmologicznego horyzontu zdarzeń zostaje wysłany błysk światła | Przyspieszająca ekspansja sprawia, że foton nie dotrze do Drogi Mlecznej nigdy | `expansion` | 🌌 | 4 |
 | W46 | Sonda na wydłużonej orbicie odpala silnik o stałym Δv (efekt Obertha) | Maksymalny przyrost energii mechanicznej uzyskuje w perycentrum | `flyby` (wariant `gravity-assist`) | 🚀 | 4 |
+| W47 | Kometa Halleya po przelocie w 1986 roku odlatuje za orbitę Neptuna | Wraca średnio co 76 lat — następny raz w 2061 roku | `flyby` (wariant `comet`) | 🪐 | 1 |
+| W48 | Na Apollo 13 wybucha zbiornik tlenu w drodze na Księżyc | Statek oblatuje Księżyc po trajektorii swobodnego powrotu i wraca na Ziemię | `flyby` (wariant `gravity-assist`, `primary: 'mercury'` jako szary Księżyc) | 🚀 | 1 |
+| W49 | Żelazny meteoryt ~30 m uderza w pustynię Arizony ~50 000 lat temu | Powstaje Meteor Crater o średnicy ~1,2 km i głębokości 180 m | `impact` (`target: 'earth'`) | 🌍 | 1 |
+| W50 | Dwie czarne dziury (29 i 36 M☉) łączą się 1,3 mld lat temu | Fale grawitacyjne docierają do Ziemi i rejestruje je LIGO (14.09.2015) | `binary-merger` (wariant `bh-bh`) | 🕳️ | 1 |
+| W51 | Masywna gwiazda w Byku wybucha, a jej światło dociera do Ziemi w 1054 roku | „Gwiazda gość” widoczna w dzień przez prawie miesiąc — dziś Mgławica Kraba | `stellar-collapse` (wariant `core-collapse`) | ⭐ | 1 |
+| W52 | Młoda Droga Mleczna i duża galaktyka Gaia-Enceladus przenikają się ~10 mld lat temu | Łączą się w jedną galaktykę; gwiazdy przybysza krążą dziś w Drodze Mlecznej | `galaxy-merger` | 🌌 | 1 |
+| W53 | NASA rozbija człon rakiety w zacienionym kraterze Księżyca (LCROSS) | Chmura odłamków ujawnia lód wodny ukryty od miliardów lat | `impact` (`target: 'moon'`, `projectile: 'probe'`) | 🚀 | 1 |
+| W54 | Astronomowie fotografują gwiazdy przy zaćmionym Słońcu (1919) | Światło gwiazd zakrzywia się przy Słońcu — potwierdzenie teorii Einsteina | `lensing` | ⭐ | 1 |
+| W55 | Astronauta upuszcza młotek na Księżycu | Spada wolniej niż na Ziemi, bo grawitacja jest ~6 razy słabsza | `drop-test` | 🌍 | 1 |
+| W56 | Kosmiczny kamień uderza w Marsa 85–290 km od lądownika InSight | Sejsmometr rejestruje drgania i dźwięk „blup”, a orbiter odnajduje nowy krater | `impact` (`target: 'asteroid'` jako rdzawy glob Marsa) | 🪐 | 1 |
+| W57 | Czarna dziura M87* otoczona gorącym gazem zostaje sfotografowana (2019) | Świecący pierścień z ciemnym cieniem — grawitacja zagina i połyka światło | `lensing` (`lens: 'black-hole'`) | 🕳️ | 1 |
+| W58 | Światło dalekich galaktyk podróżuje przez rozszerzającą się przestrzeń | Fale rozciągają się — przesunięcie ku czerwieni (aż do podczerwieni) | `expansion` | 🌌 | 1 |
+| W59 | Słońce, Ziemia i Księżyc ustawiają się w linii (nów i pełnia) | Pływy syzygijne — wyższe przypływy i niższe odpływy niż zwykle | `orbit-change` (wariant `tidal-shift`) | 🌍 | 1 |
+| W60 | Planeta wymyka się grawitacji swojej gwiazdy | Leci dalej po stycznej i staje się samotną planetą-włóczęgą | `orbit-change` (wariant `central-disappearance`) | ⭐ | 1 |
+| W61 | Słońce osiąga maksimum 11-letniego cyklu aktywności | Bieguny magnetyczne Słońca zamieniają się miejscami; więcej rozbłysków, CME, zórz i burz geomagnetycznych | `particle-burst` (wariant `cme-aurora`) | ⭐ | 2 |
+| W62 | Planetoida wielkości domu wpada w atmosferę nad Czelabińskiem (2013) | Eksplozja w powietrzu (~440 kt TNT), fala uderzeniowa wybija szyby na ~500 km² | `impact` | 🌍 | 2 |
+| W63 | Sondzie Cassini kończy się paliwo po 22 przelotach między Saturnem a pierścieniami | Celowe zanurzenie w atmosferze Saturna, by nie zanieczyścić Enceladusa i Tytana | `flyby` (wariant `ring-crossing`) | 🪐 | 2 |
+| W64 | Ziemia przecina pyłowy szlak pozostawiony przez kometę | Rój meteorów (np. Perseidy z komety Swift-Tuttle) | `flyby` (wariant `comet`) | 🪐 | 2 |
+| W65 | Światło supernowej Refsdal biegnie obok masywnej galaktyki w gromadzie MACS J1149 | Krzyż Einsteina z 4 obrazów i trafnie przewidziana „powtórka” wybuchu w 2015 roku | `lensing` | 🌌 | 2 |
+| W66 | Pocisk Deep Impact (372 kg) uderza w kometę Tempel 1 z prędkością 37 000 km/h | Krater ~150 m i obłok pyłu; jądro komety w ~75% jest pustą przestrzenią | `impact` | 🚀 | 2 |
+| W67 | LIGO i Virgo rejestrują zderzenie dwóch gwiazd neutronowych (GW170817) | Rozbłysk gamma 1,7 s później i kula ognia w NGC 4993 — pierwsze zderzenie „usłyszane” i zobaczone | `binary-merger` (wariant `ns-ns`) | ⭐ | 2 |
+| W68 | Nieskończony, wieczny i statyczny Wszechświat — dlaczego noc jest ciemna? | Paradoks Olbersa: skończony wiek Wszechświata i ekspansja osłabiająca światło | `expansion` | 🌌 | 2 |
