@@ -38,25 +38,52 @@ describe('WelcomeScreenComponent', () => {
     expect(canvas.idle()).toBe(true);
     expect(element.textContent).toContain('5 pytań');
     expect(element.textContent).toContain('4 typy zadań');
-    expect(element.textContent).toContain('5000 pkt');
+    expect(element.textContent).toContain('do 10000 pkt');
+    expect(element.textContent).toContain('Mnożnik ×2 za poziom');
   });
 
-  it('reads and displays the stored best score', async () => {
+  it('reads and displays the stored best score of the selected difficulty', async () => {
     localStorage.setItem(
       SCORE_STORAGE_KEY,
       JSON.stringify({
-        version: 1,
-        bestScore: 4200,
-        sessions: [{ score: 4200, questionIds: ['q1'] }],
+        version: 2,
+        bestScores: { 1: 3100, 2: 4200, 3: 0, 4: 0 },
+        sessions: [{ score: 4200, difficulty: 2, questionIds: ['q1'] }],
       }),
     );
 
     const fixture = TestBed.createComponent(WelcomeScreenComponent);
     await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
 
-    expect((fixture.nativeElement as HTMLElement).querySelector('output')?.textContent).toContain(
-      '4200 pkt',
+    expect(element.querySelector('.record')?.textContent).toContain('Odkrywca');
+    expect(element.querySelector('output')?.textContent).toContain('4200 pkt');
+
+    element.querySelectorAll<HTMLInputElement>('.difficulty-option input')[0].click();
+    await fixture.whenStable();
+    expect(element.querySelector('.record')?.textContent).toContain('Kadet');
+    expect(element.querySelector('output')?.textContent).toContain('3100 pkt');
+    expect(element.textContent).toContain('do 5000 pkt');
+
+    element.querySelectorAll<HTMLInputElement>('.difficulty-option input')[3].click();
+    await fixture.whenStable();
+    expect(element.querySelector('output')?.textContent).toContain('0 pkt');
+    expect(element.textContent).toContain('do 20000 pkt');
+  });
+
+  it('shows score multiplier badges for harder levels', async () => {
+    const fixture = TestBed.createComponent(WelcomeScreenComponent);
+    await fixture.whenStable();
+
+    const options = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('.difficulty-option'),
     );
+    expect(options.map((option) => option.querySelector('.bonus')?.textContent?.trim())).toEqual([
+      undefined,
+      '×2',
+      '×3',
+      '×4',
+    ]);
   });
 
   it('emits when Start is pressed', async () => {

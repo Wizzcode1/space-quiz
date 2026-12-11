@@ -50,7 +50,7 @@ export class QuizShellComponent {
       return '';
     }
 
-    const score = `Wynik odpowiedzi: ${result.score} na 1000 punktów.`;
+    const score = `Wynik odpowiedzi: ${result.points} na ${this.store.maxRoundPoints()} punktów.`;
     const answer = result.answer;
     if (
       (question.kind === 'choice' || question.kind === 'what-if') &&

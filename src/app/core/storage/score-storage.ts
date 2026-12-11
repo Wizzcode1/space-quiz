@@ -1,9 +1,20 @@
+import {
+  DIFFICULTY_LEVELS,
+  isDifficultyLevel,
+  type DifficultyLevel,
+} from '../questions/question.model';
+
 export const SCORE_STORAGE_KEY = 'cosmic-scale:v1';
+export const SCORE_STORAGE_VERSION = 2;
 export const SCORE_HISTORY_LIMIT = 10;
 export const QUESTION_HISTORY_SESSION_LIMIT = 3;
 
+export type BestScores = Readonly<Record<DifficultyLevel, number>>;
+
 export interface ScoreRecord {
   readonly score: number;
+  /** `null` for legacy (v1) sessions recorded before per-difficulty records existed. */
+  readonly difficulty: DifficultyLevel | null;
   readonly questionIds: readonly string[];
 }
 
@@ -13,14 +24,21 @@ export interface ScoreStorageAdapter {
 }
 
 interface StoredScores {
-  readonly version: 1;
-  readonly bestScore: number;
+  readonly version: typeof SCORE_STORAGE_VERSION;
+  readonly bestScores: BestScores;
   readonly sessions: readonly ScoreRecord[];
 }
 
+interface LegacyScoreRecord {
+  readonly score: number;
+  readonly questionIds: readonly string[];
+}
+
+const EMPTY_BEST_SCORES: BestScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
 const EMPTY_STORAGE: StoredScores = {
-  version: 1,
-  bestScore: 0,
+  version: SCORE_STORAGE_VERSION,
+  bestScores: EMPTY_BEST_SCORES,
   sessions: [],
 };
 
@@ -33,8 +51,8 @@ export class ScoreStorage {
     this.data = this.load();
   }
 
-  get bestScore(): number {
-    return this.data.bestScore;
+  get bestScores(): BestScores {
+    return this.data.bestScores;
   }
 
   get scores(): readonly number[] {
@@ -47,8 +65,9 @@ export class ScoreStorage {
       .flatMap((session) => [...session.questionIds]);
   }
 
-  getBestScore(): number {
-    return this.bestScore;
+  getBestScore(difficulty: DifficultyLevel): number {
+    assertDifficulty(difficulty);
+    return this.data.bestScores[difficulty];
   }
 
   getScores(): readonly number[] {
@@ -59,37 +78,59 @@ export class ScoreStorage {
     return this.historyIds;
   }
 
-  getRecentQuestionIds(sessionLimit: number = SCORE_HISTORY_LIMIT): readonly string[] {
+  /**
+   * Question IDs from the most recent sessions. When `difficulty` is given, only sessions
+   * played on that level (plus legacy sessions without a level) count towards the limit.
+   */
+  getRecentQuestionIds(
+    sessionLimit: number = SCORE_HISTORY_LIMIT,
+    difficulty?: DifficultyLevel,
+  ): readonly string[] {
     if (!Number.isInteger(sessionLimit) || sessionLimit < 0) {
       throw new RangeError('sessionLimit must be a non-negative integer');
     }
-    return this.data.sessions.slice(0, sessionLimit).flatMap((session) => [...session.questionIds]);
+    if (difficulty !== undefined) {
+      assertDifficulty(difficulty);
+    }
+
+    return this.data.sessions
+      .filter(
+        (session) =>
+          difficulty === undefined ||
+          session.difficulty === null ||
+          session.difficulty === difficulty,
+      )
+      .slice(0, sessionLimit)
+      .flatMap((session) => [...session.questionIds]);
   }
 
-  save(score: number, questionIds: readonly string[]): boolean {
+  save(score: number, questionIds: readonly string[], difficulty: DifficultyLevel): boolean {
     if (!Number.isFinite(score) || score < 0) {
       throw new RangeError('score must be finite and greater than or equal to zero');
     }
     if (questionIds.length === 0 || questionIds.some((id) => id.trim().length === 0)) {
       throw new TypeError('questionIds must contain at least one non-empty string');
     }
+    assertDifficulty(difficulty);
 
-    const isNewBest = score > this.data.bestScore;
+    const previousBest = this.data.bestScores[difficulty];
+    const isNewBest = score > previousBest;
     const session: ScoreRecord = {
       score,
+      difficulty,
       questionIds: [...questionIds],
     };
     this.data = {
-      version: 1,
-      bestScore: Math.max(this.data.bestScore, score),
+      version: SCORE_STORAGE_VERSION,
+      bestScores: { ...this.data.bestScores, [difficulty]: Math.max(previousBest, score) },
       sessions: [session, ...this.data.sessions].slice(0, SCORE_HISTORY_LIMIT),
     };
     this.persist();
     return isNewBest;
   }
 
-  saveScore(score: number, questionIds: readonly string[]): boolean {
-    return this.save(score, questionIds);
+  saveScore(score: number, questionIds: readonly string[], difficulty: DifficultyLevel): boolean {
+    return this.save(score, questionIds, difficulty);
   }
 
   private load(): StoredScores {
@@ -121,6 +162,12 @@ export class ScoreStorage {
   }
 }
 
+function assertDifficulty(difficulty: DifficultyLevel): void {
+  if (!isDifficultyLevel(difficulty)) {
+    throw new RangeError(`Unsupported difficulty level: ${String(difficulty)}`);
+  }
+}
+
 function resolveLocalStorage(): Storage | null {
   try {
     return typeof localStorage === 'undefined' ? null : localStorage;
@@ -131,30 +178,47 @@ function resolveLocalStorage(): Storage | null {
 
 function parseStoredScores(raw: string): StoredScores {
   const value: unknown = JSON.parse(raw);
-  if (!isRecord(value) || value['version'] !== 1 || !Array.isArray(value['sessions'])) {
+  if (!isRecord(value) || !Array.isArray(value['sessions'])) {
+    return EMPTY_STORAGE;
+  }
+
+  if (value['version'] === 1) {
+    // v1 mixed all levels without multipliers, so its record is not comparable with the
+    // per-difficulty records. Only the question history is kept to avoid early repeats.
+    const sessions = value['sessions']
+      .filter(isLegacyScoreRecord)
+      .slice(0, SCORE_HISTORY_LIMIT)
+      .map((session): ScoreRecord => ({
+        score: session.score,
+        difficulty: null,
+        questionIds: session.questionIds,
+      }));
+    return { version: SCORE_STORAGE_VERSION, bestScores: EMPTY_BEST_SCORES, sessions };
+  }
+
+  if (value['version'] !== SCORE_STORAGE_VERSION) {
     return EMPTY_STORAGE;
   }
 
   const sessions = value['sessions'].filter(isScoreRecord).slice(0, SCORE_HISTORY_LIMIT);
-  const highestSessionScore = sessions.reduce(
-    (highest, session) => Math.max(highest, session.score),
-    0,
-  );
-  const bestScore =
-    typeof value['bestScore'] === 'number' &&
-    Number.isFinite(value['bestScore']) &&
-    value['bestScore'] >= highestSessionScore
-      ? value['bestScore']
-      : highestSessionScore;
+  const storedBest = isRecord(value['bestScores']) ? value['bestScores'] : {};
+  const bestScores: Record<DifficultyLevel, number> = { ...EMPTY_BEST_SCORES };
 
-  return {
-    version: 1,
-    bestScore,
-    sessions,
-  };
+  for (const difficulty of DIFFICULTY_LEVELS) {
+    const highestSessionScore = sessions
+      .filter((session) => session.difficulty === difficulty)
+      .reduce((highest, session) => Math.max(highest, session.score), 0);
+    const stored = storedBest[String(difficulty)];
+    bestScores[difficulty] =
+      typeof stored === 'number' && Number.isFinite(stored) && stored >= highestSessionScore
+        ? stored
+        : highestSessionScore;
+  }
+
+  return { version: SCORE_STORAGE_VERSION, bestScores, sessions };
 }
 
-function isScoreRecord(value: unknown): value is ScoreRecord {
+function isLegacyScoreRecord(value: unknown): value is LegacyScoreRecord {
   if (!isRecord(value)) {
     return false;
   }
@@ -167,6 +231,15 @@ function isScoreRecord(value: unknown): value is ScoreRecord {
     value['questionIds'].length > 0 &&
     value['questionIds'].every((id) => typeof id === 'string' && id.trim().length > 0)
   );
+}
+
+function isScoreRecord(value: unknown): value is ScoreRecord {
+  if (!isLegacyScoreRecord(value)) {
+    return false;
+  }
+
+  const difficulty = (value as unknown as Record<string, unknown>)['difficulty'];
+  return difficulty === null || isDifficultyLevel(difficulty);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

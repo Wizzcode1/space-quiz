@@ -75,7 +75,7 @@ describe('QuizShellComponent', () => {
 
     store.answer({ kind: 'distance', km: D01.targetKm });
     await fixture.whenStable();
-    expect(element.textContent).toContain('1000 pkt');
+    expect(element.textContent).toContain('2000 pkt');
   });
 
   it('replaces the canvas mode when the question changes', async () => {

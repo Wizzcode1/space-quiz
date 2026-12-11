@@ -1,9 +1,17 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { type SpeedUnit } from '../math/speed-converter';
 import { type DistanceUnit } from '../math/unit-converter';
-import { scoreChoice, scoreGuess, scoreSpeed, type ScoringResult } from '../math/scoring';
+import {
+  applyScoreMultiplier,
+  MAX_ROUND_SCORE,
+  scoreChoice,
+  scoreGuess,
+  scoreSpeed,
+  type ScoringResult,
+} from '../math/scoring';
 import {
   DEFAULT_DIFFICULTY_LEVEL,
+  DIFFICULTY_SCORE_MULTIPLIERS,
   isDifficultyLevel,
   type CorrectIndex,
   type DifficultyLevel,
@@ -25,7 +33,10 @@ export interface QuizResult {
   readonly questionId: string;
   readonly kind: QuestionKind;
   readonly answer: QuizAnswer;
+  /** Accuracy score of the answer (0–1000), independent of difficulty. */
   readonly score: number;
+  /** Points awarded after applying the session difficulty multiplier. */
+  readonly points: number;
   readonly scoring: ScoringResult | null;
 }
 
@@ -42,6 +53,7 @@ export class QuizSessionStore {
   private readonly selectedUnitSignal = signal<DistanceUnit>('km');
   private readonly selectedSpeedUnitSignal = signal<SpeedUnit>('km_s');
   private readonly selectedDifficultySignal = signal<DifficultyLevel>(DEFAULT_DIFFICULTY_LEVEL);
+  private readonly sessionDifficultySignal = signal<DifficultyLevel>(DEFAULT_DIFFICULTY_LEVEL);
 
   readonly phase = this.phaseSignal.asReadonly();
   readonly questions = this.questionsSignal.asReadonly();
@@ -52,6 +64,13 @@ export class QuizSessionStore {
   readonly selectedUnit = this.selectedUnitSignal.asReadonly();
   readonly selectedSpeedUnit = this.selectedSpeedUnitSignal.asReadonly();
   readonly selectedDifficulty = this.selectedDifficultySignal.asReadonly();
+  readonly sessionDifficulty = this.sessionDifficultySignal.asReadonly();
+
+  readonly scoreMultiplier = computed(
+    () => DIFFICULTY_SCORE_MULTIPLIERS[this.sessionDifficultySignal()],
+  );
+
+  readonly maxRoundPoints = computed(() => MAX_ROUND_SCORE * this.scoreMultiplier());
 
   readonly currentQuestion = computed<Question | null>(
     () => this.questionsSignal()[this.currentIndexSignal()] ?? null,
@@ -62,14 +81,21 @@ export class QuizSessionStore {
   );
 
   readonly totalScore = computed(() =>
-    this.resultsSignal().reduce((total, result) => total + result.score, 0),
+    this.resultsSignal().reduce((total, result) => total + result.points, 0),
   );
 
-  startSession(questions: readonly Question[]): void {
+  startSession(
+    questions: readonly Question[],
+    difficulty: DifficultyLevel = this.selectedDifficultySignal(),
+  ): void {
     if (questions.length === 0 || questions.length > QUIZ_SESSION_LENGTH) {
       throw new RangeError(`A session must contain between 1 and ${QUIZ_SESSION_LENGTH} questions`);
     }
+    if (!isDifficultyLevel(difficulty)) {
+      throw new RangeError(`Unsupported difficulty level: ${String(difficulty)}`);
+    }
 
+    this.sessionDifficultySignal.set(difficulty);
     this.questionsSignal.set([...questions]);
     this.currentIndexSignal.set(0);
     this.resultsSignal.set([]);
@@ -228,6 +254,7 @@ export class QuizSessionStore {
       kind: question.kind,
       answer,
       score,
+      points: applyScoreMultiplier(score, this.scoreMultiplier()),
       scoring,
     };
   }

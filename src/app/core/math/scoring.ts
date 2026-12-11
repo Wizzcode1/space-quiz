@@ -1,5 +1,7 @@
 export type ErrorDirection = 'too_far' | 'too_close' | 'exact';
 
+export const MAX_ROUND_SCORE = 1000;
+
 export interface ScoringResult {
   score: number;
   logError: number;
@@ -92,4 +94,15 @@ export function scoreChoice(selectedIndex: number, correctIndex: number): number
 
 export function scoreSpeed(guessKmS: number, targetKmS: number): number {
   return calculateScore(guessKmS, targetKmS);
+}
+
+export function applyScoreMultiplier(score: number, multiplier: number): number {
+  if (!Number.isFinite(score) || score < 0) {
+    throw new RangeError('score must be finite and greater than or equal to zero');
+  }
+  if (!Number.isInteger(multiplier) || multiplier < 1) {
+    throw new RangeError('multiplier must be a positive integer');
+  }
+
+  return Math.round(score * multiplier);
 }

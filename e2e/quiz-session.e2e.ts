@@ -124,7 +124,7 @@ test('selects difficulty, completes a seeded mobile quiz, and keeps difficulty a
       }
 
       const reveal = stage.getByRole('region', { name: 'Podsumowanie rundy' });
-      await expect(reveal.getByText('1000', { exact: true })).toBeVisible();
+      await expect(reveal.getByText('3000', { exact: true })).toBeVisible();
       if (question.kind === 'what-if') {
         await expect(reveal.getByRole('heading', { name: 'Teoria' })).toBeVisible();
       }
@@ -134,7 +134,7 @@ test('selects difficulty, completes a seeded mobile quiz, and keeps difficulty a
   }
 
   await expect(page.getByRole('heading', { name: 'Twój wynik' })).toHaveAccessibleDescription(
-    '5000 na 5000 punktów. Nowy rekord!',
+    '15000 na 15000 punktów. Poziom Ekspert, mnożnik ×3. Nowy rekord poziomu!',
   );
   await expect(
     page.getByRole('region', { name: 'Twoje odpowiedzi' }).getByRole('listitem'),
@@ -144,17 +144,19 @@ test('selects difficulty, completes a seeded mobile quiz, and keeps difficulty a
     SCORE_STORAGE_KEY,
   );
   expect(saved).toEqual({
-    version: 1,
-    bestScore: 5000,
-    sessions: [{ score: 5000, questionIds: questions.map(({ id }) => id) }],
+    version: 2,
+    bestScores: { 1: 0, 2: 0, 3: 15000, 4: 0 },
+    sessions: [{ score: 15000, difficulty: 3, questionIds: questions.map(({ id }) => id) }],
   });
 
   await page.getByRole('button', { name: 'Menu', exact: true }).tap();
   await expect(start).toBeVisible();
   await expect(ekspert).toBeChecked();
-  await expect(record).toHaveText('5000 pkt');
+  await expect(record).toHaveText('15000 pkt');
   await page.reload();
   await expect(start).toBeVisible();
   await expect(odkrywca).toBeChecked();
-  await expect(record).toHaveText('5000 pkt');
+  await expect(record).toHaveText('0 pkt');
+  await ekspert.tap();
+  await expect(record).toHaveText('15000 pkt');
 });

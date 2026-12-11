@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applyScoreMultiplier,
   calculateErrorMultiplier,
   calculateLogError,
   calculateScore,
@@ -10,6 +11,16 @@ import {
 } from './scoring';
 
 describe('scoring', () => {
+  it('applies integer difficulty multipliers to round scores', () => {
+    expect(applyScoreMultiplier(1000, 1)).toBe(1000);
+    expect(applyScoreMultiplier(1000, 4)).toBe(4000);
+    expect(applyScoreMultiplier(437, 3)).toBe(1311);
+    expect(applyScoreMultiplier(0, 2)).toBe(0);
+    expect(() => applyScoreMultiplier(-1, 2)).toThrow(RangeError);
+    expect(() => applyScoreMultiplier(100, 0)).toThrow(RangeError);
+    expect(() => applyScoreMultiplier(100, 1.5)).toThrow(RangeError);
+  });
+
   it('gives an exact guess 1000 points', () => {
     expect(calculateScore(384_400, 384_400)).toBe(1000);
   });

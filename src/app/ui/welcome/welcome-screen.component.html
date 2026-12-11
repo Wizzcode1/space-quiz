@@ -24,8 +24,14 @@
         <small>Skala, wybór, prędkość i scenariusze</small>
       </li>
       <li>
-        <strong>do 5000 pkt</strong>
-        <small>Im precyzyjniej, tym więcej</small>
+        <strong>do {{ maxScore() }} pkt</strong>
+        <small>
+          @if (scoreMultiplier() > 1) {
+            Mnożnik ×{{ scoreMultiplier() }} za poziom
+          } @else {
+            Im precyzyjniej, tym więcej
+          }
+        </small>
       </li>
     </ul>
   </section>
@@ -37,7 +43,7 @@
 
   <section class="actions">
     <p class="record">
-      <span>Twój rekord</span>
+      <span>Rekord · {{ difficultyName() }}</span>
       <output>{{ bestScore() }} pkt</output>
     </p>
     <button type="button" (click)="startGame()">

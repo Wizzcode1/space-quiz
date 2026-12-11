@@ -50,7 +50,10 @@ type RevealView =
         <h1 id="round-result-title" tabindex="-1" appFocusOnEnter>Podsumowanie rundy</h1>
         <p class="score">
           <span class="score-value">{{ reveal.score }}</span>
-          <span class="score-max">/ 1000</span>
+          <span class="score-max">/ {{ maxPoints() }}</span>
+          @if (multiplier() > 1) {
+            <span class="score-bonus">×{{ multiplier() }}</span>
+          }
         </p>
 
         @switch (reveal.kind) {
@@ -190,6 +193,16 @@ type RevealView =
       margin-left: 0.3rem;
       opacity: 0.7;
     }
+    .score-bonus {
+      margin-left: 0.4rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd66b, #ff9f3a);
+      color: #1a1204;
+      font-size: 0.8rem;
+      font-weight: 900;
+      vertical-align: middle;
+    }
     .answer-result {
       display: grid;
       gap: 0.55rem;
@@ -282,6 +295,9 @@ type RevealView =
 export class RevealPanelComponent {
   private readonly store = inject(QuizSessionStore);
 
+  protected readonly maxPoints = this.store.maxRoundPoints;
+  protected readonly multiplier = this.store.scoreMultiplier;
+
   protected readonly nextLabel = computed(() =>
     this.store.currentIndex() === this.store.questions().length - 1 ? 'Wynik' : 'Dalej',
   );
@@ -307,7 +323,7 @@ export class RevealPanelComponent {
         const unit = this.store.selectedUnit();
         return {
           kind: 'distance',
-          score: result.score,
+          score: result.points,
           question,
           guess: formatDistance(result.answer.km, unit),
           actual: formatDistance(question.targetKm, unit),
@@ -327,7 +343,7 @@ export class RevealPanelComponent {
         return this.createSpeedView(
           question,
           result.answer.kmS,
-          result.score,
+          result.points,
           result.scoring,
           this.store.selectedSpeedUnit(),
         );
@@ -344,7 +360,7 @@ export class RevealPanelComponent {
         const correct = question.correctIndex;
         return {
           kind: question.kind,
-          score: result.score,
+          score: result.points,
           question,
           correct: selected === correct,
           selectedAnswer: this.formatOption(question.options[selected], selected),

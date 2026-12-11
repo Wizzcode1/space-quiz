@@ -21,6 +21,9 @@
           decoding="async"
         />
         <span class="name" [id]="'difficulty-name-' + option.level">{{ option.name }}</span>
+        @if (option.multiplier > 1) {
+          <span class="bonus" aria-hidden="true">×{{ option.multiplier }}</span>
+        }
         <span class="level" [id]="'difficulty-level-' + option.level">{{ option.label }}</span>
         <span class="meter" aria-hidden="true">
           @for (pip of meter; track pip) {

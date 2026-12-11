@@ -5,16 +5,22 @@
       Twój wynik
     </h1>
     <p id="summary-score" class="visually-hidden">
-      {{ totalScore() }} na {{ rows().length * 1000 }} punktów.{{ isNewRecord() ? ' Nowy rekord!' : '' }}
+      {{ totalScore() }} na {{ maxScore() }} punktów. Poziom {{ difficultyName() }}, mnożnik ×{{ scoreMultiplier() }}.{{ isNewRecord() ? ' Nowy rekord poziomu!' : '' }}
     </p>
     <p class="total" aria-hidden="true">
       <strong>{{ displayedScore() }}</strong>
-      <span>/ {{ rows().length * 1000 }}</span>
+      <span>/ {{ maxScore() }}</span>
+    </p>
+    <p class="level" aria-hidden="true">
+      {{ difficultyName() }}
+      @if (scoreMultiplier() > 1) {
+        <span class="multiplier">×{{ scoreMultiplier() }}</span>
+      }
     </p>
     @if (isNewRecord()) {
-      <p class="new-record" aria-hidden="true">Nowy rekord!</p>
+      <p class="new-record" aria-hidden="true">Nowy rekord poziomu!</p>
     } @else {
-      <p class="record">Rekord: {{ bestScore() }} pkt</p>
+      <p class="record">Rekord ({{ difficultyName() }}): {{ bestScore() }} pkt</p>
     }
   </section>
 

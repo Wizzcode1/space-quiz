@@ -16,6 +16,13 @@ export const DIFFICULTY_NAMES = {
   4: 'Astrofizyk',
 } as const satisfies Readonly<Record<DifficultyLevel, string>>;
 
+export const DIFFICULTY_SCORE_MULTIPLIERS = {
+  1: 1,
+  2: 2,
+  3: 3,
+  4: 4,
+} as const satisfies Readonly<Record<DifficultyLevel, number>>;
+
 export type Category =
   'solar-system' | 'stars' | 'galaxies-cosmology' | 'black-holes' | 'exploration' | 'earth-moon';
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { QuestionBankLoader } from './core/data/questions/question-bank.loader';
 import { QuizSessionStore } from './core/state/quiz-session.store';
-import { ScoreStorage } from './core/storage/score-storage';
+import { SCORE_HISTORY_LIMIT, ScoreStorage } from './core/storage/score-storage';
 import { QuizShellComponent } from './ui/quiz/quiz-shell.component';
 import { SummaryScreenComponent } from './ui/summary/summary-screen.component';
 import { WelcomeScreenComponent } from './ui/welcome/welcome-screen.component';
@@ -22,18 +22,15 @@ export class App {
   }
 
   protected startGame(): void {
-    const historyIds = new ScoreStorage().getRecentQuestionIds();
+    const difficulty = this.session.selectedDifficulty();
+    const historyIds = new ScoreStorage().getRecentQuestionIds(SCORE_HISTORY_LIMIT, difficulty);
     const seed = (Date.now() ^ Math.floor(Math.random() * 0x1_0000_0000)) >>> 0;
-    const picked = this.questionBank.pickSession(
-      seed,
-      historyIds,
-      this.session.selectedDifficulty(),
-    );
+    const picked = this.questionBank.pickSession(seed, historyIds, difficulty);
     if (picked instanceof Promise) {
-      void picked.then((questions) => this.session.startSession(questions));
+      void picked.then((questions) => this.session.startSession(questions, difficulty));
       return;
     }
-    this.session.startSession(picked);
+    this.session.startSession(picked, difficulty);
   }
 
   protected backToMenu(): void {

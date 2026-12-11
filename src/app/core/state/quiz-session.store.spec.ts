@@ -93,10 +93,11 @@ describe('QuizSessionStore', () => {
     const result = store.answer({ kind: 'distance', km: D01.targetKm });
 
     expect(result.score).toBe(1000);
+    expect(result.points).toBe(2000);
     expect(store.phase()).toBe('REVEAL');
     expect(store.currentResult()).toBe(result);
     expect(store.results()).toEqual([result]);
-    expect(store.totalScore()).toBe(1000);
+    expect(store.totalScore()).toBe(2000);
 
     store.next();
     expect(store.phase()).toBe('QUESTION');
@@ -116,7 +117,36 @@ describe('QuizSessionStore', () => {
     store.next();
     expect(store.answer({ kind: 'what-if', index: 0 }).score).toBe(0);
 
-    expect(store.totalScore()).toBe(3000);
+    expect(store.totalScore()).toBe(6000);
+  });
+
+  it.each([
+    [1, 1],
+    [2, 2],
+    [3, 3],
+    [4, 4],
+  ] as const)('multiplies points on difficulty %i by x%i', (difficulty, multiplier) => {
+    const store = createStore();
+    store.setSelectedDifficulty(difficulty as DifficultyLevel);
+    store.startSession([D01, choiceQuestion]);
+
+    expect(store.sessionDifficulty()).toBe(difficulty);
+    expect(store.scoreMultiplier()).toBe(multiplier);
+    expect(store.maxRoundPoints()).toBe(1000 * multiplier);
+
+    const halfway = store.answer({ kind: 'distance', km: D01.targetKm * 2 });
+    expect(halfway.points).toBe(halfway.score * multiplier);
+    store.next();
+    expect(store.answer({ kind: 'choice', index: 1 }).points).toBe(1000 * multiplier);
+    expect(store.totalScore()).toBe((halfway.score + 1000) * multiplier);
+  });
+
+  it('keeps the multiplier of the started session when the menu selection changes', () => {
+    const store = createStore();
+    store.startSession([choiceQuestion], 4);
+    store.setSelectedDifficulty(1);
+
+    expect(store.answer({ kind: 'choice', index: 1 }).points).toBe(4000);
   });
 
   it('tracks and clamps speed controls for speed questions', () => {
@@ -145,7 +175,7 @@ describe('QuizSessionStore', () => {
     store.finish();
 
     expect(store.phase()).toBe('SUMMARY');
-    expect(store.totalScore()).toBe(1000);
+    expect(store.totalScore()).toBe(2000);
   });
 
   it('rejects actions in invalid phases and mismatched answer kinds', () => {

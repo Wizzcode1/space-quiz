@@ -9,6 +9,7 @@ import {
   type AfterViewInit,
 } from '@angular/core';
 import { formatNumber } from '../../core/math/unit-converter';
+import { DIFFICULTY_NAMES } from '../../core/questions/question.model';
 import type { QuizResult } from '../../core/state/quiz-session.store';
 import { QuizSessionStore } from '../../core/state/quiz-session.store';
 import { ScoreStorage } from '../../core/storage/score-storage';
@@ -41,6 +42,13 @@ export class SummaryScreenComponent implements AfterViewInit, OnDestroy {
   protected readonly displayedScore = signal(0);
   protected readonly isNewRecord = signal(false);
   protected readonly bestScore = signal(0);
+  protected readonly difficultyName = computed(
+    () => DIFFICULTY_NAMES[this.store.sessionDifficulty()],
+  );
+  protected readonly scoreMultiplier = this.store.scoreMultiplier;
+  protected readonly maxScore = computed(
+    () => this.store.results().length * this.store.maxRoundPoints(),
+  );
 
   protected readonly rows = computed<readonly SummaryRow[]>(() => {
     const questions = this.store.questions();
@@ -58,8 +66,9 @@ export class SummaryScreenComponent implements AfterViewInit, OnDestroy {
 
   constructor() {
     const questionIds = this.store.questions().map((question) => question.id);
-    this.isNewRecord.set(this.storage.save(this.totalScore(), questionIds));
-    this.bestScore.set(this.storage.getBestScore());
+    const difficulty = this.store.sessionDifficulty();
+    this.isNewRecord.set(this.storage.save(this.totalScore(), questionIds, difficulty));
+    this.bestScore.set(this.storage.getBestScore(difficulty));
   }
 
   ngAfterViewInit(): void {
@@ -101,7 +110,7 @@ export class SummaryScreenComponent implements AfterViewInit, OnDestroy {
 
   private describeResult(result: QuizResult): string {
     if (result.scoring === null) {
-      return `${result.score} pkt`;
+      return `${result.points} pkt`;
     }
 
     const multiplier = formatNumber(result.scoring.errorMultiplier, 1, 1);
@@ -111,6 +120,6 @@ export class SummaryScreenComponent implements AfterViewInit, OnDestroy {
         : result.scoring.direction === 'too_far'
           ? 'za daleko'
           : 'za blisko';
-    return `${result.score} pkt · ${multiplier}× ${direction}`;
+    return `${result.points} pkt · ${multiplier}× ${direction}`;
   }
 }

@@ -109,7 +109,10 @@ describe('App', () => {
 
       expect(store.phase()).toBe('REVEAL');
       expect(document.activeElement).toBe(compiled.querySelector('#round-result-title'));
-      expect(live.textContent).toContain(`${store.currentResult()?.score} na 1000 punktów`);
+      expect(live.textContent).toContain(
+        `${store.currentResult()?.points} na ${store.maxRoundPoints()} punktów`,
+      );
+      expect(store.maxRoundPoints()).toBe(3000);
       if (!skipButton) {
         expect(title.closest('[inert]')).not.toBeNull();
       }
@@ -126,7 +129,7 @@ describe('App', () => {
     expect(document.activeElement).toBe(compiled.querySelector('#summary-title'));
     expect(compiled.querySelector('#round-result-title')).toBeNull();
     expect(compiled.querySelector('app-summary-screen')).toBeTruthy();
-    expect(compiled.querySelector('app-summary-screen')?.textContent).toContain('5000');
+    expect(compiled.querySelector('app-summary-screen')?.textContent).toContain('/ 15000');
     expect(compiled.querySelectorAll('app-summary-screen .results li')).toHaveLength(
       QUIZ_SESSION_LENGTH,
     );
