@@ -16,8 +16,8 @@ export const BATCH_003_EKSPERT_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 2,
     explanation:
-      'Pomiary wieloletnich orbit gwiazd krążących tuż przy centrum Drogi Mlecznej, w tym gwiazdy S2, wykazały, że Sagittarius A* ma masę około 4 milionów mas Słońca. Cała ta masa jest skupiona w obszarze mniejszym niż orbita Merkurego wokół Słońca, co przyniosło odkrywcom Nagrodę Nobla z fizyki w 2020 roku.',
-    source: 'https://science.nasa.gov/universe/black-holes/types/',
+      'Pomiary wieloletnich orbit gwiazd krążących tuż przy centrum Drogi Mlecznej, w tym gwiazdy S2, wykazały, że Sagittarius A* ma masę około 4 milionów mas Słońca.       Cała ta masa jest skupiona w obszarze nie większym niż nasz Układ Słoneczny, a odkrycie tego obiektu przyniosło Reinhardowi Genzelowi i Andrei Ghez Nagrodę Nobla z fizyki w 2020 roku.',
+          source: 'https://www.nobelprize.org/prizes/physics/2020/press-release/',
     showcase: {
       id: 'sgr-a-mass',
       name: 'Sagittarius A*',
@@ -66,7 +66,7 @@ export const BATCH_003_EKSPERT_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 1,
     explanation:
-      'W 1912 roku Henrietta Swan Leavitt odkryła, że im wolniej pulsuje cefeida, tym większa jest jej rzeczywistą moc promieniowania. Porównując tę jasność absolutną z jasnością obserwowaną na niebie, Edwin Hubble wyznaczył odległości do innych galaktyk i potwierdził ekspansję Wszechświata.',
+      'W 1912 roku Henrietta Swan Leavitt wykazała, że im wolniej pulsuje cefeida, tym większa jest jej rzeczywista moc promieniowania. Porównując tę jasność absolutną z jasnością obserwowaną na niebie, Edwin Hubble wyznaczył odległości do innych galaktyk, co doprowadziło go do odkrycia ekspansji Wszechświata.',
     source: 'https://science.nasa.gov/dark-energy/',
     showcase: {
       id: 'cepheid-star',
@@ -129,8 +129,8 @@ export const BATCH_003_EKSPERT_QUESTIONS: readonly Question[] = [
     explanation:
       'Zgodnie z ogólną teorią względności przyspieszające w ruchu orbitalnym zwarte masy nieustannie wypromieniowują fale grawitacyjne unoszące energię i moment pędu układu. Utrata energii orbitalnej sprawia, że oba obiekty przez miliony lat powoli zbliżają się po spirali i krążą coraz szybciej aż do nieuchronnego zderzenia.',
     source: 'https://www.ligo.caltech.edu/page/gw-sources',
-    scenario: 'orbit-change',
-    params: { variant: 'spiral-infall' },
+    scenario: 'binary-merger',
+    params: { variant: 'bh-bh' },
     options: [
       'Orbita zacieśnia się po spirali wskutek emisji fal grawitacyjnych unoszących energię orbitalną układu',
       'W próżni bez tarcia gazu oba obiekty zachowują identyczny dystans przez nieskończenie długi czas',
@@ -188,7 +188,7 @@ export const BATCH_003_EKSPERT_QUESTIONS: readonly Question[] = [
   {
     id: 'W42',
     kind: 'what-if',
-    category: 'exploration',
+    category: 'solar-system',
     difficulty: 3,
     prompt:
       'Aktywna kometa zbliża się do peryhelium i intensywnie uwalnia zarówno lekki gaz ulegający jonizacji, jak i cięższe drobiny skalnego pyłu. Co dzieje się z uformowanym z nich warkoczem?',

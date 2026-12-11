@@ -5,7 +5,7 @@ const EARTH: Readonly<BodyRef> = {
   name: 'Ziemia',
   kind: 'planet',
   radiusKm: 6_371,
-  color: '#238b83',
+  color: '#2f6fd1',
 };
 
 const SAGITTARIUS_A: Readonly<BodyRef> = {
@@ -13,7 +13,7 @@ const SAGITTARIUS_A: Readonly<BodyRef> = {
   name: 'Sagittarius A*',
   kind: 'black-hole',
   radiusKm: 12_000_000,
-  color: '#05070e',
+  color: '#e9863a',
 };
 
 export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
@@ -206,7 +206,7 @@ export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 3,
     explanation:
-      'Podczas gwałtownego ściskania protonów i elektronów w neutrony niemal cała energia kolapsu jądra zostaje uniesiona w ciągu kilkunastu sekund przez gigantyczny impuls neutrin. Spektakularny blask światła widzialnego supernowej oraz energia kinetyczna odrzuconej otoczki stanowią łącznie około jednego procenta całkowitego budżetu energetycznego wybuchu, co potwierdziła detekcja neutrin z SN 1987A.',
+      'Gdy jądro gwiazdy zapada się w gorącą gwiazdę neutronową, niemal cała wyzwolona energia grawitacyjna zostaje uniesiona w ciągu kilkunastu sekund przez gigantyczny impuls neutrin i antyneutrin. Spektakularny blask światła widzialnego supernowej oraz energia kinetyczna odrzuconej otoczki stanowią łącznie około jednego procenta całkowitego budżetu energetycznego wybuchu, co potwierdziła detekcja neutrin z SN 1987A.',
     source: 'https://www.nobelprize.org/prizes/physics/2002/press-release/',
   },
   {
@@ -236,9 +236,9 @@ export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
     prompt:
       'Wytrzymała sonda badawcza opada swobodnie ku horyzontowi zdarzeń supermasywnej czarnej dziury o masie kilku miliardów mas Słońca, zamiast małej czarnej dziury o masie gwiazdowej. Co dzieje się z siłami pływowymi na samym horyzoncie zdarzeń?',
     explanation:
-      'Gradient pola grawitacyjnego na horyzoncie zdarzeń maleje odwrotnie proporcjonalnie do kwadratu masy czarnej dziury, ponieważ promień Schwarzschilda rośnie liniowo z masą. Dlatego przy czarnej dziurze o masie miliardów mas Słońca siły pływowe na samym horyzoncie są znikome i sonda przekracza go nienaruszona, ulegając rozerwaniu dopiero głęboko wewnątrz.',
+      'Gradient pola grawitacyjnego na horyzoncie zdarzeń jest odwrotnie proporcjonalny do kwadratu masy czarnej dziury, ponieważ promień Schwarzschilda rośnie liniowo z masą. Dlatego przy czarnej dziurze o masie miliardów mas Słońca siły pływowe na samym horyzoncie są znikome i sonda przekracza go nienaruszona, ulegając rozerwaniu dopiero głęboko wewnątrz.',
     source: 'https://science.nasa.gov/universe/black-holes/anatomy/',
-    scenario: 'tidal-disruption',
+    scenario: 'event-horizon',
     options: [
       'Siły pływowe na samym horyzoncie są znikome i sonda przekracza go nienaruszona, ulegając rozerwaniu dopiero głęboko wewnątrz',
       'Siły pływowe na horyzoncie są miliardy razy silniejsze niż przy małej czarnej dziurze i rozrywają atomy już w odległości roku świetlnego',
@@ -247,7 +247,7 @@ export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 0,
     theory:
-      'Wbrew intuicji o niszczycielskiej sile spaghettyfikacji decyduje nie samo natężenie grawitacji, lecz różnica przyciągania między bliższym a dalszym końcem spadającego obiektu. Dla czarnej dziury o masie dziesięciu mas Słońca horyzont ma promień około 30 kilometrów, więc siły pływowe rozrywają sondę na długo przed dotarciem do granicy bez powrotu. Tymczasem przy supermasywnej czarnej dziurze o masie rzędu 6,5 miliarda mas Słońca, takiej jak M87*, promień horyzontu sięga niemal 20 miliardów kilometrów. Na tak rozległej granicy różnica przyciągania na długości kilku metrów jest miliony razy słabsza niż na powierzchni Ziemi, choć przekroczenie horyzontu nadal bezpowrotnie odcina sondę od reszty Wszechświata.',
+      'Wbrew intuicji o niszczycielskiej sile spaghettyfikacji decyduje nie samo natężenie grawitacji, lecz różnica przyciągania między bliższym a dalszym końcem spadającego obiektu. Dla czarnej dziury o masie dziesięciu mas Słońca horyzont ma promień około 30 kilometrów, więc siły pływowe rozrywają sondę na długo przed dotarciem do granicy bez powrotu. Tymczasem przy supermasywnej czarnej dziurze o masie rzędu 6,5 miliarda mas Słońca, takiej jak M87*, promień horyzontu sięga niemal 20 miliardów kilometrów. Na tak rozległej granicy różnica przyciągania na długości kilku metrów jest kilkanaście tysięcy razy słabsza niż na powierzchni Ziemi, choć przekroczenie horyzontu nadal bezpowrotnie odcina sondę od reszty Wszechświata.',
   },
   {
     id: 'W44',
@@ -257,10 +257,10 @@ export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
     prompt:
       'Silnie namagnesowana plazma z dysku akrecyjnego wnika do ergosfery szybko wirującej czarnej dziury Kerra, gdzie czasoprzestrzeń jest przymusowo wleczona wraz z obrotem obiektu. Co dzieje się z liniami pola magnetycznego i energią rotacji czarnej dziury?',
     explanation:
-      'Wleczenie układów odniesienia w ergosferze nawija i skręca linie pola magnetycznego niczym gigantyczną prądnicę elektromagnetyczną w procesie Blandforda–Znajeka. Kosztem energii obrotu samej czarnej dziury wzdłuż jej osi rotacji zostają wystrzelone dwa wąskie relatywistyczne dżety plazmy pędzące niemal z prędkością światła.',
+      'Wleczenie układów odniesienia w ergosferze nawija i skręca linie pola magnetycznego, a cały układ działa jak gigantyczna prądnica elektromagnetyczna w procesie Blandforda–Znajeka. Kosztem energii obrotu samej czarnej dziury wzdłuż jej osi rotacji zostają wystrzelone dwa wąskie relatywistyczne dżety plazmy pędzące niemal z prędkością światła.',
     source: 'https://science.nasa.gov/universe/black-holes/anatomy/',
     scenario: 'particle-burst',
-    params: { variant: 'pulsar' },
+    params: { variant: 'pulsar', source: 'black-hole' },
     options: [
       'Pole magnetyczne natychmiast zatrzymuje masę osobliwości i zamienia czarną dziurę w zwykłą gwiazdę ciągu głównego',
       'Cała energia obrotu znika bez emisji promieniowania, a dysk akrecyjny zamarza w nieruchomy pierścień lodu',
@@ -269,7 +269,7 @@ export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 2,
     theory:
-      'Wokół wirującej czarnej dziury ponad horyzontem zdarzeń rozciąga się spłaszczony obszar zwany ergosferą, w którym żaden obiekt nie może pozostać w spoczynku względem odległych gwiazd. Ponieważ ergosfera leży jeszcze na zewnątrz horyzontu zdarzeń, procesy fizyczne zachodzące w tym rejonie mogą przekazywać energię i moment pędu w otwartą przestrzeń. Gdy linie pola magnetycznego z wewnętrznego dysku akrecyjnego przecinają wirującą czasoprzestrzeń, skręcają się w ciasną helisę i przyspieszają naładowane cząstki wzdłuż biegunów. W ten sposób supermasywne czarne dziury potrafią zasilać dżety rozciągające się na setki tysięcy lat świetlnych, znacznie dalej niż cała macierzysta galaktyka.',
+      'Wokół wirującej czarnej dziury ponad horyzontem zdarzeń rozciąga się spłaszczony obszar zwany ergosferą, w którym żaden obiekt nie może pozostać w spoczynku względem odległych gwiazd. Ponieważ ergosfera leży jeszcze na zewnątrz horyzontu zdarzeń, procesy fizyczne zachodzące w tym rejonie mogą przekazywać energię i moment pędu w otwartą przestrzeń. Gdy linie pola magnetycznego z wewnętrznego dysku akrecyjnego przecinają wirującą czasoprzestrzeń, skręcają się w ciasną helisę i przyspieszają naładowane cząstki wzdłuż biegunów. W ten sposób supermasywne czarne dziury potrafią zasilać dżety rozciągające się na setki tysięcy, a nawet miliony lat świetlnych, znacznie dalej niż cała macierzysta galaktyka.',
   },
   {
     id: 'W45',
@@ -279,7 +279,7 @@ export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
     prompt:
       'We Wszechświecie, którego ekspansja przyspiesza pod wpływem ciemnej energii, z bardzo odległej galaktyki położonej poza współczesnym kosmologicznym horyzontem zdarzeń zostaje dziś wyemitowany błysk światła w stronę Drogi Mlecznej. Jaki będzie dalszy los tego sygnału?',
     explanation:
-      'Gdy ekspansja przestrzeni przyspiesza, powyżej pewnej odległości krytycznej przyrost dystansu między galaktykami przewyższa drogę pokonywaną przez światło w tym samym czasie. Foton wysłany dziś zza kosmologicznego horyzontu zdarzeń nie dotrze do Drogi Mlecznej nigdy, nawet po nieskończenie długim czasie.',
+      'Gdy ekspansja przestrzeni przyspiesza, odległość do bardzo dalekich galaktyk rośnie tak szybko, że światło wysłane dziś spoza pewnej granicy, zwanej kosmologicznym horyzontem zdarzeń, nigdy nie zdoła nadrobić tego dystansu. Foton wyemitowany dziś zza tego horyzontu nie dotrze do Drogi Mlecznej nigdy, nawet po nieskończenie długim czasie.',
     source: 'https://science.nasa.gov/dark-energy/',
     scenario: 'expansion',
     options: [
@@ -300,7 +300,7 @@ export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
     prompt:
       'Sonda poruszająca się po silnie wydłużonej orbicie wokół masywnej planety lub Słońca dysponuje stałym zapasem paliwa zapewniającym określony przyrost prędkości Δv. W którym punkcie orbity odpalenie silnika dostarczy sondzie największego przyrostu energii mechanicznej (efekt Obertha)?',
     explanation:
-      'Energia kinetyczna rośnie proporcjonalnie do kwadratu prędkości, dlatego ten sam przyrost prędkości Δv daje tym większy zysk energii mechanicznej, im szybciej porusza się statek w chwili manewru. Odpalenie silnika w perycentrum na dnie studni grawitacyjnej maksymalizuje pracę ciągu i pozwala osiągnąć znacznie większą prędkość ucieczki niż identyczny impuls w apocentrum.',
+      'Energia kinetyczna rośnie proporcjonalnie do kwadratu prędkości, dlatego ten sam przyrost prędkości Δv daje tym większy zysk energii mechanicznej, im szybciej porusza się statek w chwili manewru. Odpalenie silnika w perycentrum na dnie studni grawitacyjnej maksymalizuje pracę ciągu i pozwala uzyskać znacznie większą prędkość końcową po ucieczce niż identyczny impuls w apocentrum.',
     source: 'https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/',
     scenario: 'flyby',
     params: { variant: 'gravity-assist' },
@@ -312,6 +312,6 @@ export const BATCH_004_ASTROFIZYK_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 1,
     theory:
-      'Na pierwszy rzut oka może się wydawać, że ta sama porcja spalonego paliwa przekazuje statkowi kosmicznemu zawsze tyle samo energii użytecznej niezależnie od miejsca na orbicie. W rzeczywistości silnik odrzutowy wytwarza określoną zmianę pędu, a praca wykonana nad sondą jest równa iloczynowi siły ciągu i drogi przebytej w jednostce czasu, czyli chwilowej prędkości. Podczas szybkiego przelotu przez perycentrum wyrzucone do tyłu gazy wylotowe tracą znaczną część swojej prędkości i pozostają głęboko w studni grawitacyjnej ciała centralnego. Zasada zachowania energii sprawia, że ta różnica przechodzi bezpośrednio na sondę, dlatego misje międzyplanetarne wykonują główne manewry ucieczkowe jak najbliżej planety lub Słońca.',
+      'Na pierwszy rzut oka może się wydawać, że ta sama porcja spalonego paliwa przekazuje statkowi kosmicznemu zawsze tyle samo energii użytecznej niezależnie od miejsca na orbicie. W rzeczywistości silnik rakietowy wytwarza określoną zmianę pędu, a moc przekazywana sondzie jest równa iloczynowi siły ciągu i jej chwilowej prędkości, więc ten sam ciąg wykonuje tym większą pracę, im szybciej leci statek. Podczas szybkiego przelotu przez perycentrum wyrzucone do tyłu gazy wylotowe tracą znaczną część swojej prędkości i pozostają głęboko w studni grawitacyjnej ciała centralnego. Zasada zachowania energii sprawia, że ta różnica przechodzi bezpośrednio na sondę, dlatego misje międzyplanetarne wykonują główne manewry ucieczkowe jak najbliżej planety lub Słońca.',
   },
 ];

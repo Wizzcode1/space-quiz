@@ -41,6 +41,7 @@ class ParticleBurstPreset implements ScenarioPreset {
   private readonly beamNorth: THREE.Mesh<THREE.ConeGeometry, THREE.MeshBasicMaterial>;
   private readonly beamSouth: THREE.Mesh<THREE.ConeGeometry, THREE.MeshBasicMaterial>;
   private readonly pulsarParticles: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
+  private readonly accretionDisk: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>;
 
   private variant: ParticleBurstVariant = 'water-vacuum';
   private outcomePulsarRotation = 0;
@@ -272,8 +273,22 @@ class ParticleBurstPreset implements ScenarioPreset {
     );
     this.pulsarParticles.name = 'particle-burst:pulsar-particles';
 
+    this.accretionDisk = new THREE.Mesh(
+      new THREE.RingGeometry(0.95, 2.1, 64),
+      new THREE.MeshBasicMaterial({
+        color: 0xf29d49,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.8,
+        depthWrite: false,
+      }),
+    );
+    this.accretionDisk.name = 'particle-burst:accretion-disk';
+    this.accretionDisk.rotation.x = -Math.PI / 2;
+    this.accretionDisk.visible = false;
+
     this.pulsarBeamPivot.add(this.beamNorth, this.beamSouth, this.pulsarParticles);
-    this.pulsarAxis.add(this.pulsarStar, this.pulsarBeamPivot);
+    this.pulsarAxis.add(this.pulsarStar, this.pulsarBeamPivot, this.accretionDisk);
     this.pulsarGroup.add(this.pulsarAxis);
 
     this.root.add(this.waterGroup, this.cmeGroup, this.pulsarGroup);
@@ -289,6 +304,12 @@ class ParticleBurstPreset implements ScenarioPreset {
     this.waterGroup.visible = this.variant === 'water-vacuum';
     this.cmeGroup.visible = this.variant === 'cme-aurora';
     this.pulsarGroup.visible = this.variant === 'pulsar';
+    if (
+      this.variant === 'pulsar' &&
+      stringParam(params, ['source'], 'neutron-star') === 'black-hole'
+    ) {
+      this.applyBlackHoleJets();
+    }
 
     this.context.scene.add(this.root);
     this.context.camera.position.set(0, 1.2, 13.5);
@@ -391,6 +412,15 @@ class ParticleBurstPreset implements ScenarioPreset {
       return 'pulsar';
     }
     throw new RangeError(`Unsupported particle burst variant "${variant}"`);
+  }
+
+  /** Kerr black hole: dark horizon, accretion disk and jets aligned with the spin axis. */
+  private applyBlackHoleJets(): void {
+    this.pulsarStar.material.color.setHex(0x05070e);
+    this.accretionDisk.visible = true;
+    this.pulsarBeamPivot.rotation.z = 0;
+    // Tilt the spin axis towards the camera so the disk reads as an ellipse, not a line.
+    this.pulsarAxis.rotation.x = 0.35;
   }
 
   private setSetupState(progress: number): void {

@@ -5,7 +5,7 @@ const SUN: Readonly<BodyRef> = {
   name: 'Słońce',
   kind: 'star',
   radiusKm: 696_340,
-  color: '#f4b942',
+  color: '#ffe8a3',
 };
 
 export const BATCH_002_ODKRYWCA_QUESTIONS: readonly Question[] = [
@@ -62,11 +62,11 @@ export const BATCH_002_ODKRYWCA_QUESTIONS: readonly Question[] = [
     category: 'solar-system',
     difficulty: 2,
     prompt:
-      'Pod lodową skorupą którego księżyca Jowisza kryje się globalny słony ocean mogący zawierać więcej wody niż wszystkie oceany Ziemi?',
+      'Pod lodową skorupą którego z tych księżyców kryje się globalny słony ocean, mogący zawierać więcej wody niż wszystkie oceany Ziemi?',
     options: ['Io', 'Europa', 'Fobos', 'Deimos'],
     correctIndex: 1,
     explanation:
-      'Pomiary zaburzeń pola magnetycznego Jowisza wykonane przez sondę Galileo wykazały, że pod lodem Europy znajduje się warstwa przewodzącej prąd słonej wody. Choć księżyc ten jest mniejszy od ziemskiego Księżyca, jego głęboki ocean może mieścić nawet dwa razy więcej wody niż wszystkie oceany na Ziemi.',
+      'Pomiary zaburzeń pola magnetycznego Jowisza wykonane przez sondę Galileo wykazały, że pod lodem jowiszowego księżyca Europy znajduje się warstwa przewodzącej prąd słonej wody. Choć księżyc ten jest mniejszy od ziemskiego Księżyca, jego głęboki ocean może mieścić nawet dwa razy więcej wody niż wszystkie oceany na Ziemi.',
     source: 'https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/',
     showcase: {
       id: 'europa-ocean',
@@ -216,7 +216,7 @@ export const BATCH_002_ODKRYWCA_QUESTIONS: readonly Question[] = [
       name: 'Słońce',
       kind: 'star',
       radiusKm: 696_340,
-      color: '#f5b342',
+      color: '#ffe8a3',
     },
   },
   {
@@ -331,7 +331,7 @@ export const BATCH_002_ODKRYWCA_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 2,
     theory:
-      'Enceladus ma zaledwie około 500 kilometrów średnicy, ale jego powierzchnia odbija niemal całe światło słoneczne i należy do najbielszych w Układzie Słonecznym. Przyciąganie Saturna i sąsiedniego księżyca Dione lekko wygina jego wnętrze, wytwarzając ciepło utrzymujące pod lodem globalny ocean ciekłej wody. W 2005 roku sonda Cassini odkryła nad jego południowym biegunem pióropusze wody wyrzucane z prędkością około 400 metrów na sekundę i osobiście przez nie przeleciała. Analiza próbek ujawniła w nich sole, związki organiczne i drobinki krzemionki wskazujące na gorące źródła hydrotermalne na dnie oceanu.',
+      'Enceladus ma zaledwie około 500 kilometrów średnicy, ale jego powierzchnia odbija niemal całe światło słoneczne i należy do najbielszych w Układzie Słonecznym. Przyciąganie Saturna i sąsiedniego księżyca Dione lekko wygina jego wnętrze, wytwarzając ciepło utrzymujące pod lodem globalny ocean ciekłej wody. W 2005 roku sonda Cassini odkryła nad jego południowym biegunem pióropusze wody wyrzucane z prędkością około 400 metrów na sekundę i kilkakrotnie przez nie przeleciała. Analiza próbek ujawniła w nich sole, związki organiczne i drobinki krzemionki wskazujące na gorące źródła hydrotermalne na dnie oceanu.',
   },
   {
     id: 'W34',
@@ -344,7 +344,7 @@ export const BATCH_002_ODKRYWCA_QUESTIONS: readonly Question[] = [
       'Asysta grawitacyjna potrafi nie tylko rozpędzać sondy lecące ku zewnętrznym planetom, ale też odbierać im pęd przy podróży w stronę Słońca. Przelatując z odpowiedniej strony Wenus i Merkurego, sonda przekazuje planetom część swojej energii orbitalnej i oszczędza ogromne ilości paliwa przed wejściem na orbitę.',
     source: 'https://science.nasa.gov/mission/messenger/',
     scenario: 'flyby',
-    params: { variant: 'gravity-assist' },
+    params: { variant: 'gravity-assist', primary: 'venus' },
     options: [
       'Rozpędzają sondę ponad prędkość ucieczki z Układu Słonecznego i wyrzucają ją ku Jowiszowi',
       'Pozwalają oddać planetom część energii orbitalnej i stopniowo wyhamować przy małym zużyciu paliwa',
@@ -389,6 +389,7 @@ export const BATCH_002_ODKRYWCA_QUESTIONS: readonly Question[] = [
     source:
       'https://science.nasa.gov/missions/hubble/hubble-determines-mass-of-isolated-black-hole-roaming-our-milky-way-galaxy/',
     scenario: 'lensing',
+    params: { lens: 'black-hole' },
     options: [
       'Odległa gwiazda zgaśnie bezpowrotnie, bo czarna dziura pochłonie całe jej światło w Galaktyce',
       'Na niebie pojawi się trwała mgławica świecąca na zielono w miejscu przelotu czarnej dziury',
@@ -424,15 +425,15 @@ export const BATCH_002_ODKRYWCA_QUESTIONS: readonly Question[] = [
   {
     id: 'W38',
     kind: 'what-if',
-    category: 'stars',
+    category: 'solar-system',
     difficulty: 2,
     prompt:
-      'Obiekt wyrzucony przed wiekami z obcego układu planetarnego, taki jak 1I/‘Oumuamua, wpada w pobliże Słońca z prędkością większą od słonecznej prędkości ucieczki. Jak zakończy się jego wizyta?',
+      'Obiekt wyrzucony dawno temu z obcego układu planetarnego, taki jak 1I/‘Oumuamua, wpada w pobliże Słońca z prędkością większą od słonecznej prędkości ucieczki. Jak zakończy się jego wizyta?',
     explanation:
       'Przy tak dużej prędkości przyciąganie Słońca nie jest w stanie zatrzymać przybysza na zamkniętej, eliptycznej orbicie wokół naszej gwiazdy. Grawitacja jedynie ugina jego tor lotu i obiekt przelatuje przez Układ Słoneczny tylko raz po otwartej krzywej hiperbolicznej, po czym wraca między gwiazdy.',
     source: 'https://science.nasa.gov/solar-system/comets/oumuamua/',
     scenario: 'flyby',
-    params: { variant: 'gravity-assist' },
+    params: { variant: 'comet' },
     options: [
       'Wejdzie na kołową orbitę pomiędzy Marsem a Jowiszem i pozostanie tam na stałe',
       'Wyhamuje tuż nad fotosferą Słońca i stanie się nową planetą wewnętrzną',
@@ -441,6 +442,6 @@ export const BATCH_002_ODKRYWCA_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 2,
     theory:
-      'Planetoidy i komety narodzone w naszym układzie krążą po zamkniętych elipsach, ponieważ ich prędkość jest mniejsza od słonecznej prędkości ucieczki. W październiku 2017 roku teleskop Pan-STARRS1 na Hawajach wypatrzył pierwszy potwierdzony obiekt spoza Układu Słonecznego, nazwany 1I/‘Oumuamua. Wydłużony skalisty przybysz przemknął wcześniej blisko Słońca z prędkością ponad 87 kilometrów na sekundę i pod ostrym kątem przeciął płaszczyznę orbit planet. Jego otwarta, hiperboliczna trajektoria dowiodła, że wędrował samotnie przez Drogę Mleczną przez setki milionów lat i nigdy już do Słońca nie powróci.',
+      'Planetoidy i komety narodzone w naszym układzie krążą po zamkniętych elipsach, ponieważ ich prędkość jest mniejsza od słonecznej prędkości ucieczki. W październiku 2017 roku teleskop Pan-STARRS1 na Hawajach wypatrzył pierwszy potwierdzony obiekt spoza Układu Słonecznego, nazwany 1I/‘Oumuamua. Ten niezwykle wydłużony przybysz przemknął wcześniej blisko Słońca z prędkością ponad 87 kilometrów na sekundę i pod ostrym kątem przeciął płaszczyznę orbit planet. Jego otwarta, hiperboliczna trajektoria dowiodła pochodzenia spoza Układu Słonecznego: obiekt mógł wędrować przez Drogę Mleczną setki milionów lat i nigdy już do Słońca nie powróci.',
   },
 ];

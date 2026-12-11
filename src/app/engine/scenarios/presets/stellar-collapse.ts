@@ -84,7 +84,7 @@ class StellarCollapsePreset implements ScenarioPreset {
     }
     this.built = true;
     this.variant = this.resolveVariant(params);
-    this.applyVariantColors();
+    this.applyVariantColors(stringParam(params, ['body'], ''));
     this.context.scene.add(this.root);
     this.context.camera.position.set(0, 1.4, 12.5);
     this.context.camera.lookAt(0, 0, 0);
@@ -184,13 +184,14 @@ class StellarCollapsePreset implements ScenarioPreset {
     throw new RangeError(`Unsupported stellar collapse variant "${variant}"`);
   }
 
-  private applyVariantColors(): void {
+  private applyVariantColors(body: string): void {
     if (this.variant === 'planetary-nebula') {
       this.star.material.color.setHex(0xe56d49);
       this.shell.material.color.setHex(0x73d4d0);
       this.particles.material.color.setHex(0x79e2dc);
     } else if (this.variant === 'ignition') {
-      this.star.material.color.setHex(0x5e3f67);
+      // A gas cloud by default; a growing Jupiter keeps its banded beige tone until fusion starts.
+      this.star.material.color.setHex(body === 'jupiter' ? 0xc79a75 : 0x5e3f67);
       this.shell.material.color.setHex(0xffd17b);
       this.particles.material.color.setHex(0xffbf66);
     } else if (this.variant === 'type-ia') {
@@ -238,7 +239,7 @@ class StellarCollapsePreset implements ScenarioPreset {
     this.particles.material.opacity = (1 - progress * 0.68) * 0.9;
     this.particles.rotation.y = progress * 0.55;
 
-    this.remnant.visible = planetary || this.variant === 'core-collapse' || progress > 0.7;
+    this.remnant.visible = planetary || this.variant === 'core-collapse';
     this.remnant.scale.setScalar(planetary ? 0.8 : progress * 0.7);
   }
 

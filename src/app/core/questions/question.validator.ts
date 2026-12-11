@@ -28,6 +28,20 @@ export const SCENARIO_VARIANT_RULES: Readonly<
     keys: ['variant', 'system', 'type'],
     allowed: ['bh-bh', 'black-hole', 'black-holes', 'ns-ns', 'neutron-star', 'neutron-stars'],
   },
+  'tidal-disruption': {
+    keys: ['variant', 'type'],
+    allowed: [
+      'star',
+      'tde',
+      'star-black-hole',
+      'moon-ring',
+      'roche',
+      'roche-limit',
+      'comet-planet',
+      'comet',
+      'comet-jupiter',
+    ],
+  },
   'stellar-collapse': {
     keys: ['variant', 'type'],
     allowed: [

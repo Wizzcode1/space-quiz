@@ -10,6 +10,24 @@ import { disposeObject, seededRandom, stringParam } from './preset-utils';
 
 type FlybyVariant = 'gravity-assist' | 'comet' | 'ring-crossing';
 
+const PRIMARY_COLORS: Readonly<Record<string, number>> = {
+  sun: 0xffd27d,
+  mercury: 0x9c968e,
+  venus: 0xe6c98f,
+  earth: 0x2f6fd1,
+  mars: 0xb45a3c,
+  jupiter: 0xc79a75,
+  saturn: 0xd8c18c,
+  uranus: 0x72c5cf,
+  neptune: 0x3f6ad8,
+};
+
+const DEFAULT_PRIMARY: Readonly<Record<FlybyVariant, string>> = {
+  'gravity-assist': 'jupiter',
+  comet: 'sun',
+  'ring-crossing': 'saturn',
+};
+
 class FlybyPreset implements ScenarioPreset {
   private readonly root = new THREE.Group();
   private readonly primary = new THREE.Group();
@@ -18,6 +36,8 @@ class FlybyPreset implements ScenarioPreset {
   private readonly rings: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>;
   private readonly path: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial>;
   private variant: FlybyVariant = 'gravity-assist';
+  private primaryColor = PRIMARY_COLORS['jupiter'];
+  private rockyTraveler = false;
   private playbackVersion = 0;
   private stopTensionLoop: (() => void) | null = null;
   private disposed = false;
@@ -87,6 +107,12 @@ class FlybyPreset implements ScenarioPreset {
     }
     this.built = true;
     this.variant = this.resolveVariant(params);
+    const primary = stringParam(params, ['primary', 'body'], DEFAULT_PRIMARY[this.variant]);
+    this.primaryColor = Object.prototype.hasOwnProperty.call(PRIMARY_COLORS, primary)
+      ? PRIMARY_COLORS[primary]
+      : PRIMARY_COLORS[DEFAULT_PRIMARY[this.variant]];
+    this.rockyTraveler =
+      this.variant === 'comet' || stringParam(params, ['traveler'], 'probe') === 'rock';
     this.createVariantBodies();
     this.context.scene.add(this.root);
     this.context.camera.position.set(0, 5.8, 14.5);
@@ -176,24 +202,22 @@ class FlybyPreset implements ScenarioPreset {
   private createVariantBodies(): void {
     const primary = new THREE.Mesh(
       new THREE.SphereGeometry(this.variant === 'comet' ? 1.2 : 1.08, 36, 24),
-      new THREE.MeshBasicMaterial({
-        color:
-          this.variant === 'comet'
-            ? 0xffd27d
-            : this.variant === 'ring-crossing'
-              ? 0xd0a66c
-              : 0x4d96b3,
-      }),
+      new THREE.MeshBasicMaterial({ color: this.primaryColor }),
     );
     primary.name = 'flyby:primary-surface';
     this.primary.add(primary);
 
     const traveler = new THREE.Mesh(
-      this.variant === 'gravity-assist'
-        ? new THREE.BoxGeometry(0.55, 0.22, 0.22)
-        : new THREE.IcosahedronGeometry(0.34, 1),
+      this.rockyTraveler
+        ? new THREE.IcosahedronGeometry(0.34, 1)
+        : new THREE.BoxGeometry(0.55, 0.22, 0.22),
       new THREE.MeshBasicMaterial({
-        color: this.variant === 'comet' ? 0xd4d8dd : 0xe8edf3,
+        color:
+          this.variant === 'comet'
+            ? 0xd4d8dd
+            : this.rockyTraveler
+              ? 0x9c6b4e
+              : 0xe8edf3,
       }),
     );
     traveler.name = 'flyby:traveler-surface';

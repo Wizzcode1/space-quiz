@@ -199,7 +199,7 @@ export class LinearFlybyPreset implements SpeedPreset {
   private createEndpointBody(kind: 'earth' | 'moon', x: number): THREE.Group {
     const body = this.bodyFactory.create(
       kind === 'earth'
-        ? { id: 'earth', name: 'Ziemia', kind: 'planet', color: '#238b83' }
+        ? { id: 'earth', name: 'Ziemia', kind: 'planet', color: '#2f6fd1' }
         : { id: 'moon', name: 'Księżyc', kind: 'moon', color: '#b9bcc2' },
     );
     body.name = `linear-flyby:endpoint:${kind}`;

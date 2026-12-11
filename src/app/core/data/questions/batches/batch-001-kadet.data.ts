@@ -58,7 +58,7 @@ export const BATCH_001_KADET_QUESTIONS: readonly Question[] = [
     options: ['Merkury', 'Mars', 'Saturn', 'Ziemia'],
     correctIndex: 2,
     explanation:
-      'Saturn składa się głównie z lekkich gazów, przede wszystkim wodoru i helu, dlatego jego średnia gęstość jest mniejsza niż gęstość wody. Jako jedyna planeta Układu Słonecznego nie zatonąłby w odpowiednio wielkim basenie.',
+      'Saturn składa się głównie z lekkich gazów, przede wszystkim wodoru i helu, dlatego jego średnia gęstość jest mniejsza niż gęstość wody. Jako jedyna planeta Układu Słonecznego nie zatonęłaby w odpowiednio wielkim basenie.',
     source: 'https://science.nasa.gov/saturn/facts/',
     showcase: {
       id: 'saturn-density',
@@ -101,7 +101,7 @@ export const BATCH_001_KADET_QUESTIONS: readonly Question[] = [
     ],
     correctIndex: 1,
     explanation:
-      'Większość znanych planetoid krąży wokół Słońca w szerokim pasie pomiędzy orbitami Marsa i Jowisza. Choć są ich tam setki tysięcy, łączna masa wszystkich tych skał jest mniejsza od masy naszego Księżyca.',
+      'Większość znanych planetoid krąży wokół Słońca w szerokim pasie pomiędzy orbitami Marsa i Jowisza. Choć astronomowie znają ich już ponad milion, łączna masa wszystkich tych skał jest mniejsza od masy naszego Księżyca.',
     source: 'https://science.nasa.gov/solar-system/asteroids/facts/',
   },
   {
@@ -285,7 +285,7 @@ export const BATCH_001_KADET_QUESTIONS: readonly Question[] = [
       name: 'Słońce',
       kind: 'star',
       radiusKm: 696_340,
-      color: '#f5a623',
+      color: '#ffe8a3',
     },
   },
   {
@@ -418,6 +418,7 @@ export const BATCH_001_KADET_QUESTIONS: readonly Question[] = [
       'Ponieważ Księżyc nie ma gęstej atmosfery, nic nie wyhamuje ani nie spali nadlatującego kamienia po drodze. Okruch uderzy z pełną prędkością prosto w grunt, wybijając nowy krater i wyrzucając na boki fontannę pyłu.',
     source: 'https://science.nasa.gov/moon/lunar-craters/',
     scenario: 'impact',
+    params: { target: 'moon' },
     options: [
       'Spali się wysoko nad Księżycem i w ogóle nie dotknie gruntu',
       'Nie spali się po drodze i uderzy z pełną prędkością w grunt, wybijając krater',
@@ -461,7 +462,7 @@ export const BATCH_001_KADET_QUESTIONS: readonly Question[] = [
       'Fobos powoli zacieśnia swoją orbitę po spirali i nie zdoła utrzymać się na niej w nieskończoność. Za około 50 milionów lat uderzy w Marsa albo rozpadnie się pod wpływem jego przyciągania, tworząc wokół planety pyłowy pierścień.',
     source: 'https://science.nasa.gov/mars/moons/phobos/',
     scenario: 'orbit-change',
-    params: { variant: 'spiral-infall' },
+    params: { variant: 'spiral-infall', system: 'mars-phobos' },
     options: [
       'Oddali się od Marsa i zamieszka w pasie komet za Neptunem',
       'Zapali się od środka i stanie się małym drugim Słońcem',
@@ -504,7 +505,7 @@ export const BATCH_001_KADET_QUESTIONS: readonly Question[] = [
       'Bez potężnego hamowania sonda nie może wylądować ani zatrzymać się na stałej orbicie wokół planety. Przelatuje więc blisko Neptuna, w ciągu niewielu godzin wykonuje cenne zdjęcia oraz pomiary i mknie dalej w głąb kosmosu.',
     source: 'https://science.nasa.gov/mission/voyager/voyager-2/',
     scenario: 'flyby',
-    params: { variant: 'gravity-assist' },
+    params: { variant: 'gravity-assist', primary: 'neptune' },
     options: [
       'Mija planetę w szybkim przelocie, robi z bliska zdjęcia i leci dalej w kosmos',
       'Samoczynnie zatrzymuje się nad chmurami i zawisa nieruchomo na lata',
@@ -527,6 +528,7 @@ export const BATCH_001_KADET_QUESTIONS: readonly Question[] = [
     source:
       'https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/',
     scenario: 'impact',
+    params: { target: 'asteroid', projectile: 'probe' },
     options: [
       'Planetoida wyparowuje bez śladu w jedną sekundę jak kropla wody',
       'Sonda przykleja się do skały bez żadnego pyłu i bez zmiany jej ruchu',

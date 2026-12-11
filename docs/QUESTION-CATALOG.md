@@ -50,15 +50,15 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
   - `linear-flyby` — ruch liniowy z torem porównawczym.
 - **Presety `what-if` (`ScenarioPresetId` i obsługiwane `params.variant`)**:
   - `binary-merger`: `bh-bh` (domyślny), `ns-ns`
-  - `tidal-disruption`: brak wariantów
-  - `stellar-collapse`: `core-collapse` (domyślny), `type-ia`, `planetary-nebula`, `ignition`
-  - `orbit-change`: `central-disappearance` (domyślny), `spiral-infall`, `tidal-shift`
-  - `impact`: brak wariantów
-  - `flyby`: `gravity-assist` (domyślny), `comet`, `ring-crossing`
+  - `tidal-disruption`: `star` (domyślny: gwiazda + czarna dziura), `moon-ring` (księżyc → pierścień wokół planety), `comet-planet` (kometa rozrywana przez Jowisza)
+  - `stellar-collapse`: `core-collapse` (domyślny), `type-ia`, `planetary-nebula`, `ignition`; dla `ignition` opcjonalnie `body: 'jupiter'` (zamiast obłoku gazu startuje beżowy Jowisz)
+  - `orbit-change`: `central-disappearance` (domyślny), `spiral-infall`, `tidal-shift`; opcjonalnie `system`: `sun-earth` (domyślny dla `central-disappearance`), `earth-moon` (domyślny dla `tidal-shift`), `earth-satellite` (domyślny dla `spiral-infall`), `mars-phobos`, `compact-binary`
+  - `impact`: brak wariantów; opcjonalnie `target`: `earth` (domyślny), `moon`, `asteroid` oraz `projectile`: `rock` (domyślny), `probe`
+  - `flyby`: `gravity-assist` (domyślny), `comet`, `ring-crossing`; opcjonalnie `primary`: `sun`, `mercury`, `venus`, `earth`, `mars`, `jupiter` (domyślny dla `gravity-assist`), `saturn` (domyślny dla `ring-crossing`), `uranus`, `neptune` oraz `traveler`: `probe` (domyślny), `rock`
   - `galaxy-merger`: brak wariantów
-  - `lensing`: brak wariantów
+  - `lensing`: brak wariantów; opcjonalnie `lens: 'black-hole'` (samotna ciemna soczewka zamiast gromady galaktyk)
   - `expansion`: brak wariantów
-  - `particle-burst`: `water-vacuum` (domyślny), `cme-aurora`, `pulsar`
+  - `particle-burst`: `water-vacuum` (domyślny), `cme-aurora`, `pulsar`; dla `pulsar` opcjonalnie `source: 'black-hole'` (wirująca czarna dziura z dyskiem i dżetami wzdłuż osi)
   - `event-horizon`: brak wariantów
   - `drop-test`: brak wariantów
   - `rotation-stop`: brak wariantów
@@ -110,7 +110,7 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | S11 | Prędkość ucieczki z Ziemi | `linear-flyby` | 🚀 | 2 |
 | S12 | Voyager 1 względem Słońca | `linear-flyby` | 🚀 | 3 |
 | S13 | Parker Solar Probe w peryhelium | `linear-flyby` | 🚀 | 3 |
-| S14 | Światło (impuls Ziemia → Księżyc) | `linear-flyby` | ⭐ | 2 |
+| S14 | Światło (impuls Ziemia → Księżyc) | `linear-flyby` | 🌍 | 2 |
 | S15 | Andromeda zbliżająca się do Drogi Mlecznej | `linear-flyby` | 🌌 | 4 |
 | S16 | Merkury wokół Słońca (najszybsza planeta) | `orbiting-body` | 🪐 | 2 |
 | S17 | Gwiazda S2 w perycentrum wokół Sagittariusa A* | `orbiting-body` | 🕳️ | 4 |
@@ -123,7 +123,7 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | C02 | Ile Ziem zmieściłoby się w Słońcu? | 🪐 | 2 |
 | C03 | Gdzie jest najwyższa góra Układu Słonecznego? | 🪐 | 1 |
 | C04 | Która planeta ma najkrótszą dobę? | 🪐 | 1 |
-| C05 | Na której planecie doba trwa dłużej niż rok? | 🪐 | 1 |
+| C05 | Na której planecie obrót wokół osi trwa dłużej niż rok? | 🪐 | 1 |
 | C06 | Z czego głównie składają się pierścienie Saturna? | 🪐 | 1 |
 | C07 | Ile leci światło ze Słońca do Ziemi? | 🪐 | 1 |
 | C08 | Która planeta „toczy się” na boku? | 🪐 | 1 |
@@ -135,7 +135,7 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | C14 | Co zasila Słońce? | ⭐ | 1 |
 | C15 | Najbliższa gwiazda po Słońcu? | ⭐ | 1 |
 | C16 | Czym ostatecznie stanie się Słońce? | ⭐ | 2 |
-| C17 | Ile ważyłaby łyżeczka materii gwiazdy neutronowej? | ⭐ | 4 |
+| C17 | Ile ważyłaby kostka cukru materii gwiazdy neutronowej? | ⭐ | 4 |
 | C18 | Najczęstszy typ gwiazd w Galaktyce? | ⭐ | 3 |
 | C19 | Ile trwa droga fotonu z jądra Słońca na powierzchnię? | ⭐ | 4 |
 | C20 | Ile lat ma Wszechświat? | 🌌 | 3 |
@@ -149,12 +149,12 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | C28 | Co oznacza „spaghettyfikacja”? | 🕳️ | 2 |
 | C29 | Kiedy opublikowano pierwsze zdjęcie cienia czarnej dziury? | 🕳️ | 2 |
 | C30 | Jak nazywa się czarna dziura w centrum Drogi Mlecznej? | 🕳️ | 3 |
-| C31 | Czy czarne dziury mogą „wyparować”? | 🕳️ | 4 |
+| C31 | Czy czarne dziury mogą „wyparować”? | 🕳️ | 3 |
 | C32 | Kto pierwszy poleciał w kosmos? | 🚀 | 1 |
 | C33 | Ilu ludzi chodziło po Księżycu? | 🚀 | 2 |
 | C34 | Jak nazywał się pierwszy sztuczny satelita? | 🚀 | 1 |
 | C35 | Który obiekt zbudowany przez człowieka jest najdalej od Ziemi? | 🚀 | 2 |
-| C36 | Kto opisał model heliocentryczny w „De revolutionibus”? | 🚀 | 2 |
+| C36 | Kto w „O obrotach sfer niebieskich” opisał ruch planet wokół Słońca (Kopernik)? | 🪐 | 1 |
 | C37 | Ile wschodów Słońca na dobę widzą astronauci na ISS? | 🚀 | 1 |
 | C38 | Ile sekund człowiek zachowa przytomność w próżni bez skafandra? | 🚀 | 3 |
 | C39 | Dlaczego widzimy zawsze tę samą stronę Księżyca? | 🌍 | 2 |
@@ -205,7 +205,7 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | W01 | Dwie czarne dziury krążą coraz bliżej | Łączą się w jedną, lżejszą niż suma mas — różnica wypromieniowana jako fale grawitacyjne | `binary-merger` | 🕳️ | 3 |
 | W02 | Dwie gwiazdy neutronowe zderzają się | Kilonowa — powstają ciężkie pierwiastki (m.in. złoto) | `binary-merger` | ⭐ | 4 |
 | W03 | Gwiazda zbliża się do supermasywnej czarnej dziury | Rozerwanie pływowe — strumień materii i rozbłysk | `tidal-disruption` | 🕳️ | 2 |
-| W04 | Księżyc wchodzi poniżej granicy Roche’a | Rozpada się i tworzy pierścień wokół planety | `tidal-disruption` | 🌍 | 3 |
+| W04 | Księżyc planety wchodzi poniżej granicy Roche’a | Rozpada się i tworzy pierścień wokół planety | `tidal-disruption` | 🪐 | 3 |
 | W05 | Kometa przelatuje blisko Jowisza | Rozpada się na fragmenty, które uderzają w planetę (jak Shoemaker-Levy 9) | `tidal-disruption` | 🪐 | 2 |
 | W06 | Masywnej gwieździe kończy się paliwo | Kolaps jądra → supernowa → gwiazda neutronowa lub czarna dziura | `stellar-collapse` | ⭐ | 2 |
 | W07 | Biały karzeł zabiera materię towarzyszowi | Supernowa typu Ia — całkowite zniszczenie karła | `stellar-collapse` | ⭐ | 4 |
@@ -239,12 +239,12 @@ Czterostopniowa skala trudności służy autorom pytań do dopasowania słownict
 | W35 | Pływowe wybrzuszenie oceanów Ziemi nieznacznie wyprzedza Księżyc | Księżyc oddala się o ~3,8 cm rocznie, a ziemska doba stopniowo się wydłuża | `orbit-change` (wariant `tidal-shift`) | 🌍 | 2 |
 | W36 | Samotna czarna dziura przelatuje na tle odległej gwiazdy | Mikrosoczewkowanie grawitacyjne przejściowo wzmacnia blask gwiazdy tła | `lensing` | 🕳️ | 2 |
 | W37 | Dwie bogate w gaz galaktyki spiralne zaczynają się przenikać | Obłoki gazu sprężają się, wywołując falę narodzin milionów gwiazd i ogony pływowe | `galaxy-merger` | 🌌 | 2 |
-| W38 | Międzygwiazdowy obiekt (jak 1I/‘Oumuamua) wpada z nadmierną prędkością w pobliże Słońca | Mija Słońce po otwartej orbicie hiperbolicznej i wraca między gwiazdy | `flyby` (wariant `gravity-assist`) | ⭐ | 2 |
-| W39 | Dwa zwarte obiekty (czarne dziury / gwiazdy neutronowe) krążą w próżni przez miliony lat | Orbita zacieśnia się po spirali wskutek emisji fal grawitacyjnych | `orbit-change` (wariant `spiral-infall`) | 🕳️ | 3 |
+| W38 | Międzygwiazdowy obiekt (jak 1I/‘Oumuamua) wpada z nadmierną prędkością w pobliże Słońca | Mija Słońce po otwartej orbicie hiperbolicznej i wraca między gwiazdy | `flyby` (wariant `comet`) | 🪐 | 2 |
+| W39 | Dwa zwarte obiekty (czarne dziury / gwiazdy neutronowe) krążą w próżni przez miliony lat | Orbita zacieśnia się po spirali wskutek emisji fal grawitacyjnych | `binary-merger` (wariant `bh-bh`) | 🕳️ | 3 |
 | W40 | Skorupa magnetara pęka pod naporem ekstremalnego pola magnetycznego | Przebudowa pola wyzwala gigantyczny rozbłysk promieniowania gamma i X | `particle-burst` (wariant `pulsar`) | ⭐ | 3 |
 | W41 | Szybki CME z południowym zwrotem pola magnetycznego uderza w magnetosferę Ziemi | Rekonekcja magnetyczna wywołuje ekstremalną burzę geomagnetyczną i zorze daleko od biegunów | `particle-burst` (wariant `cme-aurora`) | 🌍 | 3 |
-| W42 | Aktywna kometa blisko peryhelium uwalnia lekki gaz i cięższe ziarna pyłu | Rozdział na prosty warkocz jonowy i zakrzywiony warkocz pyłowy | `flyby` (wariant `comet`) | 🚀 | 3 |
-| W43 | Sonda opada na horyzont zdarzeń czarnej dziury o masie miliardów mas Słońca | Siły pływowe na horyzoncie są znikome — przekracza go nienaruszona | `tidal-disruption` | 🕳️ | 4 |
+| W42 | Aktywna kometa blisko peryhelium uwalnia lekki gaz i cięższe ziarna pyłu | Rozdział na prosty warkocz jonowy i zakrzywiony warkocz pyłowy | `flyby` (wariant `comet`) | 🪐 | 3 |
+| W43 | Sonda opada na horyzont zdarzeń czarnej dziury o masie miliardów mas Słońca | Siły pływowe na horyzoncie są znikome — przekracza go nienaruszona | `event-horizon` | 🕳️ | 4 |
 | W44 | Namagnesowana plazma wnika do ergosfery wirującej czarnej dziury Kerra | Proces Blandforda–Znajeka wystrzeliwuje relatywistyczne dżety kosztem energii obrotu | `particle-burst` (wariant `pulsar`) | 🕳️ | 4 |
 | W45 | Dziś z galaktyki zza kosmologicznego horyzontu zdarzeń zostaje wysłany błysk światła | Przyspieszająca ekspansja sprawia, że foton nie dotrze do Drogi Mlecznej nigdy | `expansion` | 🌌 | 4 |
 | W46 | Sonda na wydłużonej orbicie odpala silnik o stałym Δv (efekt Obertha) | Maksymalny przyrost energii mechanicznej uzyskuje w perycentrum | `flyby` (wariant `gravity-assist`) | 🚀 | 4 |

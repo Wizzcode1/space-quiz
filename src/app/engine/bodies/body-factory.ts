@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import type { BodyRef } from '../../core/questions/question.model';
 
-const DEFAULT_PLANET_COLOR = '#238b83';
+// Neutral rocky tone: an unknown planet or moon must not look like Earth (blue) or Mars (red).
+const DEFAULT_PLANET_COLOR = '#a39a8f';
+const RINGED_PLANET_ID = /^saturn(?:$|-)/i;
 const DEFAULT_STAR_TEMPERATURE_K = 5_778;
 const UNIT_RADIUS = 1;
 const SPHERE_SEGMENTS = 48;
@@ -123,7 +125,9 @@ export class BodyFactory {
     planet.name = 'planet:surface';
     visual.add(planet);
 
-    if (options.rings === true) {
+    const showRings =
+      options.rings ?? (reference.kind === 'planet' && RINGED_PLANET_ID.test(reference.id));
+    if (showRings) {
       const rings = new THREE.Mesh(
         this.ringGeometry,
         this.getBasicMaterial('planet-rings', '#b7aa8d', {

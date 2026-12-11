@@ -6,10 +6,23 @@ import type {
   ScenarioPreset,
   ScenarioPresetFactory,
 } from '../scenario.interface';
-import { disposeObject, seededRandom } from './preset-utils';
+import { disposeObject, seededRandom, stringParam } from './preset-utils';
 
 const DEBRIS_COUNT = 560;
 const DUST_COUNT = 760;
+
+type ImpactTarget = 'earth' | 'moon' | 'asteroid';
+
+const TARGET_COLORS: Readonly<Record<ImpactTarget, { surface: number; dust: number }>> = {
+  earth: { surface: 0x2f6fd1, dust: 0xb58b72 },
+  moon: { surface: 0x9da1a8, dust: 0xb4b8bf },
+  asteroid: { surface: 0x8e654b, dust: 0xb58b72 },
+};
+
+const PROJECTILE_COLORS: Readonly<Record<'rock' | 'probe', number>> = {
+  rock: 0xb9a58d,
+  probe: 0xd9e2ef,
+};
 
 class ImpactPreset implements ScenarioPreset {
   private readonly root = new THREE.Group();
@@ -70,12 +83,21 @@ class ImpactPreset implements ScenarioPreset {
     this.root.add(this.target, this.projectile, this.flash, this.shockwave, this.ejecta, this.dust);
   }
 
-  build(_params: ScenarioParams): void {
+  build(params: ScenarioParams): void {
     this.assertActive();
     if (this.built) {
       throw new Error('Impact preset is already built');
     }
     this.built = true;
+    const target = stringParam(params, ['target', 'body'], 'earth');
+    const targetColors =
+      target === 'moon' || target === 'asteroid' ? TARGET_COLORS[target] : TARGET_COLORS.earth;
+    this.target.material.color.setHex(targetColors.surface);
+    this.dust.material.color.setHex(targetColors.dust);
+    const projectile = stringParam(params, ['projectile'], 'rock');
+    this.projectile.material.color.setHex(
+      projectile === 'probe' ? PROJECTILE_COLORS.probe : PROJECTILE_COLORS.rock,
+    );
     this.context.scene.add(this.root);
     this.context.camera.position.set(0, 3.1, 11.5);
     this.context.camera.lookAt(0, 0, 0);

@@ -5,7 +5,7 @@ const EARTH: Readonly<BodyRef> = {
   name: 'Ziemia',
   kind: 'planet',
   radiusKm: 6_371,
-  color: '#238b83',
+  color: '#2f6fd1',
 };
 
 const SUN: Readonly<BodyRef> = {
@@ -13,7 +13,7 @@ const SUN: Readonly<BodyRef> = {
   name: 'Słońce',
   kind: 'star',
   radiusKm: 696_340,
-  color: '#f4b942',
+  color: '#ffe8a3',
 };
 
 export const D01: Readonly<DistanceQuestion> = {
@@ -50,7 +50,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     prompt: 'Jaka jest średnia odległość Ziemi od Słońca?',
     explanation:
       'Jedna jednostka astronomiczna ma 149 597 870,7 km i odpowiada średniej odległości Ziemia–Słońce. Światło ze Słońca dociera do nas po około 8 minutach 20 sekundach.',
-    source: 'https://science.nasa.gov/solar-system/planets/earth/facts/',
+    source: 'https://science.nasa.gov/earth/facts/',
     bodies: [EARTH, SUN],
     targetKm: 149_597_870.7,
     scale: { minKm: 1_000_000, maxKm: 1_000_000_000 },
@@ -61,9 +61,9 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     kind: 'distance',
     category: 'solar-system',
     difficulty: 2,
-    prompt: 'Ile kilometrów dzieli Ziemię od Marsa podczas przeciętnego rozdzielenia obu planet?',
+    prompt: 'Jaka jest przeciętna odległość między Ziemią a Marsem?',
     explanation:
-      'Średnia odległość między Ziemią i Marsem wynosi w przybliżeniu 225 milionów km. Pozycje obu planet ciągle się zmieniają, więc odległość jest znacznie mniejsza podczas opozycji.',
+      'Odległość między Ziemią a Marsem zmienia się od około 55 do około 400 milionów km, a jako przeciętną wartość podaje się zwykle około 225 milionów km. Najbliżej siebie planety są podczas opozycji Marsa, a najdalej, gdy znajdują się po przeciwnych stronach Słońca.',
     source: 'https://science.nasa.gov/mars/facts/',
     bodies: [
       EARTH,
@@ -95,7 +95,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
         name: 'Wenus',
         kind: 'planet',
         radiusKm: 6_052,
-        color: '#d7a85f',
+        color: '#e6c98f',
       },
     ],
     targetKm: 38_000_000,
@@ -155,7 +155,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     difficulty: 3,
     prompt: 'Ile wynosi średnia odległość Plutona od Słońca?',
     explanation:
-      'Pluton krąży średnio 5,9 miliarda km od Słońca. Jego silnie wydłużona orbita miejscami prowadzi go bliżej Słońca niż Neptuna.',
+      'Pluton krąży średnio 5,9 miliarda km od Słońca. Jego silnie wydłużona orbita przez część obiegu prowadzi go bliżej Słońca niż Neptun.',
     source: 'https://science.nasa.gov/dwarf-planets/pluto/facts/',
     bodies: [
       SUN,
@@ -230,7 +230,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     prompt: 'Jak wysoko nad powierzchnią Ziemi biegnie orbita geostacjonarna?',
     explanation:
       'Orbita geostacjonarna leży około 35 786 km nad równikiem. Satelita na tej orbicie okrąża Ziemię dokładnie raz na dobę, więc pozostaje nad tym samym miejscem.',
-    source: 'https://www.nasa.gov/directorates/esd/space-weather-program/orbits/',
+    source: 'https://www.esa.int/Enabling_Support/Space_Transportation/Types_of_orbits',
     bodies: [
       {
         id: EARTH.id,
@@ -278,12 +278,12 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     kind: 'distance',
     category: 'exploration',
     difficulty: 3,
-    prompt: 'Jak daleko od Słońca znajdzie się Voyager 1 około roku 2026?',
+    prompt: 'Jak daleko od Ziemi znajdował się Voyager 1 pod koniec 2026 roku?',
     explanation:
-      'Około 2026 roku Voyager 1 będzie oddalony od Słońca o mniej więcej 25 miliardów km. To ponad 169 jednostek astronomicznych, a sygnał radiowy potrzebuje ponad 23 godzin na przebycie tej drogi.',
+      '18 listopada 2026 roku Voyager 1 jako pierwszy obiekt zbudowany przez człowieka oddalił się od Ziemi na jeden dzień świetlny, czyli około 25,9 miliarda km. To około 173 jednostek astronomicznych, więc sygnał radiowy potrzebuje pełnej doby na przebycie tej drogi.',
     source: 'https://science.nasa.gov/mission/voyager/voyager-1/',
     bodies: [
-      SUN,
+      EARTH,
       {
         id: 'voyager-1',
         name: 'Voyager 1',
@@ -292,7 +292,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
         color: '#d6c58f',
       },
     ],
-    targetKm: 25_300_000_000,
+    targetKm: 25_900_000_000,
     scale: { minKm: 1_000_000_000, maxKm: 100_000_000_000 },
     defaultUnit: 'au',
   },
@@ -348,7 +348,7 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     difficulty: 3,
     prompt: 'Jak daleko od Słońca znajduje się Syriusz?',
     explanation:
-      'Syriusz leży około 8,6 roku świetlnego od Słońca. Jest to najjaśniejsza gwiazda nocnego nieba, choć prawdziwy układ tworzą dwie gwiazdy.',
+      'Syriusz leży około 8,6 roku świetlnego od Słońca. Jest to najjaśniejsza gwiazda nocnego nieba, choć w rzeczywistości tworzą ją dwie gwiazdy: jasny Syriusz A i słaby biały karzeł Syriusz B.',
     source: 'https://science.nasa.gov/universe/stars/',
     bodies: [
       SUN,
@@ -371,8 +371,9 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     difficulty: 3,
     prompt: 'Jak daleko od Ziemi znajduje się Betelgeza?',
     explanation:
-      'Betelgeza znajduje się około 550–650 lat świetlnych od Ziemi; do pytania przyjmujemy 640 lat świetlnych. Jest czerwonym nadolbrzymem, który przygotowuje się do końcowego etapu ewolucji.',
-    source: 'https://science.nasa.gov/universe/exoplanets/what-is-betelgeuse/',
+      'Pomiary odległości Betelgezy dają wyniki od około 550 do ponad 700 lat świetlnych; w pytaniu przyjmujemy 640 lat świetlnych. Jest czerwonym nadolbrzymem, który zbliża się do końcowego etapu ewolucji.',
+    source:
+      'https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/',
     bodies: [
       EARTH,
       {
@@ -394,8 +395,8 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     difficulty: 3,
     prompt: 'Jak daleko od centrum Drogi Mlecznej znajduje się Słońce?',
     explanation:
-      'Słońce znajduje się około 26 000 lat świetlnych od centrum Drogi Mlecznej. Okolica gwiazdy centralnej zawiera supermasywną czarną dziurę Sagittarius A*.',
-    source: 'https://science.nasa.gov/universe/galaxies/milky-way/',
+      'Słońce znajduje się około 27 000 lat świetlnych od centrum Drogi Mlecznej. W samym centrum Galaktyki leży supermasywna czarna dziura Sagittarius A*.',
+    source: 'https://www.eso.org/public/news/eso2208-eht-mw/',
     bodies: [
       SUN,
       {
@@ -403,10 +404,10 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
         name: 'Centrum Galaktyki',
         kind: 'black-hole',
         radiusKm: 12_000_000,
-        color: '#05070e',
+        color: '#e9863a',
       },
     ],
-    targetKm: 246_000_000_000_000_000,
+    targetKm: 255_400_000_000_000_000,
     scale: { minKm: 10_000_000_000_000_000, maxKm: 1_000_000_000_000_000_000 },
     defaultUnit: 'light_years',
   },
@@ -417,8 +418,8 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     difficulty: 3,
     prompt: 'Jaka jest przybliżona średnica dysku Drogi Mlecznej?',
     explanation:
-      'Widoczny dysk Drogi Mlecznej ma średnicę około 100 000 lat świetlnych. Rozciągające się poza nim halo jest znacznie większe i zawiera ciemną materię.',
-    source: 'https://science.nasa.gov/universe/galaxies/milky-way/',
+      'Widoczny dysk Drogi Mlecznej ma średnicę ponad 100 000 lat świetlnych. Rozciągające się poza nim halo jest znacznie większe i zawiera ciemną materię.',
+    source: 'https://science.nasa.gov/universe/galaxies/',
     bodies: [
       {
         id: 'milky-way-edge-a',
@@ -471,16 +472,16 @@ export const DISTANCE_QUESTIONS: readonly Readonly<DistanceQuestion>[] = [
     difficulty: 4,
     prompt: 'Jak daleko od Ziemi znajduje się M87*, pierwsza sfotografowana czarna dziura?',
     explanation:
-      'M87* leży w galaktyce Messier 87 około 55 milionów lat świetlnych od Ziemi. W 2019 roku teleskop Event Horizon Telescope opublikował pierwszy obraz cienia supermasywnej czarnej dziury.',
-    source: 'https://science.nasa.gov/missions/event-horizon-telescope/',
+      'M87* leży w galaktyce Messier 87 około 55 milionów lat świetlnych od Ziemi i ma masę około 6,5 miliarda mas Słońca. W 2019 roku sieć radioteleskopów Event Horizon Telescope opublikowała pierwszy obraz cienia supermasywnej czarnej dziury.',
+    source: 'https://www.eso.org/public/news/eso1907/',
     bodies: [
       EARTH,
       {
         id: 'm87-star',
         name: 'M87*',
         kind: 'black-hole',
-        radiusKm: 28_000_000_000,
-        color: '#05070e',
+        radiusKm: 19_000_000_000,
+        color: '#e9863a',
       },
     ],
     targetKm: 520_000_000_000_000_000_000,

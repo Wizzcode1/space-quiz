@@ -6,7 +6,7 @@ import type {
   ScenarioPreset,
   ScenarioPresetFactory,
 } from '../scenario.interface';
-import { disposeObject } from './preset-utils';
+import { disposeObject, stringParam } from './preset-utils';
 
 const LENSING_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
@@ -185,12 +185,15 @@ class LensingPreset implements ScenarioPreset {
     this.root.add(this.backdrop, this.einsteinRing, this.lensCluster);
   }
 
-  build(_params: ScenarioParams): void {
+  build(params: ScenarioParams): void {
     this.assertActive();
     if (this.built) {
       throw new Error('Lensing preset is already built');
     }
     this.built = true;
+    if (stringParam(params, ['lens'], 'cluster') === 'black-hole') {
+      this.applyBlackHoleLens();
+    }
     this.context.scene.add(this.root);
     this.context.camera.position.set(0, 0, 14);
     this.context.camera.lookAt(0, 0, 0);
@@ -277,6 +280,19 @@ class LensingPreset implements ScenarioPreset {
 
   private setFinalState(): void {
     this.setOutcomeState(1);
+  }
+
+  /** A lone stellar black hole: no glowing cluster members, just a dark compact lens. */
+  private applyBlackHoleLens(): void {
+    this.lensCluster.children.forEach((child) => {
+      child.visible = child.name === 'lensing:cluster-core';
+    });
+    const core = this.lensCluster.getObjectByName('lensing:cluster-core');
+    if (core instanceof THREE.Mesh && core.material instanceof THREE.MeshBasicMaterial) {
+      core.material.color.setHex(0x05070e);
+      core.material.opacity = 1;
+      core.scale.setScalar(0.45);
+    }
   }
 
   private stopTension(): void {

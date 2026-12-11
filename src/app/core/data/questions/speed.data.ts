@@ -5,7 +5,7 @@ const EARTH: Readonly<BodyRef> = {
   name: 'Ziemia',
   kind: 'planet',
   radiusKm: 6_371,
-  color: '#238b83',
+  color: '#2f6fd1',
 };
 
 const MOON: Readonly<BodyRef> = {
@@ -29,7 +29,7 @@ const SUN: Readonly<BodyRef> = {
   name: 'Słońce',
   kind: 'star',
   radiusKm: 696_340,
-  color: '#f4b942',
+  color: '#ffe8a3',
 };
 
 export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
@@ -62,6 +62,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     targetKmS: 0.286,
     scale: { minKmS: 0.03, maxKmS: 3 },
     defaultUnit: 'km_h',
+    latitudeDeg: 52,
   },
   {
     id: 'S03',
@@ -91,7 +92,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     difficulty: 3,
     prompt: 'Jak szybko obraca się powierzchnia Wenus na równiku?',
     explanation:
-      'Wenus potrzebuje 243 ziemskich dni na jeden obrót, dlatego jej równik porusza się zaledwie z prędkością około 0,0018 km/s, czyli 6,5 km/h. To wolniej niż przeciętne marszowe tempo człowieka.',
+      'Wenus potrzebuje 243 ziemskich dni na jeden obrót, dlatego jej równik porusza się zaledwie z prędkością około 0,0018 km/s, czyli 6,5 km/h. To mniej więcej tempo bardzo szybkiego marszu człowieka.',
     source: 'https://science.nasa.gov/venus/facts/',
     preset: 'rotating-body',
     subject: {
@@ -99,7 +100,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
       name: 'Wenus',
       kind: 'planet',
       radiusKm: 6_052,
-      color: '#d7a85f',
+      color: '#e6c98f',
     },
     targetKmS: 0.0018,
     scale: { minKmS: 0.0001, maxKmS: 1 },
@@ -112,7 +113,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     difficulty: 2,
     prompt: 'Z jaką prędkością Ziemia krąży wokół Słońca?',
     explanation:
-      'Ziemia porusza się po orbicie wokół Słońca z prędkością średnio 29,8 km/s. W ciągu jednej sekundy pokonuje niemal 30 km, czyli około 35 razy więcej niż dźwięk w powietrzu.',
+      'Ziemia porusza się po orbicie wokół Słońca z prędkością średnio 29,8 km/s. W ciągu jednej sekundy pokonuje niemal 30 km, czyli porusza się około 87 razy szybciej niż dźwięk w powietrzu.',
     source: 'https://science.nasa.gov/earth/facts/',
     preset: 'orbiting-body',
     subject: EARTH,
@@ -157,8 +158,8 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     difficulty: 3,
     prompt: 'Z jaką prędkością Słońce okrąża centrum Drogi Mlecznej?',
     explanation:
-      'Słońce wraz z całym Układem Słonecznym porusza się wokół centrum Galaktyki z prędkością około 220 km/s. Pełne okrążenie zajmuje mu około 230 milionów lat.',
-    source: 'https://science.nasa.gov/universe/galaxies/milky-way/',
+      'Słońce wraz z całym Układem Słonecznym okrąża centrum Galaktyki z prędkością rzędu 200–230 km/s (NASA podaje średnio około 720 000 km/h). Pełne okrążenie zajmuje mu około 230 milionów lat.',
+    source: 'https://science.nasa.gov/sun/facts/',
     preset: 'orbiting-body',
     subject: SUN,
     targetKmS: 220,
@@ -172,7 +173,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     difficulty: 3,
     prompt: 'Jak szybko porusza się kometa Halleya w peryhelium?',
     explanation:
-      'W punkcie najbliższym Słońcu kometa Halleya osiąga około 54,6 km/s. To ponad 200 000 km/h, czyli ponad dwa razy szybciej niż Ziemia na swojej orbicie.',
+      'W punkcie najbliższym Słońcu kometa Halleya osiąga około 54,6 km/s. To prawie 200 000 km/h, czyli niemal dwa razy szybciej niż Ziemia na swojej orbicie.',
     source: 'https://science.nasa.gov/solar-system/comets/1p-halley/',
     preset: 'linear-flyby',
     subject: {
@@ -193,7 +194,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     difficulty: 3,
     prompt: 'Z jaką prędkością meteor z roju Perseidów wchodzi w atmosferę Ziemi?',
     explanation:
-      'Meteoroidy z roju Perseidów uderzają w atmosferę z prędkością około 59 km/s. Każdą sekundę mogą pokonać więc drogę równą niemal 60 kilometrom, pozostawiając jasny, krótki ślad.',
+      'Meteoroidy z roju Perseidów uderzają w atmosferę z prędkością około 59 km/s. W każdej sekundzie pokonują więc niemal 60 kilometrów, pozostawiając jasny, krótki ślad.',
     source: 'https://science.nasa.gov/solar-system/meteors-meteorites/perseids/',
     preset: 'linear-flyby',
     subject: {
@@ -214,8 +215,8 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     difficulty: 2,
     prompt: 'Jaką prędkość przy powierzchni Ziemi trzeba osiągnąć, aby uciec z jej grawitacji?',
     explanation:
-      'Pierwsza prędkość ucieczki z powierzchni Ziemi wynosi około 11,2 km/s po zaniedbaniu oporu atmosfery. Jest to mniej więcej 47 razy szybciej niż rejsowy samolot.',
-    source: 'https://www.nasa.gov/wp-content/uploads/2023/03/earth-fact-sheet.pdf',
+      'Prędkość ucieczki z powierzchni Ziemi, zwana drugą prędkością kosmiczną, wynosi około 11,2 km/s po pominięciu oporu atmosfery. Jest to mniej więcej 45 razy szybciej niż rejsowy samolot.',
+    source: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html',
     preset: 'linear-flyby',
     subject: {
       id: 'escape-craft',
@@ -235,7 +236,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     difficulty: 3,
     prompt: 'Z jaką prędkością Voyager 1 oddala się od Słońca?',
     explanation:
-      'Voyager 1 przemieszcza się względem Słońca z prędkością około 17 km/s. W każdej sekundzie pokonuje tyle kilometrów, ile rejsowy samolot przelatuje w niecałą minutę.',
+      'Voyager 1 przemieszcza się względem Słońca z prędkością około 17 km/s. W każdej sekundzie pokonuje tyle kilometrów, ile rejsowy samolot przelatuje w ponad minutę.',
     source: 'https://science.nasa.gov/mission/voyager/voyager-1/',
     preset: 'linear-flyby',
     subject: {
@@ -254,9 +255,9 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     kind: 'speed',
     category: 'exploration',
     difficulty: 3,
-    prompt: 'Jak szybko przelatywała sonda Parker Solar Probe przez peryhelium swojej najbliższej orbity?',
+    prompt: 'Jak szybko pędzi sonda Parker Solar Probe w peryhelium swoich najbliższych przelotów obok Słońca?',
     explanation:
-      'W peryhelium zaplanowanych bliskich przelotów Parker Solar Probe osiąga około 192 km/s. To ponad 690 000 km/h — około 1/1 500 prędkości światła.',
+      'Od grudnia 2024 roku w peryhelium najbliższych przelotów Parker Solar Probe osiąga około 192 km/s. To prawie 700 000 km/h, czyli około 0,06% prędkości światła.',
     source: 'https://science.nasa.gov/mission/parker-solar-probe/',
     preset: 'linear-flyby',
     subject: {
@@ -273,7 +274,7 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
   {
     id: 'S14',
     kind: 'speed',
-    category: 'stars',
+    category: 'earth-moon',
     difficulty: 2,
     prompt: 'Z jaką prędkością światło przemieszcza się z Ziemi do Księżyca?',
     explanation:
@@ -297,8 +298,9 @@ export const SPEED_QUESTIONS: readonly Readonly<SpeedQuestion>[] = [
     difficulty: 4,
     prompt: 'Z jaką prędkością Galaktyka Andromedy zbliża się do Drogi Mlecznej?',
     explanation:
-      'Andromeda zbliża się do Drogi Mlecznej z prędkością radialną około 110 km/s. Równocześnie obie galaktyki są oddalone o 2,5 miliona lat świetlnych, więc ich spotkanie zajmie jeszcze kilka miliardów lat.',
-    source: 'https://science.nasa.gov/universe/galaxies/andromeda-galaxy/',
+      'Andromeda zbliża się do Drogi Mlecznej z prędkością około 110 km/s, czyli około 400 000 km/h. Ponieważ obie galaktyki dzieli 2,5 miliona lat świetlnych, ich bliskie spotkanie może nastąpić dopiero za kilka miliardów lat.',
+    source:
+      'https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/',
     preset: 'linear-flyby',
     subject: {
       id: 'andromeda',

@@ -6,16 +6,57 @@ import type {
   ScenarioPreset,
   ScenarioPresetFactory,
 } from '../scenario.interface';
-import { disposeObject, seededRandom } from './preset-utils';
+import { disposeObject, seededRandom, stringParam } from './preset-utils';
 
 const STREAM_PARTICLES = 720;
+
+type TidalVariant = 'star' | 'moon-ring' | 'comet-planet';
+
+interface TidalStyle {
+  readonly centralColor: number;
+  readonly victimColor: number;
+  readonly victimScale: number;
+  readonly streamColor: number;
+  readonly diskColor: number;
+  /** Final debris disk/ring opacity; 0 hides it (fragments fall onto the planet). */
+  readonly diskOpacity: number;
+}
+
+const TIDAL_STYLES: Readonly<Record<TidalVariant, TidalStyle>> = {
+  star: {
+    centralColor: 0x000108,
+    victimColor: 0xffbd78,
+    victimScale: 1,
+    streamColor: 0xffb46b,
+    diskColor: 0xff9b4f,
+    diskOpacity: 0.72,
+  },
+  'moon-ring': {
+    centralColor: 0xd8c18c,
+    victimColor: 0xa8acb5,
+    victimScale: 0.6,
+    streamColor: 0xd6d9df,
+    diskColor: 0xcfc6b0,
+    diskOpacity: 0.62,
+  },
+  'comet-planet': {
+    centralColor: 0xc79a75,
+    victimColor: 0xc9d8e8,
+    victimScale: 0.38,
+    streamColor: 0xdfe8f2,
+    diskColor: 0xdfe8f2,
+    diskOpacity: 0,
+  },
+};
 
 class TidalDisruptionPreset implements ScenarioPreset {
   private readonly root = new THREE.Group();
   private readonly blackHole = new THREE.Group();
+  private readonly centralBody: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>;
   private readonly star: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>;
   private readonly stream: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
   private readonly disk: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>;
+  private style: TidalStyle = TIDAL_STYLES.star;
   private playbackVersion = 0;
   private stopTensionLoop: (() => void) | null = null;
   private disposed = false;
@@ -24,11 +65,12 @@ class TidalDisruptionPreset implements ScenarioPreset {
   constructor(private readonly context: ScenarioContext) {
     this.root.name = 'scenario:tidal-disruption';
     this.blackHole.name = 'tidal-disruption:black-hole';
-    const eventHorizon = new THREE.Mesh(
+    this.centralBody = new THREE.Mesh(
       new THREE.SphereGeometry(1.05, 36, 24),
       new THREE.MeshBasicMaterial({ color: 0x000108 }),
     );
-    this.blackHole.add(eventHorizon);
+    this.centralBody.name = 'tidal-disruption:central-body';
+    this.blackHole.add(this.centralBody);
 
     this.star = new THREE.Mesh(
       new THREE.SphereGeometry(0.9, 36, 24),
@@ -76,12 +118,17 @@ class TidalDisruptionPreset implements ScenarioPreset {
     this.root.add(this.blackHole, this.star, this.stream, this.disk);
   }
 
-  build(_params: ScenarioParams): void {
+  build(params: ScenarioParams): void {
     this.assertActive();
     if (this.built) {
       throw new Error('Tidal disruption preset is already built');
     }
+    this.style = TIDAL_STYLES[this.resolveVariant(params)];
     this.built = true;
+    this.centralBody.material.color.setHex(this.style.centralColor);
+    this.star.material.color.setHex(this.style.victimColor);
+    this.stream.material.color.setHex(this.style.streamColor);
+    this.disk.material.color.setHex(this.style.diskColor);
     this.context.scene.add(this.root);
     this.context.camera.position.set(0, 7.2, 14);
     this.context.camera.lookAt(0, 0, 0);
@@ -105,9 +152,7 @@ class TidalDisruptionPreset implements ScenarioPreset {
     }
     this.stopTensionLoop = this.context.timeline.loop(2.6, (progress) => {
       const pulse = 0.5 - Math.cos(progress * Math.PI * 2) * 0.5;
-      this.star.scale.x = 1.65 + pulse * 0.12;
-      this.star.scale.y = 0.74 - pulse * 0.04;
-      this.star.scale.z = 0.74 - pulse * 0.04;
+      this.setVictimShape(1.65 + pulse * 0.12, 0.74 - pulse * 0.04);
       this.stream.material.opacity = pulse * 0.08;
     });
   }
@@ -121,7 +166,7 @@ class TidalDisruptionPreset implements ScenarioPreset {
       (progress) => {
         const stretch = easeInOutCubic(progress);
         this.star.position.x = 1.2 - progress * 0.35;
-        this.star.scale.set(1.65 + stretch * 2.2, 0.74 - stretch * 0.58, 0.74 - stretch * 0.58);
+        this.setVictimShape(1.65 + stretch * 2.2, 0.74 - stretch * 0.58);
         this.star.material.opacity = 1 - stretch * 0.45;
         this.stream.material.opacity = stretch * 0.8;
         this.stream.scale.setScalar(0.25 + stretch * 0.75);
@@ -136,7 +181,7 @@ class TidalDisruptionPreset implements ScenarioPreset {
       this.star.visible = progress < 1;
       this.star.material.opacity = Math.max(0, 0.55 - progress * 0.55);
       this.stream.material.opacity = 0.8 - progress * 0.18;
-      this.disk.material.opacity = progress * 0.72;
+      this.disk.material.opacity = progress * this.style.diskOpacity;
       this.disk.scale.setScalar(0.55 + progress * 0.45);
       this.stream.rotation.z = progress * Math.PI * 0.55;
     });
@@ -165,7 +210,7 @@ class TidalDisruptionPreset implements ScenarioPreset {
   private setSetupState(progress: number): void {
     const distance = 7.2 - progress * 5.4;
     this.star.position.set(distance, 0.35, 0);
-    this.star.scale.set(1 + progress * 0.65, 1 - progress * 0.26, 1 - progress * 0.26);
+    this.setVictimShape(1 + progress * 0.65, 1 - progress * 0.26);
     this.star.visible = true;
     this.star.material.opacity = 1;
     this.stream.material.opacity = progress * 0.04;
@@ -179,9 +224,28 @@ class TidalDisruptionPreset implements ScenarioPreset {
     this.stream.material.opacity = 0.62;
     this.stream.scale.setScalar(1);
     this.stream.rotation.z = Math.PI * 0.55;
-    this.disk.material.opacity = 0.72;
+    this.disk.material.opacity = this.style.diskOpacity;
     this.disk.scale.setScalar(1);
     this.root.rotation.z = 0.18;
+  }
+
+  private resolveVariant(params: ScenarioParams): TidalVariant {
+    const variant = stringParam(params, ['variant', 'type'], 'star');
+    if (variant === 'star' || variant === 'tde' || variant === 'star-black-hole') {
+      return 'star';
+    }
+    if (variant === 'moon-ring' || variant === 'roche' || variant === 'roche-limit') {
+      return 'moon-ring';
+    }
+    if (variant === 'comet-planet' || variant === 'comet' || variant === 'comet-jupiter') {
+      return 'comet-planet';
+    }
+    throw new RangeError(`Unsupported tidal disruption variant "${variant}"`);
+  }
+
+  private setVictimShape(stretch: number, squash: number): void {
+    const scale = this.style.victimScale;
+    this.star.scale.set(stretch * scale, squash * scale, squash * scale);
   }
 
   private stopTension(): void {

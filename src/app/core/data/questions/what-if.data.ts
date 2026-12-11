@@ -30,27 +30,27 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     prompt: 'Dwie niezwykle gęste gwiazdy neutronowe zbliżają się po spirali i zderzają ze sobą. Co powstaje w wyniku tej kolizji?',
     explanation:
       'Zderzenie gwiazd neutronowych wywołuje wybuch zwany kilonową, któremu towarzyszą fale grawitacyjne i wyrzut gęstej materii. W tych ekstremalnych warunkach powstają ciężkie pierwiastki, takie jak złoto i platyna.',
-    source: 'https://science.nasa.gov/universe/neutron-stars/',
+    source: 'https://www.ligo.caltech.edu/page/press-release-gw170817',
     scenario: 'binary-merger',
     params: { variant: 'ns-ns' },
     options: [
       'Wybuch kilonowej, w którym powstają ciężkie pierwiastki, na przykład złoto',
-      'Spokojne połączenie w zwykłą gwiazdę podobną do Słońca',
-      'Zamarznięta planeta skalista bogata w wodór i hel',
-      'Cichy rozpad na pas planetoid bez żadnego rozbłysku',
+      'Supernowa typu Ia, która rozrywa obie gwiazdy bez śladu',
+      'Natychmiastowa czarna dziura, która pochłania całą materię bez żadnego błysku',
+      'Wybuch nowej klasycznej, po którym obie gwiazdy krążą dalej nienaruszone',
     ],
     correctIndex: 0,
     theory:
-      'Gwiazdy neutronowe są tak gęste, że łyżeczka ich materii ważyłaby na Ziemi setki milionów ton. Kiedy dwie takie gwiazdy się zderzają, wyrzucają w kosmos chmurę neutronów, z których błyskawicznie zlepiają się najcięższe atomy. Naukowcy szacują, że jedno takie zderzenie potrafi wytworzyć ilość złota o masie kilkudziesięciu planet wielkości Ziemi. Duża część złota w biżuterii na naszej planecie pochodzi właśnie z dawnych kilonowych.',
+      'Gwiazdy neutronowe są tak gęste, że kostka cukru ich materii ważyłaby na Ziemi około miliarda ton. Kiedy dwie takie gwiazdy się zderzają, wyrzucają w kosmos chmurę bogatą w neutrony, z której błyskawicznie powstają najcięższe atomy. Według szacunków dla zderzenia zaobserwowanego w 2017 roku mogło ono wytworzyć złoto o masie kilku, a nawet kilkunastu planet takich jak Ziemia. Duża część złota w biżuterii na naszej planecie pochodzi prawdopodobnie właśnie z dawnych kilonowych.',
   },
   {
     id: 'W03',
     kind: 'what-if',
     category: 'black-holes',
     difficulty: 2,
-    prompt: 'Zwykła gwiazda zbliża się zbyt mocno do supermasywnej czarnej dziury. Co się z nią stanie?',
+    prompt: 'Zwykła gwiazda zbliża się zbyt mocno do supermasywnej czarnej dziury o masie kilku milionów Słońc, takiej jak ta w centrum Drogi Mlecznej. Co się z nią stanie?',
     explanation:
-      'Różnica przyciągania między bliższą i dalszą stroną gwiazdy rozciąga ją w długi strumień gazu zwany rozerwaniem pływowym. Część materii opada po spirali na czarną dziurę, rozgrzewa się i wywołuje potężny rozbłysk.',
+      'Różnica przyciągania między bliższą i dalszą stroną gwiazdy rozciąga ją w długi strumień gazu — to zjawisko nazywa się rozerwaniem pływowym. Część materii opada po spirali na czarną dziurę, rozgrzewa się i wywołuje potężny rozbłysk.',
     source: 'https://science.nasa.gov/universe/black-holes/',
     scenario: 'tidal-disruption',
     options: [
@@ -61,18 +61,19 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     ],
     correctIndex: 2,
     theory:
-      'Przyciąganie czarnej dziury rośnie tak gwałtownie, że działa znacznie silniej na bliższą stronę gwiazdy niż na jej drugą połowę. Ta różnica rozciąga gwiazdę w cienką wstęgę gazu, co astronomowie nazywają żartobliwie spaghettyfikacją. Około połowy tej materii zostaje wyrzucone w kosmos, a reszta wpada w wir wokół czarnej dziury i rozgrzewa się do milionów stopni. Taki rozbłysk potrafi świecić jaśniej niż miliard Słońc przez kilka miesięcy.',
+      'Przyciąganie czarnej dziury rośnie tak gwałtownie, że działa znacznie silniej na bliższą stronę gwiazdy niż na jej drugą połowę. Ta różnica rozciąga gwiazdę w cienką wstęgę gazu, co astronomowie nazywają żartobliwie spaghettyfikacją. Mniej więcej połowa tej materii zostaje wyrzucona w kosmos, a reszta wpada w wir wokół czarnej dziury i rozgrzewa się do milionów stopni. Taki rozbłysk potrafi świecić jaśniej niż miliard Słońc przez kilka miesięcy.',
   },
   {
     id: 'W04',
     kind: 'what-if',
-    category: 'earth-moon',
+    category: 'solar-system',
     difficulty: 3,
-    prompt: 'Księżyc stopniowo zacieśnia orbitę i przekracza granicę Roche’a swojej planety. Jaki będzie skutek?',
+    prompt: 'Pewien księżyc stopniowo zacieśnia orbitę i przekracza granicę Roche’a swojej planety. Jaki będzie skutek?',
     explanation:
       'Poniżej granicy Roche’a siły pływowe planety stają się silniejsze niż własna grawitacja księżyca. Księżyc rozpada się na niezliczone odłamki, które z czasem rozkładają się w pierścień wokół planety.',
     source: 'https://science.nasa.gov/saturn/facts/',
     scenario: 'tidal-disruption',
+    params: { variant: 'moon-ring' },
     options: [
       'Księżyc gwałtownie przyspiesza i ucieka poza układ planetarny',
       'Rozpada się na odłamki i tworzy pierścień wokół planety',
@@ -93,6 +94,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
       'Potężna grawitacja Jowisza rozrywa słabo spojone jądro komety na łańcuch mniejszych fragmentów. Odłamki mogą następnie uderzać w planetę jeden po drugim, jak stało się z kometą Shoemaker-Levy 9.',
     source: 'https://science.nasa.gov/solar-system/comets/p-shoemaker-levy-9/',
     scenario: 'tidal-disruption',
+    params: { variant: 'comet-planet' },
     options: [
       'Kometa zamarza na twardą skałę i staje się nowym księżycem Jowisza',
       'Jej lód natychmiast zamienia się w metaliczne jądro',
@@ -101,7 +103,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     ],
     correctIndex: 2,
     theory:
-      'Komety to luźne bryły lodu, pyłu i kamieni, więc łatwo pękają pod wpływem silnej grawitacji wielkich planet. W 1992 roku Jowisz rozerwał kometę Shoemaker-Levy 9 na ponad 20 kawałków ułożonych jak sznur pereł. Dwa lata później te fragmenty uderzały w atmosferę Jowisza z prędkością około 216 000 kilometrów na godzinę. Największe ślady po wybuchach były większe niż cała Ziemia i było je widać nawet przez małe teleskopy.',
+      'Komety to luźne bryły lodu, pyłu i kamieni, więc łatwo pękają pod wpływem silnej grawitacji wielkich planet. W 1992 roku Jowisz rozerwał kometę Shoemaker-Levy 9 na ponad 20 kawałków ułożonych jak sznur pereł. Dwa lata później te fragmenty uderzały w atmosferę Jowisza z prędkością około 216 000 kilometrów na godzinę. Największe ciemne ślady po wybuchach dorównywały rozmiarami całej Ziemi i było je widać nawet przez małe teleskopy.',
   },
   {
     id: 'W06',
@@ -110,7 +112,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     difficulty: 2,
     prompt: 'Bardzo masywnej gwieździe kończy się paliwo termojądrowe w jej jądrze. Co dzieje się w kolejnych chwilach?',
     explanation:
-      'Bez ciśnienia promieniowania z wnętrza jądro zapada się w ułamku sekundy, co wywołuje potężną eksplozję supernowej. Zewnętrzne warstwy zostają odrzucone, a w środku zostaje gwiazda neutronowa lub czarna dziura.',
+      'Gdy w jądrze przestają zachodzić reakcje dostarczające energii, nic nie równoważy już grawitacji i jądro zapada się w ułamku sekundy, wywołując potężną eksplozję supernowej. Zewnętrzne warstwy zostają odrzucone, a w środku zostaje gwiazda neutronowa lub czarna dziura.',
     source: 'https://science.nasa.gov/universe/stars/',
     scenario: 'stellar-collapse',
     params: { variant: 'core-collapse' },
@@ -129,21 +131,21 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     kind: 'what-if',
     category: 'stars',
     difficulty: 4,
-    prompt: 'Biały karzeł w układzie podwójnym ściąga materię z pobliskiej gwiazdy i przekracza swoją masę krytyczną. Co się wtedy dzieje?',
+    prompt: 'Węglowo-tlenowy biały karzeł w układzie podwójnym ściąga materię z pobliskiej gwiazdy, aż zbliży się do swojej masy krytycznej. Co się wtedy dzieje?',
     explanation:
-      'Po przekroczeniu granicy około 1,4 masy Słońca w białym karle zapala się niekontrolowana fuzja węgla i tlenu. Dochodzi do wybuchu supernowej typu Ia, który całkowicie niszczy gwiazdę bez pozostawienia zwartego jądra.',
+      'Gdy masa białego karła zbliża się do granicy Chandrasekhara, czyli około 1,4 masy Słońca, w jego wnętrzu zapala się niekontrolowana fuzja węgla i tlenu. Dochodzi do wybuchu supernowej typu Ia, który całkowicie niszczy gwiazdę bez pozostawienia zwartego jądra.',
     source: 'https://science.nasa.gov/universe/stars/types/',
     scenario: 'stellar-collapse',
     params: { variant: 'type-ia' },
     options: [
-      'Biały karzeł zmienia się spokojnie w czerwoną gwiazdę podobną do Słońca',
+      'Zapada się w czarną dziurę o masie około 1,4 masy Słońca',
       'Wybucha jako supernowa typu Ia, która całkowicie niszczy białego karła',
-      'Tworzy wokół siebie pierścienie lodu i gaśnie bez wybuchu',
-      'Odrzuca sąsiednią gwiazdę i powiększa się w nieskończoność',
+      'Wybucha jako nowa klasyczna, odrzuca cienką warstwę wodoru i przetrwa nienaruszony',
+      'Zapada się w gwiazdę neutronową, wywołując supernowę z kolapsu jądra',
     ],
     correctIndex: 1,
     theory:
-      'Biały karzeł to gęsta pozostałość po gwieździe podobnej do Słońca, która nie potrafi utrzymać ciężaru większego niż około 1,4 masy Słońca. Gdy zbierze za dużo gazu od sąsiadki, jego wnętrze rozgrzewa się i wybucha jak gigantyczna bomba termojądrowa. Eksplozja nie zostawia po sobie żadnej gwiazdy neutronowej ani czarnej dziury, tylko rozszerzającą się chmurę żelaza i innych pierwiastków. Ponieważ wszystkie takie wybuchy mają niemal identyczną jasność, astronomowie używają ich do mierzenia odległości do galaktyk oddalonych o miliardy lat świetlnych.',
+      'Biały karzeł to gęsta pozostałość po gwieździe podobnej do Słońca, która nie potrafi utrzymać ciężaru większego niż około 1,4 masy Słońca. Gdy zbierze za dużo gazu od sąsiadki, jego wnętrze rozgrzewa się i wybucha jak gigantyczna bomba termojądrowa. Eksplozja nie zostawia po sobie żadnej gwiazdy neutronowej ani czarnej dziury, tylko rozszerzającą się chmurę żelaza i innych pierwiastków. Ponieważ takie wybuchy osiągają bardzo podobną jasność maksymalną, astronomowie używają ich do mierzenia odległości do galaktyk oddalonych o miliardy lat świetlnych.',
   },
   {
     id: 'W08',
@@ -176,7 +178,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
       'Przy masie około 80 mas Jowisza ciśnienie i temperatura w jego wnętrzu wystarczą do trwałego zapłonu fuzji wodoru. Planeta przekształciłaby się w małą gwiazdę zwaną czerwonym karłem.',
     source: 'https://science.nasa.gov/jupiter/facts/',
     scenario: 'stellar-collapse',
-    params: { variant: 'ignition' },
+    params: { variant: 'ignition', body: 'jupiter' },
     options: [
       'Zostanie po prostu większą i chłodniejszą planetą gazową',
       'W jego jądrze zapali się fuzja wodoru i stanie się czerwonym karłem',
@@ -185,7 +187,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     ],
     correctIndex: 1,
     theory:
-      'Jowisz składa się głównie z wodoru i helu, dokładnie tak samo jak Słońce, ale brakuje mu masy do rozpalenia jądra. Gdyby dorzucić mu około 80 razy więcej gazu, grawitacja ścisnęłaby jego środek do milionów stopni. Wtedy atomy wodoru zaczęłyby łączyć się w hel, a Jowisz zacząłby świecić własnym światłem jako czerwony karzeł. Takie małe gwiazdy są tak oszczędne z paliwem, że potrafią świecić nawet przez bilion lat.',
+      'Jowisz składa się głównie z wodoru i helu, podobnie jak Słońce, ale brakuje mu masy do rozpalenia jądra. Gdyby dorzucić mu około 80 razy więcej gazu, grawitacja ścisnęłaby jego środek do milionów stopni. Wtedy atomy wodoru zaczęłyby łączyć się w hel, a Jowisz zacząłby świecić własnym światłem jako czerwony karzeł. Takie małe gwiazdy są tak oszczędne z paliwem, że potrafią świecić nawet przez bilion lat.',
   },
   {
     id: 'W10',
@@ -260,6 +262,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
       'Uderzenie wyzwala potężną falę uderzeniową, pożary i wyrzuca ogromne ilości pyłu oraz siarki do stratosfery. Pył na długo ogranicza dopływ światła słonecznego, wywołując globalne ochłodzenie zwane zimą impaktową.',
     source: 'https://science.nasa.gov/solar-system/asteroids/facts/',
     scenario: 'impact',
+    params: { target: 'earth' },
     options: [
       'Globalna katastrofa z falą uderzeniową, chmurą pyłu i wieloletnim ochłodzeniem klimatu',
       'Lokalny krater o średnicy kilku kilometrów bez żadnego wpływu na resztę planety',
@@ -268,7 +271,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     ],
     correctIndex: 0,
     theory:
-      'Kamienna planetoida o średnicy 10 kilometrów uderza z prędkością rzędu kilkudziesięciu kilometrów na sekundę i niesie niewyobrażalną energię. Zderzenie wyparowuje skały w miejscu upadku, wywołuje gigantyczne fale tsunami i zasypuje górną atmosferę gęstym pyłem. Podobny obiekt uderzył 66 milionów lat temu w rejon dzisiejszego półwyspu Jukatan, uwalniając energię miliardów bomb atomowych. Ciemność i chłód załamały wtedy łańcuchy pokarmowe, prowadząc do wyginięcia nieptasich dinozaurów.',
+      'Kamienna planetoida o średnicy 10 kilometrów uderza z prędkością około 20 kilometrów na sekundę i niesie niewyobrażalną energię. Zderzenie wyparowuje skały w miejscu upadku, wywołuje gigantyczne fale tsunami i zasypuje górną atmosferę gęstym pyłem. Podobny obiekt uderzył 66 milionów lat temu w rejon dzisiejszego półwyspu Jukatan, uwalniając energię miliardów bomb atomowych. Ciemność i chłód załamały wtedy łańcuchy pokarmowe, prowadząc do wyginięcia nieptasich dinozaurów.',
   },
   {
     id: 'W14',
@@ -280,7 +283,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
       'Sonda wykorzystuje asystę grawitacyjną: zakrzywia swój tor i przejmuje drobną część energii orbitalnej planety. Dzięki temu wyraźnie przyspiesza względem Słońca i zmienia kierunek lotu bez zużycia paliwa.',
     source: 'https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/',
     scenario: 'flyby',
-    params: { variant: 'gravity-assist' },
+    params: { variant: 'gravity-assist', primary: 'jupiter' },
     options: [
       'Zawsze zwalnia i zostaje uwięziona na orbicie wokół Jowisza',
       'Przyspiesza względem Słońca i zmienia kurs dzięki asyście grawitacyjnej',
@@ -289,7 +292,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     ],
     correctIndex: 1,
     theory:
-      'Asysta grawitacyjna przypomina odbicie małej piłki tenisowej od nadjeżdżającego pociągu. Sonda zbliża się do ruchomej planety, jej grawitacja zakręca tor statku i oddaje mu odrobinę energii ruchu samej planety. Planeta zwalnia przy tym tak minimalnie, że nie da się tego nawet zmierzyć, natomiast sonda potrafi zyskać ponad 10 kilometrów na sekundę dodatkowej prędkości. Właśnie dzięki takim manewrom sondy Voyager mogły opuścić Układ Słoneczny bez gigantycznych zbiorników paliwa.',
+      'Asysta grawitacyjna przypomina odbicie małej piłki tenisowej od nadjeżdżającego pociągu. Sonda zbliża się do ruchomej planety, jej grawitacja zakręca tor statku i oddaje mu odrobinę energii ruchu samej planety. Planeta zwalnia przy tym tak minimalnie, że nie da się tego nawet zmierzyć, natomiast sonda potrafi zyskać ponad 10 kilometrów na sekundę dodatkowej prędkości. Właśnie dzięki takim manewrom sondy Voyager mogły dotrzeć do granic heliosfery i dalej w przestrzeń międzygwiazdową bez gigantycznych zbiorników paliwa.',
   },
   {
     id: 'W15',
@@ -320,7 +323,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     prompt: 'Statek kosmiczny przelatuje przez płaszczyznę pierścieni Saturna w przerwie między głównymi pasmami. Na co napotyka po drodze?',
     explanation:
       'Pierścienie Saturna nie są litą tarczą, lecz niezwykle cienką warstwą luźnych bryłek lodu i skał z dużymi odstępami. Przy ostrożnym doborze miejsca przelotu sonda może przelecieć przez tę strefę bez zniszczenia, co zrobiła misja Cassini.',
-    source: 'https://science.nasa.gov/saturn/rings/',
+    source: 'https://science.nasa.gov/saturn/facts/',
     scenario: 'flyby',
     params: { variant: 'ring-crossing' },
     options: [
@@ -331,17 +334,17 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     ],
     correctIndex: 1,
     theory:
-      'Z daleka pierścienie Saturna wyglądają jak gładka płyta winylowa, ale w rzeczywistości to miliardy osobnych kawałków lodu wielkości od ziarenka piasku po mały dom. Choć rozciągają się na ponad 280 000 kilometrów szerokości, w większości miejsc mają zaledwie od 10 do 100 metrów grubości. Gdyby zmniejszyć pierścienie do rozmiaru boiska piłkarskiego, byłyby tysiące razy cieńsze od kartki papieru. Sonda Cassini wielokrotnie przelatywała przez rzadkie obszary pierścieni, używając głównej anteny jako tarczy przed drobnym pyłem.',
+      'Z daleka pierścienie Saturna wyglądają jak gładka płyta winylowa, ale w rzeczywistości to miliardy osobnych kawałków lodu wielkości od ziarenka piasku po mały dom. Choć sięgają nawet 282 000 kilometrów od planety, w głównych pierścieniach mają zwykle tylko około 10 metrów grubości. Gdyby zmniejszyć pierścienie do rozmiaru boiska piłkarskiego, byłyby kilkadziesiąt razy cieńsze od kartki papieru. Sonda Cassini wielokrotnie przelatywała przez rzadkie obszary pierścieni, używając głównej anteny jako tarczy przed drobnym pyłem.',
   },
   {
     id: 'W17',
     kind: 'what-if',
     category: 'galaxies-cosmology',
     difficulty: 2,
-    prompt: 'Za kilka miliardów lat Galaktyka Andromedy zderzy się z Drogą Mleczną. Co wydarzy się z gwiazdami obu galaktyk?',
+    prompt: 'Załóżmy, że za kilka miliardów lat Galaktyka Andromedy zderzy się z Drogą Mleczną. Co wydarzy się z gwiazdami obu galaktyk?',
     explanation:
-      'Odległości między gwiazdami są tak ogromne, że bezpośrednie zderzenia gwiazd niemal w ogóle nie nastąpią. Grawitacja przemiesza oba dyski, wyciągnie pływowe ogony i połączy je w jedną wielką galaktykę eliptyczną.',
-    source: 'https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision/',
+      'Odległości między gwiazdami są tak ogromne, że bezpośrednie zderzenia gwiazd niemal w ogóle nie nastąpią. Grawitacja przemiesza oba dyski, wyciągnie pływowe ogony i połączy je w jedną wielką galaktykę eliptyczną. Według analizy danych z teleskopów Hubble i Gaia z 2025 roku szansa na takie zderzenie w ciągu 10 miliardów lat wynosi jednak tylko około 50%.',
+    source: 'https://esahubble.org/news/heic2508/',
     scenario: 'galaxy-merger',
     options: [
       'Większość gwiazd zderzy się ze sobą i zniszczy w jednej wielkiej eksplozji',
@@ -361,13 +364,14 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     prompt: 'Światło bardzo odległej galaktyki biegnie do nas dokładnie za masywną gromadą galaktyk. Jak zobaczymy ten odległy obiekt przez teleskop?',
     explanation:
       'Ogromna masa gromady zakrzywia przestrzeń i działa jak kosmiczna lupa zwana soczewką grawitacyjną. Obraz dalekiej galaktyki zostaje powiększony i rozciągnięty w jasne łuki, a przy idealnym ustawieniu w pierścień Einsteina.',
-    source: 'https://science.nasa.gov/missions/hubble/hubble-watches-dark-matter-and-gravitational-lensing/',
+    source:
+      'https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-gravitational-lenses/',
     scenario: 'lensing',
     options: [
       'Odległa galaktyka jest całkowicie zasłonięta i nie da się jej zobaczyć w żaden sposób',
       'Jej światło rozciąga się w zakrzywione łuki albo pierścień Einsteina wokół gromady',
-      'Jej światło zamienia się w fale dźwiękowe docierające do Ziemi',
-      'Galaktyka wygląda jak idealny kwadrat o zielonym kolorze',
+      'Widzimy ją w tym samym miejscu, tylko słabiej, bo gromada pochłania część jej światła',
+      'Jej obraz zostaje silnie przesunięty ku fioletowi, ale zachowuje swój kształt',
     ],
     correctIndex: 1,
     theory:
@@ -380,8 +384,8 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     difficulty: 3,
     prompt: 'Obserwujemy odległe galaktyki w rozszerzającym się Wszechświecie. Jak prędkość ich oddalania się zależy od odległości od nas?',
     explanation:
-      'Ponieważ rozszerza się sama przestrzeń między gromadami galaktyk, im dalej znajduje się galaktyka, tym szybciej się od nas oddala. Zależność tę opisuje prawo Hubble’a, a światło dalekich galaktyk ulega silniejszemu przesunięciu ku czerwieni.',
-    source: 'https://science.nasa.gov/universe/overview/',
+      'Ponieważ rozszerza się sama przestrzeń między gromadami galaktyk, im dalej znajduje się galaktyka, tym szybciej się od nas oddala.       Zależność tę opisuje prawo Hubble’a–Lemaître’a, a światło dalekich galaktyk ulega silniejszemu przesunięciu ku czerwieni.',
+          source: 'https://science.nasa.gov/dark-energy/',
     scenario: 'expansion',
     options: [
       'Wszystkie galaktyki oddalają się dokładnie z tą samą prędkością',
@@ -412,7 +416,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     ],
     correctIndex: 0,
     theory:
-      'Temperatura wrzenia wody zależy od ciśnienia powietrza: wysoko w górach woda wrze w niższej temperaturze, a w próżni wrze natychmiast. Gwałtowne parowanie zabiera kroplom ciepło tak szybko, że pozostała woda błyskawicznie ścina się w lód. W efekcie z jednej porcji wody powstaje mgiełka pary i lśniących kryształków, a po chwili sam lód powoli przechodzi w gaz pod wpływem światła Słońca. W temperaturze przestrzeni wokół Ziemi w cieniu potrafi panować poniżej minus 150 stopni Celsjusza, co dodatkowo przyspiesza zamarzanie.',
+      'Temperatura wrzenia wody zależy od ciśnienia powietrza: wysoko w górach woda wrze w niższej temperaturze, a w próżni wrze natychmiast. Gwałtowne parowanie zabiera kroplom ciepło tak szybko, że pozostała woda błyskawicznie ścina się w lód. W efekcie z jednej porcji wody powstaje mgiełka pary i lśniących kryształków, a po chwili sam lód powoli przechodzi w gaz pod wpływem światła Słońca. Przedmioty w cieniu na orbicie okołoziemskiej mogą wychłodzić się nawet poniżej minus 150 stopni Celsjusza, ale wodę zamraża przede wszystkim jej własne gwałtowne parowanie.',
   },
   {
     id: 'W21',
@@ -433,7 +437,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     ],
     correctIndex: 1,
     theory:
-      'Słońce co jakiś czas wyrzuca w kosmos miliardy ton naładowanej plazmy pędzącej z prędkością nawet 3000 kilometrów na sekundę. Gdy taka chmura dociera do Ziemi, napotyka niewidzialną tarczę naszego pola magnetycznego, czyli magnetosferę. Część cząstek spływa wzdłuż linii pola nad bieguny, pobudzając atomy tlenu i azotu do świecenia zielonymi i fioletowymi zorzami. Zbyt silna burza potrafi jednak wzbudzić prądy w liniach wysokiego napięcia i na krótko zakłócić pracę satelitów.',
+      'Słońce co jakiś czas wyrzuca w kosmos miliardy ton naładowanej plazmy pędzącej z prędkością nawet 3000 kilometrów na sekundę. Gdy taka chmura dociera do Ziemi, napotyka niewidzialną tarczę naszego pola magnetycznego, czyli magnetosferę. Część cząstek spływa wzdłuż linii pola nad bieguny, pobudzając atomy tlenu i azotu do świecenia zielonymi, czerwonymi i fioletowymi zorzami. Zbyt silna burza potrafi jednak wzbudzić prądy w liniach wysokiego napięcia i na krótko zakłócić pracę satelitów.',
   },
   {
     id: 'W22',
@@ -446,14 +450,14 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     source: 'https://science.nasa.gov/universe/black-holes/',
     scenario: 'event-horizon',
     options: [
-      'Sonda przyspiesza coraz bardziej, świeci na biało i znika z głośnym błyskiem',
+      'Sonda coraz bardziej przyspiesza, niebieszczeje i znika w jasnym błysku w chwili przekroczenia horyzontu',
       'Sonda wydaje się zwalniać, czerwienieć i zamierać tuż przy horyzoncie zdarzeń',
-      'Sonda zatrzymuje się daleko od horyzontu i wraca do obserwatora',
-      'Sonda rozszczepia się na cztery identyczne kopie krążące wokół dziury',
+      'Sonda przekracza horyzont po krótkim czasie na naszym zegarze, a jej obraz urywa się nagle bez zmiany barwy',
+      'Sonda zatrzymuje się na horyzoncie i świeci tam wiecznie coraz jaśniejszym, niebieskim światłem',
     ],
     correctIndex: 1,
     theory:
-      'Grawitacja wpływa na tempo upływu czasu, a w pobliżu horyzontu zdarzeń efekt ten staje się skrajny. Z punktu widzenia samej sondy przekroczenie granicy trwa chwilę, lecz światło wysyłane z powrotem ma coraz trudniej, by się wydostać. Dlatego daleki obserwator widzi, jak zegar na sondzie zwalnia, obraz czerwienieje i w ciągu ułamków sekundy blednie aż do zniknięcia. Przy czarnej dziurze o masie 10 Słońc obraz przygasa praktycznie do zera w mniej niż 1 milisekundę.',
+      'Grawitacja wpływa na tempo upływu czasu, a w pobliżu horyzontu zdarzeń efekt ten staje się skrajny. Z punktu widzenia samej sondy przekroczenie granicy trwa chwilę, lecz światłu wysyłanemu z powrotem coraz trudniej jest się wydostać. Dlatego daleki obserwator widzi, jak zegar na sondzie zwalnia, obraz czerwienieje i w ciągu ułamków sekundy blednie aż do zniknięcia. Przy czarnej dziurze o masie 10 Słońc obraz przygasa praktycznie do zera w mniej niż 1 milisekundę.',
   },
   {
     id: 'W23',
@@ -503,7 +507,7 @@ export const WHAT_IF_QUESTIONS: readonly Readonly<WhatIfQuestion>[] = [
     prompt: 'Młoda gwiazda neutronowa ma potężne pole magnetyczne i wiruje niezwykle szybko wokół własnej osi. Jak widzimy ją z daleka?',
     explanation:
       'Nad biegunami magnetycznymi powstają dwie wąskie wiązki promieniowania, które obracają się razem z gwiazdą jak światło latarni morskiej. Jeśli wiązka co obrót omiata Ziemię, rejestrujemy regularne impulsy i nazywamy ten obiekt pulsarem.',
-    source: 'https://science.nasa.gov/universe/neutron-stars/',
+          source: 'https://science.nasa.gov/universe/stars/types/',
     scenario: 'particle-burst',
     params: { variant: 'pulsar' },
     options: [

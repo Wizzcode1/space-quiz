@@ -180,7 +180,7 @@ export class OrbitingBodyPreset implements SpeedPreset {
         ? { id: 'galaxy-core', name: 'Centrum Galaktyki', kind: 'star', color: '#f4c27a' }
         : reference.kind === 'planet' || reference.kind === 'comet'
           ? { id: 'sun', name: 'Słońce', kind: 'star', color: '#ffd27a' }
-          : { id: 'earth', name: 'Ziemia', kind: 'planet', color: '#238b83' });
+          : { id: 'earth', name: 'Ziemia', kind: 'planet', color: '#2f6fd1' });
     const body = this.bodyFactory.create({ ...central, radiusKm: undefined });
     body.name = 'orbiting-body:central-body';
     body.userData['centralBodyId'] = central.id;

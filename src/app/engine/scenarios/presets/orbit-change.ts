@@ -9,6 +9,53 @@ import type {
 import { disposeObject, stringParam } from './preset-utils';
 
 type OrbitChangeVariant = 'central-disappearance' | 'spiral-infall' | 'tidal-shift';
+type OrbitSystem = 'sun-earth' | 'earth-moon' | 'earth-satellite' | 'mars-phobos' | 'compact-binary';
+
+interface OrbitSystemStyle {
+  readonly centralColor: number;
+  readonly centralRadius: number;
+  readonly satelliteColor: number;
+  readonly satelliteScale: number;
+}
+
+const ORBIT_SYSTEMS: Readonly<Record<OrbitSystem, OrbitSystemStyle>> = {
+  'sun-earth': {
+    centralColor: 0xffcf73,
+    centralRadius: 1.05,
+    satelliteColor: 0x2f6fd1,
+    satelliteScale: 1,
+  },
+  'earth-moon': {
+    centralColor: 0x2f6fd1,
+    centralRadius: 1.25,
+    satelliteColor: 0xa8acb5,
+    satelliteScale: 1,
+  },
+  'earth-satellite': {
+    centralColor: 0x2f6fd1,
+    centralRadius: 1.25,
+    satelliteColor: 0xd9e2ec,
+    satelliteScale: 0.42,
+  },
+  'mars-phobos': {
+    centralColor: 0xb45a3c,
+    centralRadius: 1.15,
+    satelliteColor: 0x8a7f74,
+    satelliteScale: 0.5,
+  },
+  'compact-binary': {
+    centralColor: 0xb8e8ff,
+    centralRadius: 0.72,
+    satelliteColor: 0xb8e8ff,
+    satelliteScale: 1.1,
+  },
+};
+
+const DEFAULT_SYSTEMS: Readonly<Record<OrbitChangeVariant, OrbitSystem>> = {
+  'central-disappearance': 'sun-earth',
+  'spiral-infall': 'earth-satellite',
+  'tidal-shift': 'earth-moon',
+};
 
 const TAU = Math.PI * 2;
 const CENTRAL_DISAPPEARANCE_DELAY_SECONDS = 8 * 60 + 20;
@@ -20,6 +67,7 @@ class OrbitChangePreset implements ScenarioPreset {
   private readonly tidalBulge: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>;
   private readonly orbitTrail: THREE.LineLoop<THREE.BufferGeometry, THREE.LineBasicMaterial>;
   private variant: OrbitChangeVariant = 'central-disappearance';
+  private system: OrbitSystemStyle = ORBIT_SYSTEMS['sun-earth'];
   private playbackVersion = 0;
   private setupAngle = 0;
   private stopTensionLoop: (() => void) | null = null;
@@ -72,6 +120,8 @@ class OrbitChangePreset implements ScenarioPreset {
     }
     this.built = true;
     this.variant = this.resolveVariant(params);
+    this.system = ORBIT_SYSTEMS[this.resolveSystem(params)];
+    this.satellite.material.color.setHex(this.system.satelliteColor);
     this.createCentralBody();
     this.context.scene.add(this.root);
     this.context.camera.position.set(0, 6.5, 13.5);
@@ -169,11 +219,18 @@ class OrbitChangePreset implements ScenarioPreset {
     throw new RangeError(`Unsupported orbit change variant "${variant}"`);
   }
 
+  private resolveSystem(params: ScenarioParams): OrbitSystem {
+    const system = stringParam(params, ['system', 'bodies'], DEFAULT_SYSTEMS[this.variant]);
+    return Object.prototype.hasOwnProperty.call(ORBIT_SYSTEMS, system)
+      ? (system as OrbitSystem)
+      : DEFAULT_SYSTEMS[this.variant];
+  }
+
   private createCentralBody(): void {
     const body = new THREE.Mesh(
-      new THREE.SphereGeometry(this.variant === 'tidal-shift' ? 1.25 : 1.05, 36, 24),
+      new THREE.SphereGeometry(this.system.centralRadius, 36, 24),
       new THREE.MeshBasicMaterial({
-        color: this.variant === 'tidal-shift' ? 0x2a86aa : 0xffcf73,
+        color: this.system.centralColor,
         transparent: true,
       }),
     );
@@ -193,6 +250,7 @@ class OrbitChangePreset implements ScenarioPreset {
     });
     this.setOrbitPosition(totalAngle);
     this.satellite.visible = true;
+    this.satellite.scale.setScalar(this.system.satelliteScale);
     this.orbitTrail.visible = this.variant !== 'tidal-shift';
     this.orbitTrail.material.opacity = 0.42;
     this.tidalBulge.visible = this.variant === 'tidal-shift';
@@ -215,7 +273,7 @@ class OrbitChangePreset implements ScenarioPreset {
       const radius = 4.4 - easeInOutCubic(progress) * 3.65;
       const angle = this.setupAngle + progress * TAU * 2.7;
       this.satellite.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
-      this.satellite.scale.setScalar(1 - progress * 0.22);
+      this.satellite.scale.setScalar(this.system.satelliteScale * (1 - progress * 0.22));
       this.orbitTrail.material.opacity = (1 - progress) * 0.42;
       return;
     }

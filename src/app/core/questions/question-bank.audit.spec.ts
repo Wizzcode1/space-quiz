@@ -199,7 +199,7 @@ describe('question-bank.audit', () => {
     expect(
       lostMajorityReport.errors.some((err) =>
         err.includes(
-          'difficulty 3 (Ekspert) must have more choice + what-if (14) than distance + speed (19)',
+          'difficulty 3 (Ekspert) must have more choice + what-if (15) than distance + speed (19)',
         ),
       ),
     ).toBe(true);

@@ -17,7 +17,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
       name: 'Wenus',
       kind: 'planet',
       radiusKm: 6_052,
-      color: '#d7a85f',
+      color: '#e6c98f',
     },
   },
   {
@@ -36,7 +36,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
       name: 'Słońce',
       kind: 'star',
       radiusKm: 696_340,
-      color: '#f4b942',
+      color: '#ffe8a3',
     },
   },
   {
@@ -46,7 +46,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 1,
     prompt: 'Gdzie znajduje się najwyższa góra Układu Słonecznego?',
     explanation:
-      'Olympus Mons na Marsie wznosi się około 22 km ponad otaczający teren. Jest wielkim wulkanem tarczowym, szerszym niż Polska i o wiele wyższym od Mount Everestu.',
+      'Olympus Mons na Marsie wznosi się na około 22 km, czyli mniej więcej 2,5 raza wyżej niż Mount Everest. Jest wielkim wulkanem tarczowym, którego podstawa zajmuje obszar porównywalny z powierzchnią Polski.',
     source: 'https://science.nasa.gov/mars/facts/',
     options: ['Na Ziemi', 'Na Marsie', 'Na Wenus', 'Na Księżycu'],
     correctIndex: 1,
@@ -82,9 +82,9 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     kind: 'choice',
     category: 'solar-system',
     difficulty: 1,
-    prompt: 'Na której planecie doba trwa dłużej niż rok?',
+    prompt: 'Na której planecie jeden obrót wokół własnej osi trwa dłużej niż cały rok?',
     explanation:
-      'Wenus wykonuje jeden obrót wokół osi w około 243 ziemskie dni, a okrążenie Słońca zajmuje jej około 225 dni. Jej obrót odbywa się ponadto w kierunku przeciwnym do większości planet.',
+      'Wenus wykonuje jeden obrót wokół osi w około 243 ziemskie dni, a okrążenie Słońca zajmuje jej tylko około 225 dni. Obraca się przy tym w kierunku przeciwnym do większości planet.',
     source: 'https://science.nasa.gov/venus/facts/',
     options: ['Wenus', 'Merkury', 'Uran', 'Mars'],
     correctIndex: 0,
@@ -93,7 +93,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
       name: 'Wenus',
       kind: 'planet',
       radiusKm: 6_052,
-      color: '#d7a85f',
+      color: '#e6c98f',
     },
   },
   {
@@ -129,14 +129,14 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     explanation:
       'Średnia droga od Słońca do Ziemi to jedna jednostka astronomiczna, czyli około 150 milionów km. Światło pokonuje ją w około 8 minut i 20 sekund.',
     source: 'https://science.nasa.gov/sun/facts/',
-    options: ['Około 2 min', 'Około 8 min 20 s', 'Około 24 min', 'Około 1 godz'],
+    options: ['Około 2 min', 'Około 8 min 20 s', 'Około 24 min', 'Około 1 godziny'],
     correctIndex: 1,
     showcase: {
       id: 'sunlight',
       name: 'Słońce',
       kind: 'star',
       radiusKm: 696_340,
-      color: '#f4b942',
+      color: '#ffe8a3',
     },
   },
   {
@@ -184,7 +184,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 2,
     prompt: 'Na którym księżycu występują jeziora i morza ciekłego metanu?',
     explanation:
-      'Na Tytanie, największym księżycu Saturna, powierzchniowe morza, jeziora i rzeki tworzą węglowodory — głównie metan i etan. Wodę zastępują tam ciecze na tyle zimne, że pozostają ciekłe.',
+      'Na Tytanie, największym księżycu Saturna, morza, jeziora i rzeki tworzą ciekłe węglowodory — głównie metan i etan. W panującym tam mrozie około −180°C odgrywają one rolę podobną do wody na Ziemi.',
     source: 'https://science.nasa.gov/saturn/moons/titan/',
     options: ['Europa', 'Tytan', 'Ganimedes', 'Enceladus'],
     correctIndex: 1,
@@ -265,7 +265,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
       name: 'Słońce',
       kind: 'star',
       radiusKm: 696_340,
-      color: '#f4b942',
+      color: '#ffe8a3',
     },
   },
   {
@@ -273,7 +273,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     kind: 'choice',
     category: 'stars',
     difficulty: 1,
-    prompt: 'Która gwiazda jest najbliższa Słońca?',
+    prompt: 'Która gwiazda jest najbliższa Słońcu?',
     explanation:
       'Proxima Centauri jest czerwonym karłem oddalonym o około 4,25 roku świetlnego. Jest składnikiem potrójnego układu Alfa Centauri, ale leży nieco bliżej nas niż dwie pozostałe gwiazdy.',
     source: 'https://science.nasa.gov/universe/stars/',
@@ -294,9 +294,9 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 2,
     prompt: 'Czym ostatecznie stanie się Słońce?',
     explanation:
-      'Za około 5 miliardów lat Słońce odrzuci zewnętrzne warstwy i pozostawi gorący, bardzo gęsty rdzeń — białego karła. Biały karzeł będzie stopniowo stygnąć przez kolejne miliardy lat.',
-    source: 'https://science.nasa.gov/universe/stars/',
-    options: ['Czarną dziurą', 'Gwiazda neutronowa', 'Białym karłem', 'Czerwonym karłem'],
+      'Za około 5 miliardów lat Słońce stanie się czerwonym olbrzymem, a potem odrzuci zewnętrzne warstwy i pozostawi gorący, bardzo gęsty rdzeń — białego karła. Biały karzeł będzie stopniowo stygnąć przez kolejne miliardy lat.',
+    source: 'https://science.nasa.gov/sun/facts/',
+    options: ['Czarną dziurą', 'Gwiazdą neutronową', 'Białym karłem', 'Czerwonym karłem'],
     correctIndex: 2,
   },
   {
@@ -304,10 +304,10 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     kind: 'choice',
     category: 'stars',
     difficulty: 4,
-    prompt: 'Ile ważyłaby łyżeczka materii z gwiazdy neutronowej na Ziemi?',
+    prompt: 'Ile ważyłaby na Ziemi kostka cukru wypełniona materią gwiazdy neutronowej?',
     explanation:
-      'Materię gwiazdy neutronowej cechuje niezwykła gęstość — rzędu 10¹⁷ kg/m³. Łyżeczka takiej materii miałaby masę około miliarda ton, porównywalną z masą dużej góry.',
-    source: 'https://science.nasa.gov/universe/neutron-stars/',
+      'Materię gwiazdy neutronowej cechuje niezwykła gęstość — rzędu 10¹⁷ kg/m³. Porcja wielkości kostki cukru miałaby masę około miliarda ton, porównywalną z masą dużej góry.',
+    source: 'https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html',
     options: ['Około miliona ton', 'Około 10 milionów ton', 'Około 100 milionów ton', 'Około miliarda ton'],
     correctIndex: 3,
     showcase: {
@@ -325,8 +325,8 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 3,
     prompt: 'Jaki typ gwiazd jest najczęstszy w Drodze Mlecznej?',
     explanation:
-      'Drobnymi, chłodnymi czerwonymi karłami jest większość gwiazd w Galaktyce. Świecą słabo, więc mimo ich liczebności większość nie jest widoczna gołym okiem.',
-    source: 'https://science.nasa.gov/universe/stars/',
+      'Większość gwiazd w Galaktyce, około trzech czwartych, to małe i chłodne czerwone karły. Świecą słabo, więc mimo ich liczebności prawie żadnego z nich nie widać gołym okiem.',
+    source: 'https://science.nasa.gov/universe/stars/types/',
     options: ['Błękitne olbrzymy', 'Żółte karły', 'Czerwone karły', 'Czerwone nadolbrzymy'],
     correctIndex: 2,
   },
@@ -337,8 +337,8 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 4,
     prompt: 'Ile trwa typowa wędrówka fotonu z jądra Słońca na powierzchnię?',
     explanation:
-      'Energia powstała w jądrze jest wielokrotnie pochłaniana i emitowana, więc przez gęste wnętrze przemieszcza się bardzo powoli. Oszacowania tej drogi wynoszą od dziesiątek do setek tysięcy lat; z powierzchni do Ziemi światło leci już tylko około 8 minut.',
-    source: 'https://science.nasa.gov/sun/',
+      'Energia powstała w jądrze jest wielokrotnie pochłaniana i emitowana, więc przez gęste wnętrze przemieszcza się bardzo powoli. NASA szacuje tę wędrówkę na około 170 000 lat, a inne oszacowania mieszczą się w przedziale od dziesiątek tysięcy do około miliona lat; z powierzchni do Ziemi światło leci już tylko około 8 minut.',
+    source: 'https://science.nasa.gov/sun/facts/',
     options: [
       'Około 8 minut',
       'Około 100 lat',
@@ -354,7 +354,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 3,
     prompt: 'Ile lat ma Wszechświat?',
     explanation:
-      'Obserwacje kosmicznego mikrofalowego promieniowania tła wskazują, że Wielki Wybuch nastąpił około 13,8 miliarda lat temu. Jest to oszacowanie wieku obserwowalnego Wszechświata od stanu wczesnego i gorącego.',
+      'Obserwacje kosmicznego mikrofalowego promieniowania tła wskazują, że Wielki Wybuch nastąpił około 13,8 miliarda lat temu. Tyle czasu upłynęło od gorącej i gęstej fazy wczesnego Wszechświata do dziś.',
     source: 'https://science.nasa.gov/universe/overview/',
     options: ['11,8 miliarda lat', '12,8 miliarda lat', '13,8 miliarda lat', '14,8 miliarda lat'],
     correctIndex: 2,
@@ -366,8 +366,8 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 2,
     prompt: 'Ile gwiazd zawiera Droga Mleczna?',
     explanation:
-      'Droga Mleczna zawiera szacunkowo od 100 do 400 miliardów gwiazd. Dokładne policzenie jest niemożliwe, ponieważ wiele słabych gwiazd zasłania gaz, pył i centrum Galaktyki.',
-    source: 'https://science.nasa.gov/universe/galaxies/milky-way/',
+      'Droga Mleczna zawiera szacunkowo od 100 do 400 miliardów gwiazd. Dokładne policzenie jest niemożliwe, ponieważ wiele słabych gwiazd przesłaniają gaz i pył, zwłaszcza w kierunku centrum Galaktyki.',
+    source: 'https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html',
     options: ['10–40 milionów', '100–400 milionów', '10–40 miliardów', '100–400 miliardów'],
     correctIndex: 3,
     showcase: {
@@ -386,7 +386,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     prompt: 'Jakim typem galaktyki jest Droga Mleczna?',
     explanation:
       'Droga Mleczna jest dużą spiralną galaktyką z poprzeczką. Jej ramiona wyrastają z wydłużonego centralnego układu gwiazd, a nie bezpośrednio z okrągłego jądra.',
-    source: 'https://science.nasa.gov/universe/galaxies/milky-way/',
+          source: 'https://science.nasa.gov/universe/galaxies/types/',
     options: ['Eliptyczną', 'Nieregularną', 'Spiralną z poprzeczką', 'Soczewkowatą'],
     correctIndex: 2,
   },
@@ -410,7 +410,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     prompt: 'Czym jest mikrofalowe promieniowanie tła?',
     explanation:
       'To najstarsze światło, które możemy obserwować we Wszechświecie. Zostało uwolnione około 380 tysięcy lat po Wielkim Wybuchu, gdy materia ochłodziła się na tyle, by powstały neutralne atomy.',
-    source: 'https://science.nasa.gov/universe/cosmic-microwave-background/',
+    source: 'https://science.nasa.gov/universe/the-big-bang/',
     options: [
       'Światło pierwszych powstałych gwiazd',
       'Pozostałość po Wielkim Wybuchu',
@@ -427,7 +427,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     prompt: 'Jaki skutek przypisujemy ciemnej energii?',
     explanation:
       'Obserwacje odległych supernowych pokazują, że ekspansja Wszechświata przyspiesza. Przyczynę tego przyspieszania nazywamy ciemną energią, choć jej natura pozostaje nieznana.',
-    source: 'https://science.nasa.gov/universe/dark-energy/',
+    source: 'https://science.nasa.gov/dark-energy/',
     options: [
       'Spowalnianie rozszerzania się Wszechświata',
       'Przyspieszanie jego ekspansji',
@@ -443,7 +443,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 3,
     prompt: 'Ile trwa jeden obieg Słońca wokół centrum Drogi Mlecznej?',
     explanation:
-      'Słońce porusza się po orbicie wokół centrum Galaktyki z prędkością około 828 tysięcy km/h. Jeden pełny obieg, zwany rokiem galaktycznym, trwa około 230 milionów lat.',
+      'Słońce porusza się po orbicie wokół centrum Galaktyki ze średnią prędkością około 720 tysięcy km/h. Jeden pełny obieg, zwany rokiem galaktycznym, trwa około 230 milionów lat.',
     source: 'https://science.nasa.gov/sun/facts/',
     options: [
       'Około 2,3 miliona lat',
@@ -460,7 +460,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 2,
     prompt: 'Czym jest horyzont zdarzeń czarnej dziury?',
     explanation:
-      'Horyzont zdarzeń jest granicą, poza którą żadna cząstka ani sygnał nie może wrócić do obserwatora na zewnątrz. Nie jest to materialna powierzchnia, lecz granica obszaru przyczynowego.',
+      'Horyzont zdarzeń jest granicą, poza którą żadna cząstka ani sygnał nie może wrócić do obserwatora na zewnątrz. Nie jest to materialna powierzchnia, lecz niewidzialna granica w przestrzeni wokół czarnej dziury.',
     source: 'https://science.nasa.gov/universe/black-holes/',
     options: [
       'Twardą powierzchnią czarnej dziury',
@@ -474,7 +474,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
       name: 'Czarna dziura',
       kind: 'black-hole',
       radiusKm: 3,
-      color: '#16101f',
+      color: '#e9863a',
     },
   },
   {
@@ -502,7 +502,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     prompt: 'W którym roku opublikowano pierwsze zdjęcie cienia czarnej dziury?',
     explanation:
       'W kwietniu 2019 roku zespół Event Horizon Telescope pokazał obraz supermasywnej czarnej dziury M87*. Sieć radioteleskopów stworzyła wirtualny instrument wielkości Ziemi.',
-    source: 'https://www.nasa.gov/mission/event-horizon-telescope/',
+    source: 'https://www.eso.org/public/news/eso1907/',
     options: ['2004', '2012', '2019', '2023'],
     correctIndex: 2,
   },
@@ -513,8 +513,8 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     difficulty: 3,
     prompt: 'Jak nazywa się czarna dziura w centrum Drogi Mlecznej?',
     explanation:
-      'W centrum Galaktyki znajduje się Sagittarius A* — wymawiany „Sagittarius A ze gwiazdką”. To supermasywna czarna dziura o masie około 4 milionów mas Słońca.',
-    source: 'https://science.nasa.gov/universe/black-holes/sagittarius-a/',
+      'W centrum Galaktyki znajduje się Sagittarius A* — wymawiany „Sagittarius A z gwiazdką”. To supermasywna czarna dziura o masie około 4 milionów mas Słońca.',
+    source: 'https://science.nasa.gov/universe/black-holes/types/',
     options: ['M87*', 'Cygnus X-1', 'Sagittarius A*', 'TON 618'],
     correctIndex: 2,
     showcase: {
@@ -522,18 +522,18 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
       name: 'Sagittarius A*',
       kind: 'black-hole',
       radiusKm: 12_000_000,
-      color: '#17111f',
+      color: '#e9863a',
     },
   },
   {
     id: 'C31',
     kind: 'choice',
     category: 'black-holes',
-    difficulty: 4,
+    difficulty: 3,
     prompt: 'Czy czarne dziury mogą tracić masę przez „wyparowanie”?',
     explanation:
-      'Tak. Mechanizm przewidziany przez Stephena Hawkinga powoduje bardzo powolną emisję promieniowania. Dla czarnych dziur gwiazdowych i supermasywnych tempo jest dziś mniejsze niż ilość energii pochłaniana z tła.',
-    source: 'https://science.nasa.gov/universe/black-holes/',
+      'Tak, według przewidywań Stephena Hawkinga czarne dziury bardzo powoli emitują promieniowanie i tracą przez to masę. Zjawiska tego jeszcze nie zaobserwowano, a czarne dziury o masie gwiazd i większe emitują dziś mniej energii, niż pochłaniają z mikrofalowego promieniowania tła.',
+    source: 'https://science.nasa.gov/universe/black-holes/types/',
     options: [
       'Nie, są całkowicie wieczne',
       'Tak, przez promieniowanie Hawkinga',
@@ -550,7 +550,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     prompt: 'Kto jako pierwszy poleciał w kosmos?',
     explanation:
       'Jurij Gagarin 12 kwietnia 1961 roku odbył w kapsule Wostok 1 lot wokół Ziemi. Był pierwszym człowiekiem, który znalazł się w przestrzeni kosmicznej i na orbicie.',
-    source: 'https://www.nasa.gov/history/60-years-ago-vostok-1/',
+    source: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1961-012A',
     options: ['Neil Armstrong', 'John Glenn', 'Jurij Gagarin', 'Alan Shepard'],
     correctIndex: 2,
   },
@@ -574,7 +574,7 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
     prompt: 'Jak nazywał się pierwszy sztuczny satelita Ziemi?',
     explanation:
       'Sputnik 1 został wystrzelony przez Związek Radziecki 4 października 1957 roku. Metalowa kula o średnicy 58 cm rozpoczęła erę kosmiczną i okrążała Ziemię co około 96 minut.',
-    source: 'https://www.nasa.gov/history/sputnik-1/',
+    source: 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1957-001B',
     options: ['Sputnik 1', 'Explorer 1', 'Wostok 1', 'Luna 1'],
     correctIndex: 0,
     showcase: {
@@ -607,12 +607,12 @@ export const CHOICE_QUESTIONS: readonly Readonly<ChoiceQuestion>[] = [
   {
     id: 'C36',
     kind: 'choice',
-    category: 'exploration',
-    difficulty: 2,
-    prompt: 'Kto opisał model heliocentryczny w „De revolutionibus”?',
+    category: 'solar-system',
+    difficulty: 1,
+    prompt: 'Kto w dziele „O obrotach sfer niebieskich” opisał, że Ziemia i inne planety krążą wokół Słońca?',
     explanation:
-      'Mikołaj Kopernik opublikował w 1543 roku dzieło „O obrotach sfer niebieskich”. Umieścił w nim Słońce blisko centrum układu, a planety pokazał jako krążące wokół niego.',
-    source: 'https://science.nasa.gov/solar-system/resources/faq/how-did-we-learn-the-solar-system/',
+      'Mikołaj Kopernik opublikował w 1543 roku dzieło „O obrotach sfer niebieskich” (po łacinie „De revolutionibus”). Umieścił w nim Słońce blisko centrum układu, a Ziemię i pozostałe planety pokazał jako krążące wokół niego.',
+    source: 'https://science.nasa.gov/earth/earth-observatory/planetary-motion/',
     options: ['Galileusz', 'Johannes Kepler', 'Mikołaj Kopernik', 'Isaac Newton'],
     correctIndex: 2,
   },

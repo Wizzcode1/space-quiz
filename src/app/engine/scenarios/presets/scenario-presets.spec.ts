@@ -97,6 +97,23 @@ describe('extreme physics scenario presets', () => {
     );
     expect(harness.scene.children).toHaveLength(0);
   });
+
+  it.each(['star', 'moon-ring', 'comet-planet'])(
+    'supports the %s tidal disruption variant',
+    async (variant) => {
+      const harness = await loadPreset('tidal-disruption', { variant });
+      await harness.preset!.playSetup();
+      await harness.preset!.playOutcome();
+
+      const central = harness.scene.getObjectByName('tidal-disruption:central-body') as THREE.Mesh;
+      const disk = harness.scene.getObjectByName('tidal-disruption:accretion-disk') as THREE.Mesh;
+      const centralColor = (central.material as THREE.MeshBasicMaterial).color.getHex();
+      expect(centralColor === 0x000108).toBe(variant === 'star');
+      expect((disk.material as THREE.MeshBasicMaterial).opacity > 0).toBe(
+        variant !== 'comet-planet',
+      );
+    },
+  );
 });
 
 describe('orbital mechanics scenario presets', () => {
@@ -146,6 +163,21 @@ describe('orbital mechanics scenario presets', () => {
       expect(rings?.visible).toBe(variant === 'ring-crossing');
     },
   );
+
+  it.each([
+    ['earth', 'blue'],
+    ['moon', 'grey'],
+  ] as const)('paints the %s impact target in a realistic tone', async (target, tone) => {
+    const harness = await loadPreset('impact', { target });
+
+    const surface = harness.scene.getObjectByName('impact:target') as THREE.Mesh;
+    const { r, g, b } = (surface.material as THREE.MeshBasicMaterial).color;
+    if (tone === 'blue') {
+      expect(b).toBeGreaterThan(r);
+    } else {
+      expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeLessThan(0.08);
+    }
+  });
 
   it('leaves a persistent debris field after an impact is skipped', async () => {
     const harness = await loadPreset('impact');
